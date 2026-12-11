@@ -13,11 +13,11 @@ import kotlinx.coroutines.withContext
 import java.io.File
 
 private const val TAG = "PiperSpeaker"
-private const val MODEL_ASSET_DIR = "models/piper-amy-low"
+private const val MODEL_ASSET_DIR = "models/piper-ljspeech-medium"
 private const val DATA_DIR_ASSET_PATH = "$MODEL_ASSET_DIR/espeak-ng-data"
 
 /**
- * Real on-device spoken output — Piper "en_US-amy-low" voice via sherpa-onnx's offline
+ * Real on-device spoken output — Piper "en_US-ljspeech-medium" voice via sherpa-onnx's offline
  * TTS engine, the same AAR already vendored for AudioCapture/WhisperTranscriber's STT.
  *
  * `model`/`tokens` load fine straight from the APK's AssetManager (newFromAsset), but
@@ -54,7 +54,7 @@ class PiperSpeaker(private val appContext: Context) : Speaker {
         val config = OfflineTtsConfig(
             model = OfflineTtsModelConfig(
                 vits = OfflineTtsVitsModelConfig(
-                    model = "$MODEL_ASSET_DIR/en_US-amy-low.onnx",
+                    model = "$MODEL_ASSET_DIR/en_US-ljspeech-medium.onnx",
                     tokens = "$MODEL_ASSET_DIR/tokens.txt",
                     dataDir = File(appContext.filesDir, DATA_DIR_ASSET_PATH).absolutePath,
                 ),

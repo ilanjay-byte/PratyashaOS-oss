@@ -32,7 +32,7 @@ F34 5G). Expect rough edges.
 | --- | --- |
 | Intent classification, prescription reading, open answers | Qwen2-VL-2B-Instruct (Q4_K_M) on llama.cpp |
 | Speech to text | Whisper tiny.en on sherpa-onnx / ONNX Runtime |
-| Text to speech | Piper (en_US-amy-low) on sherpa-onnx |
+| Text to speech | Piper (en_US-ljspeech-medium) on sherpa-onnx |
 | Semantic memory (Context DB) | all-MiniLM-L6-v2 + Room |
 | OCR | PP-OCRv5 mobile, Tesseract |
 

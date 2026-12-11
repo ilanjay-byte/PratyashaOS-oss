@@ -208,7 +208,7 @@ AgentOS is one Android app built entirely from free, open-source components exce
 | Whisper tiny.en, INT8 | 103 MB | Speech to text (English) |
 | all-MiniLM-L6-v2 | 90 MB | Memory search |
 | PP-OCRv5 mobile (detect + recognize) | 21 MB | Prescriptions, document scans, food labels |
-| Piper en_US-amy-low | 19 MB | Spoken replies |
+| Piper en_US-ljspeech-medium | 19 MB | Spoken replies |
 | Tesseract English (tessdata_best) | 15 MB | "Read this text" scans |
 
 Models are bundled in the APK (about 2.1 GB) and are git-ignored; each has a `download-model.sh` to run after cloning.

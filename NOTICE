@@ -65,8 +65,9 @@ Models downloaded by the scripts under agentos-android/app/src/main/assets/model
 - Whisper tiny.en (OpenAI, ONNX export via sherpa-onnx): MIT License
 - all-MiniLM-L6-v2 (sentence-transformers): Apache License 2.0
 - PP-OCRv5 mobile (PaddleOCR, ONNX export): Apache License 2.0
-- Piper voice en_US-amy-low (via sherpa-onnx): see the voice's MODEL_CARD and its
-  training dataset, https://github.com/MycroftAI/mimic3-voices
+- Piper voice en_US-ljspeech-medium (via sherpa-onnx, from rhasspy/piper-voices): trained
+  from scratch on the LJ Speech dataset, which is in the public domain,
+  https://keithito.com/LJ-Speech-Dataset/
 
 ------------------------------------------------------------------------------
 Web services used by optional connectors

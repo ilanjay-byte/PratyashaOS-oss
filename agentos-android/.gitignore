@@ -17,11 +17,11 @@ captures/
 # app/src/main/assets/models/whisper-tiny-en/download-model.sh.
 app/src/main/assets/models/whisper-tiny-en/*.onnx
 app/src/main/assets/models/whisper-tiny-en/*.txt
-# Piper "en_US-amy-low" TTS voice (~21MB, 397 files incl. espeak-ng-data/
+# Piper "en_US-ljspeech-medium" TTS voice (~21MB, 397 files incl. espeak-ng-data/
 # phoneme dicts) — same pattern; see
-# app/src/main/assets/models/piper-amy-low/download-model.sh.
-app/src/main/assets/models/piper-amy-low/*
-!app/src/main/assets/models/piper-amy-low/download-model.sh
+# app/src/main/assets/models/piper-ljspeech-medium/download-model.sh.
+app/src/main/assets/models/piper-ljspeech-medium/*
+!app/src/main/assets/models/piper-ljspeech-medium/download-model.sh
 # all-MiniLM-L6-v2 embeddings (~90MB) — Context DB Tier 3, same pattern; see
 # app/src/main/assets/models/all-minilm-l6-v2/download-model.sh.
 app/src/main/assets/models/all-minilm-l6-v2/*.onnx

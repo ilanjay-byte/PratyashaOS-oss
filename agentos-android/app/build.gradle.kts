@@ -152,6 +152,11 @@ dependencies {
     // and unambiguous: "Unsupported model IR version: 10, max supported IR version: 9".
     implementation("com.microsoft.onnxruntime:onnxruntime-android:1.22.0")
     // Context DB (Tiers 1-3): local structured storage — see app/data/AgentDatabase.kt.
+    // Play services pins androidx.fragment 1.1.0 on the compile classpath, while the runtime
+    // classpath already resolves 1.5.4 (via appcompat). Release lint (lintVitalRelease) then
+    // fails on registerForActivityResult, which needs 1.3.0+. Declaring the version the app
+    // already runs with keeps the two classpaths in step.
+    implementation("androidx.fragment:fragment:1.5.4")
     implementation("androidx.room:room-runtime:2.8.4")
     implementation("androidx.room:room-ktx:2.8.4")
     ksp("androidx.room:room-compiler:2.8.4")

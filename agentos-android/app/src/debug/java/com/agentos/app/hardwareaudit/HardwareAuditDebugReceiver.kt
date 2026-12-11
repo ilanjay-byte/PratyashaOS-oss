@@ -2434,6 +2434,19 @@ class HardwareAuditDebugReceiver : BroadcastReceiver() {
         Log.i(TAG, "=== EVAL_LLM_CLASSIFY done correct=$correct/${rows.size} VmRSS_kB=$rss ===")
     }
 
+    private fun resampleLinear(input: FloatArray, fromHz: Int, toHz: Int): FloatArray {
+        if (input.isEmpty()) return input
+        val outSize = (input.size.toLong() * toHz / fromHz).toInt()
+        val step = fromHz.toDouble() / toHz
+        return FloatArray(outSize) { i ->
+            val pos = i * step
+            val j = pos.toInt().coerceAtMost(input.size - 1)
+            val k = (j + 1).coerceAtMost(input.size - 1)
+            val frac = (pos - j).toFloat()
+            input[j] * (1 - frac) + input[k] * frac
+        }
+    }
+
     private suspend fun testTtsSttRoundtrip(context: Context, text: String) {
         Log.i(TAG, "=== Piper->Whisper round-trip audit (\"$text\") ===")
         val piper = PiperSpeaker(context)
@@ -2442,14 +2455,13 @@ class HardwareAuditDebugReceiver : BroadcastReceiver() {
         val ttsLatency = SystemClock.elapsedRealtime() - ttsStart
         Log.i(TAG, "Piper TTS: latencyMs=$ttsLatency samples=${samples.size} sampleRate=${sampleRate}Hz " +
             "matchesWhisperExpectedRate(16000)=${sampleRate == 16000}")
-        if (sampleRate != 16000) {
-            Log.w(TAG, "Sample rate mismatch — WhisperTranscriber.transcribe() hardcodes 16000Hz " +
-                "regardless of actual input rate, so this round-trip result won't be meaningful.")
-        }
+        // WhisperTranscriber.transcribe() expects 16000Hz; the Piper voice may use another
+        // rate (en_US-ljspeech-medium is 22050Hz), so resample linearly first.
+        val whisperSamples = if (sampleRate == 16000) samples else resampleLinear(samples, sampleRate, 16000)
 
         val whisper = WhisperTranscriber(context)
         val sttStart = SystemClock.elapsedRealtime()
-        val transcript = whisper.transcribe(samples)
+        val transcript = whisper.transcribe(whisperSamples)
         val sttLatency = SystemClock.elapsedRealtime() - sttStart
         val normalizedOriginal = text.lowercase().trim()
         val normalizedTranscript = transcript.lowercase().trim()
