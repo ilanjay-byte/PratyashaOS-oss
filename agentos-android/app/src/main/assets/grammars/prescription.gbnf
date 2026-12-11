@@ -1,0 +1,48 @@
+# Constrains Gemma's output to a JSON array of medication objects — matches
+# com.agentos.app.ai.PrescriptionParser's ParsedMedication shape (see PrescriptionParser.kt).
+# Same syntax/whitespace conventions as this vendored llama.cpp's own grammars/json.gbnf and
+# this project's own classify.gbnf.
+root ::= "[" ws (medication ("," ws medication)*)? "]" ws
+
+# A real bug found on real hardware, not just theorized: this rule's body used to be split
+# across multiple lines with no enclosing parens. llama.cpp's GBNF parser (llama-grammar.cpp)
+# only treats a newline as insignificant whitespace *inside* a parenthesized group — at the top
+# level of a rule it silently ends that rule's definition (parse_rule's own final newline/end
+# check), truncating this one to just `"{" ws` and corrupting the parse of everything after it.
+# llama_sampler_init_grammar returned null as a result, and llama_jni.cpp's own null check
+# silently fell back to *unconstrained* generation — real symptom: Gemma wrapped its JSON in a
+# markdown code fence (```json ... ```) on an actual photographed-prescription test, something
+# the grammar makes structurally impossible when it's actually being enforced. One line, like
+# classify.gbnf's own `root` rule, sidesteps the whole class of bug.
+medication ::= "{" ws "\"name\"" ws ":" ws string "," ws "\"dose\"" ws ":" ws string "," ws "\"timesPerDay\"" ws ":" ws onedigit "," ws "\"durationDays\"" ws ":" ws days ws "}" ws
+
+# 1-4 doses/day covers the overwhelming real-world range (once/twice/thrice/four-times daily);
+# PrescriptionParser clamps defensively regardless, same belt-and-suspenders reasoning
+# ScheduledIntentScheduler's own confidence field comment documents for a soft grammar bound.
+onedigit ::= [1-4]
+
+# 1-90 days — generous upper bound for a real prescription course length, still narrow
+# enough to keep generation compact and bounded.
+days ::= [1-9] | [1-8] [0-9] | "90"
+
+# AGENTOS_HANDWRITTEN_PRESCRIPTION_OCR_PLAN.md Phase 3 Task 1, real-hardware finding 2026-09-24:
+# this rule's body used to be truly unbounded (bare `)*`) — the closing quote was always a legal
+# next token but never a *forced* one, so a degenerate greedy-decode run (llama_jni.cpp's sampler
+# chain has no repetition penalty) could keep picking "one more body char" indefinitely and
+# always be a structurally valid partial derivation right up until the hard 256-token generation
+# cap truncated it mid-string — producing unterminated, uncloseable JSON no grammar violation
+# ever caught, because none occurred; the string just never got the chance to finish. `{0,80}`
+# forces the closing quote within a bounded number of tokens regardless of sampler behavior — 80
+# chars is generous for any real drug name or dose (the longest real value in this project's own
+# Phase D test data is nowhere close), so this never constrains legitimate output, only degenerate
+# runaway ones. Doesn't fix *why* generation can degenerate (that's the sampler chain, a deeper,
+# cross-cutting native change deliberately out of scope for this pass — see the plan's own note)
+# but bounds the blast radius to a size PrescriptionParser.kt's own repairTruncatedJsonArray can
+# also route around independently, belt-and-suspenders.
+string ::=
+  "\"" (
+    [^"\\\x7F\x00-\x1F] |
+    "\\" (["\\bfnrt] | "u" [0-9a-fA-F]{4})
+  ){0,80} "\"" ws
+
+ws ::= | " "

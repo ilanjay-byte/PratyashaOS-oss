@@ -1,0 +1,80 @@
+[
+ {
+  "i": 1,
+  "n": 13,
+  "conf": 0.918,
+  "text": "HORAMAVU HEALTH CENTER, Bangalore"
+ },
+ {
+  "i": 2,
+  "n": 13,
+  "conf": 0.9768,
+  "text": "Dr. Meena lyer"
+ },
+ {
+  "i": 3,
+  "n": 13,
+  "conf": 0.7688,
+  "text": "Patient: Suresh Baru"
+ },
+ {
+  "i": 4,
+  "n": 13,
+  "conf": 0.8993,
+  "text": "Age/sex: 60/m"
+ },
+ {
+  "i": 5,
+  "n": 13,
+  "conf": 0.9759,
+  "text": "Phone: 9845667788"
+ },
+ {
+  "i": 6,
+  "n": 13,
+  "conf": 0.9176,
+  "text": "Date: 2710912026"
+ },
+ {
+  "i": 7,
+  "n": 13,
+  "conf": 0.7084,
+  "text": "Diagnosis: Diabetes,Hypelpidemia, lyperbension"
+ },
+ {
+  "i": 8,
+  "n": 13,
+  "conf": 0.961,
+  "text": "vitals: BP148192"
+ },
+ {
+  "i": 9,
+  "n": 13,
+  "conf": 0.2906,
+  "text": "3  "
+ },
+ {
+  "i": 10,
+  "n": 13,
+  "conf": 0.4726,
+  "text": " a Mt()a"
+ },
+ {
+  "i": 11,
+  "n": 13,
+  "conf": 0.8616,
+  "text": "Rx"
+ },
+ {
+  "i": 12,
+  "n": 13,
+  "conf": 0.8342,
+  "text": "Review after 90 days"
+ },
+ {
+  "i": 13,
+  "n": 13,
+  "conf": 0.5136,
+  "text": "M. Tyo"
+ }
+]

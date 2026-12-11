@@ -1,0 +1,74 @@
+[
+ {
+  "i": 1,
+  "n": 12,
+  "conf": 0.8625,
+  "text": "SUNRISE FAMILY CLINiC, Bangalore"
+ },
+ {
+  "i": 2,
+  "n": 12,
+  "conf": 0.941,
+  "text": "Dr. Arvind Rao"
+ },
+ {
+  "i": 3,
+  "n": 12,
+  "conf": 0.79,
+  "text": "Patien: Granesh Jager"
+ },
+ {
+  "i": 4,
+  "n": 12,
+  "conf": 0.8591,
+  "text": "Age/sex: 331m"
+ },
+ {
+  "i": 5,
+  "n": 12,
+  "conf": 0.9633,
+  "text": "Phone: 9900123456"
+ },
+ {
+  "i": 6,
+  "n": 12,
+  "conf": 0.9358,
+  "text": "Date: 2510912026"
+ },
+ {
+  "i": 7,
+  "n": 12,
+  "conf": 0.9987,
+  "text": "Diagnosis:"
+ },
+ {
+  "i": 8,
+  "n": 12,
+  "conf": 0.9497,
+  "text": "URTI"
+ },
+ {
+  "i": 9,
+  "n": 12,
+  "conf": 0.996,
+  "text": "Vitals:"
+ },
+ {
+  "i": 10,
+  "n": 12,
+  "conf": 0.9265,
+  "text": "Temp 99.8"
+ },
+ {
+  "i": 11,
+  "n": 12,
+  "conf": 0.9882,
+  "text": "Rx"
+ },
+ {
+  "i": 12,
+  "n": 12,
+  "conf": 0.8335,
+  "text": "A. Rao"
+ }
+]

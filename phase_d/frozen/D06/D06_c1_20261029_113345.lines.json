@@ -1,0 +1,80 @@
+[
+ {
+  "i": 1,
+  "n": 13,
+  "conf": 0.8725,
+  "text": "SUNRIsE FAMILY CLINiC, Bangalore"
+ },
+ {
+  "i": 2,
+  "n": 13,
+  "conf": 0.9723,
+  "text": "Dr. Arvind Rao, MBBS, MD (Gen. Medicine)"
+ },
+ {
+  "i": 3,
+  "n": 13,
+  "conf": 0.9881,
+  "text": "Reg. No. KMC-88213"
+ },
+ {
+  "i": 4,
+  "n": 13,
+  "conf": 0.992,
+  "text": "Patient: Priya lyer"
+ },
+ {
+  "i": 5,
+  "n": 13,
+  "conf": 0.964,
+  "text": "Age/Sex: 27/F"
+ },
+ {
+  "i": 6,
+  "n": 13,
+  "conf": 0.9986,
+  "text": "Phone: 9812345678"
+ },
+ {
+  "i": 7,
+  "n": 13,
+  "conf": 0.9974,
+  "text": "Date: 18/09/2026"
+ },
+ {
+  "i": 8,
+  "n": 13,
+  "conf": 0.955,
+  "text": "Diagnosis: Allergic Rhinitis"
+ },
+ {
+  "i": 9,
+  "n": 13,
+  "conf": 0.9665,
+  "text": "Vitals: Pulse 76"
+ },
+ {
+  "i": 10,
+  "n": 13,
+  "conf": 0.9881,
+  "text": "Rx"
+ },
+ {
+  "i": 11,
+  "n": 13,
+  "conf": 0.9573,
+  "text": "1. Tab. Montelukast/Levocetirizine 10mg — 0-0-1 (OD) × 15 days"
+ },
+ {
+  "i": 12,
+  "n": 13,
+  "conf": 0.938,
+  "text": "Advice: Avoid known allergens, review ater 15 days."
+ },
+ {
+  "i": 13,
+  "n": 13,
+  "conf": 0.9719,
+  "text": "Dr.A.Rao"
+ }
+]

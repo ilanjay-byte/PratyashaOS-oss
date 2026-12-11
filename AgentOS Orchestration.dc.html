@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#060911;font-family:Calibri,'Segoe UI',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  ::selection{background:rgba(0,194,203,0.3);color:#fff}
+  .stage{transition:transform .14s ease,box-shadow .14s ease}
+  .stage:hover{transform:translateY(-3px)}
+</style>
+</helmet>
+
+<div style="position:relative;width:1280px;height:900px;background:#0A0E1A;color:#CCD6F6;padding:24px 34px 20px;display:flex;flex-direction:column;overflow:hidden">
+
+  <!-- HEADER -->
+  <div style="flex-shrink:0;margin-bottom:16px">
+    <div style="font-family:Consolas,monospace;font-size:9px;letter-spacing:4px;color:#00C2CB;text-transform:uppercase">Orchestration Layer&nbsp;&nbsp;·&nbsp;&nbsp;Deep Dive</div>
+    <div style="font-family:Georgia,serif;font-weight:700;font-size:28px;color:#E6F1FF;margin-top:8px;letter-spacing:-0.01em">From utterance to action — the full resolution pipeline</div>
+  </div>
+
+  <!-- ===== TOP PIPELINE ===== -->
+  <div style="flex-shrink:0;display:flex;align-items:center;gap:0">
+
+    <!-- S1 -->
+    <div class="stage" onClick="{{ onSel1 }}" style="position:relative;width:150px;height:140px;flex-shrink:0;background:#112240;border:1px solid #1A2E4A;border-top:4px solid #00C2CB;border-radius:14px;padding:15px 12px 12px;box-shadow:0 3px 12px rgba(0,0,0,0.25);cursor:pointer;display:flex;flex-direction:column;align-items:center;text-align:center">
+      <span style="width:34px;height:34px;border-radius:50%;background:rgba(0,194,203,0.16);display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><rect x="9" y="3" width="6" height="11" rx="3" fill="#00C2CB"/><path d="M6 11a6 6 0 0012 0M12 17v3" stroke="#00C2CB" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+      <div style="font-size:13px;color:#E6F1FF;font-weight:700;margin-top:9px;line-height:1.15">Utterance input</div>
+      <div style="font-size:10px;color:#8892B0;margin-top:5px;line-height:1.3">Voice or text · STT via Whisper Tiny, CPU (A78) — no working NNAPI backend on this SoC</div>
+      <span style="position:absolute;bottom:2px;right:10px;font-family:Georgia,serif;font-weight:700;font-size:38px;color:rgba(255,255,255,0.06)">1</span>
+      <sc-if value="{{ sel1 }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;inset:-2px;border-radius:15px;border:2px solid #00C2CB;box-shadow:0 0 22px -4px #00C2CB;pointer-events:none"></span></sc-if>
+    </div>
+    <div style="flex:1;display:flex;align-items:center;justify-content:center"><svg width="26" height="14" viewBox="0 0 26 14" fill="none"><path d="M1 7h20" stroke="#00C2CB" stroke-width="2"/><path d="M18 2l6 5-6 5" stroke="#00C2CB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+
+    <!-- S2 -->
+    <div class="stage" onClick="{{ onSel2 }}" style="position:relative;width:150px;height:140px;flex-shrink:0;background:#112240;border:1px solid #1A2E4A;border-top:4px solid #64FFDA;border-radius:14px;padding:15px 12px 12px;box-shadow:0 3px 12px rgba(0,0,0,0.25);cursor:pointer;display:flex;flex-direction:column;align-items:center;text-align:center">
+      <span style="width:34px;height:34px;border-radius:50%;background:rgba(100,255,218,0.16);display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 12h5M9 12l4-5h7M9 12l4 5h7" stroke="#64FFDA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 5l2 2-2 2M20 15l2 2-2 2" stroke="#64FFDA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <div style="font-size:13px;color:#E6F1FF;font-weight:700;margin-top:9px;line-height:1.15">Concurrent classify</div>
+      <div style="font-size:10px;color:#8892B0;margin-top:5px;line-height:1.3">Rule classifier ∥ domain sniffer, simultaneously</div>
+      <span style="position:absolute;top:12px;left:11px;font-family:Consolas,monospace;font-size:13px;color:#64FFDA;letter-spacing:-1px">∥</span>
+      <span style="position:absolute;bottom:2px;right:10px;font-family:Georgia,serif;font-weight:700;font-size:38px;color:rgba(255,255,255,0.06)">2</span>
+      <sc-if value="{{ sel2 }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;inset:-2px;border-radius:15px;border:2px solid #64FFDA;box-shadow:0 0 22px -4px #64FFDA;pointer-events:none"></span></sc-if>
+    </div>
+    <div style="flex:1;display:flex;align-items:center;justify-content:center"><svg width="26" height="14" viewBox="0 0 26 14" fill="none"><path d="M1 7h20" stroke="#00C2CB" stroke-width="2"/><path d="M18 2l6 5-6 5" stroke="#00C2CB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+
+    <!-- S3 -->
+    <div class="stage" onClick="{{ onSel3 }}" style="position:relative;width:150px;height:140px;flex-shrink:0;background:#112240;border:1px solid #1A2E4A;border-top:4px solid #FFB347;border-radius:14px;padding:15px 12px 12px;box-shadow:0 3px 12px rgba(0,0,0,0.25);cursor:pointer;display:flex;flex-direction:column;align-items:center;text-align:center">
+      <span style="width:34px;height:34px;border-radius:50%;background:rgba(255,179,71,0.16);display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 15a8 8 0 0116 0" stroke="#FFB347" stroke-width="1.8" stroke-linecap="round"/><path d="M12 15l4-4" stroke="#FFB347" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="15" r="1.6" fill="#FFB347"/></svg></span>
+      <div style="font-size:13px;color:#E6F1FF;font-weight:700;margin-top:9px;line-height:1.15">Confidence gate</div>
+      <div style="font-size:10px;color:#8892B0;margin-top:5px;line-height:1.3">≥ 0.85 → fast path · &lt; 0.85 → LLM classify</div>
+      <span style="position:absolute;bottom:2px;right:10px;font-family:Georgia,serif;font-weight:700;font-size:38px;color:rgba(255,255,255,0.06)">3</span>
+      <sc-if value="{{ sel3 }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;inset:-2px;border-radius:15px;border:2px solid #FFB347;box-shadow:0 0 22px -4px #FFB347;pointer-events:none"></span></sc-if>
+    </div>
+    <div style="flex:1;display:flex;align-items:center;justify-content:center"><svg width="26" height="14" viewBox="0 0 26 14" fill="none"><path d="M1 7h20" stroke="#00C2CB" stroke-width="2"/><path d="M18 2l6 5-6 5" stroke="#00C2CB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+
+    <!-- S4 -->
+    <div class="stage" onClick="{{ onSel4 }}" style="position:relative;width:150px;height:140px;flex-shrink:0;background:#112240;border:1px solid #1A2E4A;border-top:4px solid #7C3AED;border-radius:14px;padding:15px 12px 12px;box-shadow:0 3px 12px rgba(0,0,0,0.25);cursor:pointer;display:flex;flex-direction:column;align-items:center;text-align:center">
+      <span style="width:34px;height:34px;border-radius:50%;background:rgba(124,58,237,0.18);display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="9" y="3" width="6" height="5" rx="1.5" stroke="#9B6BF0" stroke-width="1.8"/><rect x="3" y="16" width="6" height="5" rx="1.5" stroke="#9B6BF0" stroke-width="1.8"/><rect x="15" y="16" width="6" height="5" rx="1.5" stroke="#9B6BF0" stroke-width="1.8"/><path d="M12 8v4M12 12H6v4M12 12h6v4" stroke="#9B6BF0" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+      <div style="font-size:13px;color:#E6F1FF;font-weight:700;margin-top:9px;line-height:1.15">Agent router</div>
+      <div style="font-size:10px;color:#8892B0;margin-top:5px;line-height:1.3">CapabilityTag → ToolRegistry.findByCapability()</div>
+      <span style="position:absolute;bottom:2px;right:10px;font-family:Georgia,serif;font-weight:700;font-size:38px;color:rgba(255,255,255,0.06)">4</span>
+      <sc-if value="{{ sel4 }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;inset:-2px;border-radius:15px;border:2px solid #7C3AED;box-shadow:0 0 22px -4px #7C3AED;pointer-events:none"></span></sc-if>
+    </div>
+    <div style="flex:1;display:flex;align-items:center;justify-content:center"><svg width="26" height="14" viewBox="0 0 26 14" fill="none"><path d="M1 7h20" stroke="#00C2CB" stroke-width="2"/><path d="M18 2l6 5-6 5" stroke="#00C2CB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+
+    <!-- S5 -->
+    <div class="stage" onClick="{{ onSel5 }}" style="position:relative;width:150px;height:140px;flex-shrink:0;background:#112240;border:1px solid #1A2E4A;border-top:4px solid #FF6B6B;border-radius:14px;padding:15px 12px 12px;box-shadow:0 3px 12px rgba(0,0,0,0.25);cursor:pointer;display:flex;flex-direction:column;align-items:center;text-align:center">
+      <span style="width:34px;height:34px;border-radius:50%;background:rgba(255,107,107,0.16);display:flex;align-items:center;justify-content:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M12 3l8 4v5c0 4.5-3.2 7.7-8 9-4.8-1.3-8-4.5-8-9V7l8-4z" stroke="#FF6B6B" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="#FF6B6B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <div style="font-size:13px;color:#E6F1FF;font-weight:700;margin-top:9px;line-height:1.15">Safety evaluator</div>
+      <div style="font-size:10px;color:#8892B0;margin-top:5px;line-height:1.3">SILENT→NOTIFY→CONFIRM→BLOCK, + SUGGEST for proactive</div>
+      <span style="position:absolute;bottom:2px;right:10px;font-family:Georgia,serif;font-weight:700;font-size:38px;color:rgba(255,255,255,0.06)">5</span>
+      <sc-if value="{{ sel5 }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;inset:-2px;border-radius:15px;border:2px solid #FF6B6B;box-shadow:0 0 22px -4px #FF6B6B;pointer-events:none"></span></sc-if>
+    </div>
+    <div style="flex:1;display:flex;align-items:center;justify-content:center"><svg width="26" height="14" viewBox="0 0 26 14" fill="none"><path d="M1 7h20" stroke="#00C2CB" stroke-width="2"/><path d="M18 2l6 5-6 5" stroke="#00C2CB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+
+    <!-- S6 -->
+    <div class="stage" onClick="{{ onSel6 }}" style="position:relative;width:150px;height:140px;flex-shrink:0;background:#112240;border:1px solid #1A2E4A;border-top:4px solid #0D9488;border-radius:14px;padding:15px 12px 12px;box-shadow:0 3px 12px rgba(0,0,0,0.25);cursor:pointer;display:flex;flex-direction:column;align-items:center;text-align:center">
+      <span style="width:34px;height:34px;border-radius:50%;background:rgba(13,148,136,0.2);display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" stroke="#14B8A6" stroke-width="1.8"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1" stroke="#14B8A6" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+      <div style="font-size:13px;color:#E6F1FF;font-weight:700;margin-top:9px;line-height:1.15">Tool executor</div>
+      <div style="font-size:10px;color:#8892B0;margin-top:5px;line-height:1.3">ToolExecutorRegistry.invoke() → Android APIs</div>
+      <span style="position:absolute;bottom:2px;right:10px;font-family:Georgia,serif;font-weight:700;font-size:38px;color:rgba(255,255,255,0.06)">6</span>
+      <sc-if value="{{ sel6 }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;inset:-2px;border-radius:15px;border:2px solid #0D9488;box-shadow:0 0 22px -4px #0D9488;pointer-events:none"></span></sc-if>
+    </div>
+    <div style="flex:1;display:flex;align-items:center;justify-content:center"><svg width="26" height="14" viewBox="0 0 26 14" fill="none"><path d="M1 7h20" stroke="#00C2CB" stroke-width="2"/><path d="M18 2l6 5-6 5" stroke="#00C2CB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+
+    <!-- S7 -->
+    <div class="stage" onClick="{{ onSel7 }}" style="position:relative;width:150px;height:140px;flex-shrink:0;background:#112240;border:1px solid #1A2E4A;border-top:4px solid #00C2CB;border-radius:14px;padding:15px 12px 12px;box-shadow:0 3px 12px rgba(0,0,0,0.25);cursor:pointer;display:flex;flex-direction:column;align-items:center;text-align:center">
+      <span style="width:34px;height:34px;border-radius:50%;background:rgba(0,194,203,0.16);display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2 2-6z" stroke="#00C2CB" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
+      <div style="font-size:13px;color:#E6F1FF;font-weight:700;margin-top:9px;line-height:1.15">Result synthesizer</div>
+      <div style="font-size:10px;color:#8892B0;margin-top:5px;line-height:1.3">Typed output card → UI renderer or TTS</div>
+      <span style="position:absolute;bottom:2px;right:10px;font-family:Georgia,serif;font-weight:700;font-size:38px;color:rgba(255,255,255,0.06)">7</span>
+      <sc-if value="{{ sel7 }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;inset:-2px;border-radius:15px;border:2px solid #00C2CB;box-shadow:0 0 22px -4px #00C2CB;pointer-events:none"></span></sc-if>
+    </div>
+
+  </div>
+
+  <!-- ===== SELECTED DETAIL ===== -->
+  <div style="flex-shrink:0;margin-top:14px">{{ detailEl }}</div>
+
+  <!-- ===== THREE PANELS ===== -->
+  <div style="flex:1;display:flex;gap:14px;margin-top:14px;min-height:0">
+
+    <!-- PANEL 1 -->
+    <div style="flex:1;background:#0D1B2A;border:1px solid #1A2E4A;border-radius:14px;padding:16px 18px;box-shadow:0 3px 12px rgba(0,0,0,0.25);display:flex;flex-direction:column">
+      <div style="font-family:Consolas,monospace;font-size:9px;letter-spacing:4px;color:#9B6BF0;text-transform:uppercase;margin-bottom:14px">Two-stage routing</div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+        <span style="font-family:Consolas,monospace;font-size:11px;color:#8892B0">utterance</span>
+        <svg width="14" height="16" viewBox="0 0 14 16" fill="none"><path d="M7 1v9" stroke="#00C2CB" stroke-width="2"/><path d="M3 8l4 5 4-5" stroke="#00C2CB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div style="width:100%;background:#112240;border:1px solid #1A2E4A;border-radius:12px;padding:9px 12px">
+          <div style="font-family:Calibri,system-ui,sans-serif;font-size:12.5px;color:#E6F1FF;font-weight:600">Stage 1 · IntentClassification</div>
+          <div style="font-family:Consolas,monospace;font-size:10px;color:#8892B0;margin-top:3px">domain · capability · confidence · entities</div>
+        </div>
+        <svg width="14" height="16" viewBox="0 0 14 16" fill="none"><path d="M7 1v9" stroke="#00C2CB" stroke-width="2"/><path d="M3 8l4 5 4-5" stroke="#00C2CB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div style="width:100%;background:#112240;border:1px solid #1A2E4A;border-radius:12px;padding:9px 12px">
+          <div style="font-family:Calibri,system-ui,sans-serif;font-size:12.5px;color:#E6F1FF;font-weight:600">Stage 2 · AgentRouter.route()</div>
+        </div>
+        <div style="width:100%;display:flex;flex-direction:column;gap:6px;margin-top:8px">
+          <div style="display:flex;align-items:center;gap:9px"><span style="color:#64FFDA;font-family:Consolas,monospace;font-size:12px">→</span><span style="flex:1;font-family:Consolas,monospace;font-size:11px;color:#CCD6F6;background:rgba(100,255,218,0.08);border:1px solid rgba(100,255,218,0.3);border-radius:8px;padding:6px 10px">Resolved <span style="color:#8892B0">· single tool</span></span></div>
+          <div style="display:flex;align-items:center;gap:9px"><span style="color:#FFB347;font-family:Consolas,monospace;font-size:12px">→</span><span style="flex:1;font-family:Consolas,monospace;font-size:11px;color:#CCD6F6;background:rgba(255,179,71,0.08);border:1px solid rgba(255,179,71,0.3);border-radius:8px;padding:6px 10px">ResolvedWithAlternatives <span style="color:#8892B0">· best chosen</span></span></div>
+          <div style="display:flex;align-items:center;gap:9px"><span style="color:#FF6B6B;font-family:Consolas,monospace;font-size:12px">→</span><span style="flex:1;font-family:Consolas,monospace;font-size:11px;color:#CCD6F6;background:rgba(255,107,107,0.08);border:1px solid rgba(255,107,107,0.3);border-radius:8px;padding:6px 10px">NoCapability <span style="color:#8892B0">· fail closed</span></span></div>
+        </div>
+      </div>
+      <div style="flex:1"></div>
+      <div style="font-size:11px;color:#8892B0;font-style:italic;line-height:1.4;margin-top:12px">NoCapability = explicit refusal, never a hallucinated answer.</div>
+      <div style="font-size:11px;color:#8892B0;line-height:1.4;margin-top:8px">The same router resolves compound instructions ("block this number and delete our thread") into one multi-node TaskGraph across domains, and re-enters proactively: ScheduledIntentScheduler fires background-triggered graphs (day-ahead reminders, medicine schedules, frequent-destination routing) through this identical path, gated SUGGEST.</div>
+    </div>
+
+    <!-- PANEL 2 -->
+    <div style="flex:1;background:#0D1B2A;border:1px solid #1A2E4A;border-radius:14px;padding:16px 18px;box-shadow:0 3px 12px rgba(0,0,0,0.25);display:flex;flex-direction:column">
+      <div style="font-family:Consolas,monospace;font-size:9px;letter-spacing:4px;color:#FFB347;text-transform:uppercase;margin-bottom:16px">Confidence threshold + latency</div>
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:6px"><span style="font-family:Calibri,system-ui,sans-serif;font-size:12px;color:#CCD6F6">Fast path (rule ≥ 0.85)</span><span style="font-family:Consolas,monospace;font-size:11px;color:#64FFDA">~25–45ms</span></div>
+          <div style="height:12px;background:#112240;border-radius:6px;overflow:hidden"><div style="width:6%;height:100%;background:#64FFDA;border-radius:6px"></div></div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:6px"><span style="font-family:Calibri,system-ui,sans-serif;font-size:12px;color:#CCD6F6">LLM path (resolves in budget)</span><span style="font-family:Consolas,monospace;font-size:11px;color:#FFB347">~1.1–1.65s</span></div>
+          <div style="height:12px;background:#112240;border-radius:6px;overflow:hidden"><div style="width:75%;height:100%;background:#FFB347;border-radius:6px"></div></div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:6px"><span style="font-family:Calibri,system-ui,sans-serif;font-size:12px;color:#CCD6F6">Timeout → clarification</span><span style="font-family:Consolas,monospace;font-size:11px;color:#FF6B6B">≤ 1.2s ceiling</span></div>
+          <div style="position:relative;height:12px;background:#112240;border-radius:6px;overflow:hidden"><div style="width:100%;height:100%;background:rgba(255,107,107,0.55);border-radius:6px"></div></div>
+          <div style="position:relative;height:0"><div style="position:absolute;left:80%;top:-18px;height:22px;border-left:2px dashed #FF6B6B"></div><span style="position:absolute;left:calc(80% + 5px);top:-16px;font-family:Consolas,monospace;font-size:9px;color:#FF6B6B">1.2s</span></div>
+        </div>
+      </div>
+      <div style="flex:1"></div>
+      <div style="font-size:11px;color:#8892B0;line-height:1.4;margin-top:14px">1.2s hard timeout → ask a clarifying question, never block or guess.</div>
+    </div>
+
+    <!-- PANEL 3 -->
+    <div style="flex:1;background:#0D1B2A;border:1px solid #1A2E4A;border-radius:14px;padding:16px 18px;box-shadow:0 3px 12px rgba(0,0,0,0.25);display:flex;flex-direction:column">
+      <div style="font-family:Consolas,monospace;font-size:9px;letter-spacing:4px;color:#00C2CB;text-transform:uppercase;margin-bottom:8px">TaskGraph data model</div>
+      <svg width="100%" height="128" viewBox="0 0 340 128" fill="none">
+        <rect x="14" y="8" width="312" height="66" rx="10" stroke="#00C2CB" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.6"/>
+        <text x="24" y="22" fill="#00C2CB" font-family="Consolas" font-size="9" letter-spacing="1">parallel batch</text>
+        <path d="M88 58 L166 104" stroke="#00C2CB" stroke-width="2"/>
+        <path d="M252 58 L174 104" stroke="#00C2CB" stroke-width="2"/>
+        <circle cx="80" cy="46" r="20" fill="#112240" stroke="#64FFDA" stroke-width="1.8"/>
+        <text x="80" y="50" fill="#E6F1FF" font-family="Consolas" font-size="11" text-anchor="middle">n1</text>
+        <circle cx="260" cy="46" r="20" fill="#112240" stroke="#64FFDA" stroke-width="1.8"/>
+        <text x="260" y="50" fill="#E6F1FF" font-family="Consolas" font-size="11" text-anchor="middle">n2</text>
+        <circle cx="170" cy="106" r="20" fill="#112240" stroke="#00C2CB" stroke-width="1.8"/>
+        <text x="170" y="110" fill="#E6F1FF" font-family="Consolas" font-size="11" text-anchor="middle">n3</text>
+        <text x="80" y="86" fill="#8892B0" font-family="Consolas" font-size="8.5" text-anchor="middle">search_restaurants</text>
+        <text x="260" y="86" fill="#8892B0" font-family="Consolas" font-size="8.5" text-anchor="middle">calendar_read</text>
+        <text x="170" y="70" fill="#8892B0" font-family="Consolas" font-size="8.5" text-anchor="middle" opacity="0"> </text>
+      </svg>
+      <div style="font-family:Consolas,monospace;font-size:9px;color:#8892B0;text-align:center;margin-top:-4px">n3 · confirm_booking</div>
+      <div style="background:#08111C;border:1px solid #1A2E4A;border-radius:12px;padding:11px 13px;margin-top:12px">
+        <div style="font-family:Consolas,monospace;font-size:11px;line-height:1.75;color:#8892B0">toolName: <span style="color:#64FFDA">String</span><br>parameters: <span style="color:#64FFDA">Map&lt;String, ParamValue&gt;</span><br>dependsOn: <span style="color:#64FFDA">List&lt;String&gt;</span><br>status: <span style="color:#FFB347">PENDING | RUNNING | SUCCEEDED | FAILED</span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ===== BOTTOM STRIP ===== -->
+  <div style="flex-shrink:0;margin-top:14px">
+    <div style="font-family:Consolas,monospace;font-size:9px;letter-spacing:4px;color:#00C2CB;text-transform:uppercase;margin-bottom:9px">70 registered tools (ToolCatalog) · by domain, sample</div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+      <span style="font-family:Consolas,monospace;font-size:9px;color:#00C2CB;letter-spacing:1px;margin-right:2px">COMMS</span>
+      <span style="font-family:Consolas,monospace;font-size:10.5px;color:#00C2CB;background:rgba(0,194,203,0.1);border:1px solid rgba(0,194,203,0.35);border-radius:8px;padding:4px 10px">make_call</span>
+      <span style="font-family:Consolas,monospace;font-size:10.5px;color:#00C2CB;background:rgba(0,194,203,0.1);border:1px solid rgba(0,194,203,0.35);border-radius:8px;padding:4px 10px">send_sms</span>
+      <span style="font-family:Consolas,monospace;font-size:10.5px;color:#00C2CB;background:rgba(0,194,203,0.1);border:1px solid rgba(0,194,203,0.35);border-radius:8px;padding:4px 10px">read_contacts</span>
+      <span style="width:1px;height:18px;background:#1A2E4A;margin:0 4px"></span>
+      <span style="font-family:Consolas,monospace;font-size:9px;color:#64FFDA;letter-spacing:1px;margin-right:2px">CAL</span>
+      <span style="font-family:Consolas,monospace;font-size:10.5px;color:#64FFDA;background:rgba(100,255,218,0.1);border:1px solid rgba(100,255,218,0.35);border-radius:8px;padding:4px 10px">calendar_read</span>
+      <span style="font-family:Consolas,monospace;font-size:10.5px;color:#64FFDA;background:rgba(100,255,218,0.1);border:1px solid rgba(100,255,218,0.35);border-radius:8px;padding:4px 10px">calendar_write</span>
+      <span style="width:1px;height:18px;background:#1A2E4A;margin:0 4px"></span>
+      <span style="font-family:Consolas,monospace;font-size:9px;color:#FFB347;letter-spacing:1px;margin-right:2px">ALARM</span>
+      <span style="font-family:Consolas,monospace;font-size:10.5px;color:#FFB347;background:rgba(255,179,71,0.1);border:1px solid rgba(255,179,71,0.35);border-radius:8px;padding:4px 10px">set_alarm</span>
+      <span style="font-family:Consolas,monospace;font-size:10.5px;color:#FFB347;background:rgba(255,179,71,0.1);border:1px solid rgba(255,179,71,0.35);border-radius:8px;padding:4px 10px">cancel_alarm</span>
+      <span style="width:1px;height:18px;background:#1A2E4A;margin:0 4px"></span>
+      <span style="font-family:Consolas,monospace;font-size:9px;color:#9B6BF0;letter-spacing:1px;margin-right:2px">DEVICE</span>
+      <span style="font-family:Consolas,monospace;font-size:10.5px;color:#9B6BF0;background:rgba(124,58,237,0.12);border:1px solid rgba(124,58,237,0.4);border-radius:8px;padding:4px 10px">read_notifications</span>
+      <span style="font-family:Consolas,monospace;font-size:10.5px;color:#9B6BF0;background:rgba(124,58,237,0.12);border:1px solid rgba(124,58,237,0.4);border-radius:8px;padding:4px 10px">get_location</span>
+      <span style="font-family:Consolas,monospace;font-size:10.5px;color:#9B6BF0;background:rgba(124,58,237,0.12);border:1px solid rgba(124,58,237,0.4);border-radius:8px;padding:4px 10px">camera_ocr</span>
+      <span style="font-family:Consolas,monospace;font-size:10.5px;color:#9B6BF0;background:rgba(124,58,237,0.12);border:1px solid rgba(124,58,237,0.4);border-radius:8px;padding:4px 10px">summarize_text</span>
+      <span style="font-family:Consolas,monospace;font-size:10.5px;color:#9B6BF0;background:rgba(124,58,237,0.12);border:1px solid rgba(124,58,237,0.4);border-radius:8px;padding:4px 10px">memory_search</span>
+      <span style="width:1px;height:18px;background:#1A2E4A;margin:0 4px"></span>
+      <span style="font-family:Consolas,monospace;font-size:9px;color:#22B8D8;letter-spacing:1px;margin-right:2px">CONNECTIVITY</span>
+      <span style="font-family:Consolas,monospace;font-size:10.5px;color:#22B8D8;background:rgba(8,145,178,0.12);border:1px solid rgba(8,145,178,0.4);border-radius:8px;padding:4px 10px">wifi_connect</span>
+      <span style="font-family:Consolas,monospace;font-size:10.5px;color:#22B8D8;background:rgba(8,145,178,0.12);border:1px solid rgba(8,145,178,0.4);border-radius:8px;padding:4px 10px">bluetooth_on</span>
+      <span style="width:1px;height:18px;background:#1A2E4A;margin:0 4px"></span>
+      <span style="font-family:Consolas,monospace;font-size:9px;color:#14B8A6;letter-spacing:1px;margin-right:2px">PROACTIVE</span>
+      <span style="font-family:Consolas,monospace;font-size:10.5px;color:#14B8A6;background:rgba(13,148,136,0.12);border:1px solid rgba(13,148,136,0.4);border-radius:8px;padding:4px 10px">read_prescription</span>
+      <span style="font-family:Consolas,monospace;font-size:10.5px;color:#14B8A6;background:rgba(13,148,136,0.12);border:1px solid rgba(13,148,136,0.4);border-radius:8px;padding:4px 10px">save_named_place</span>
+      <span style="font-family:Consolas,monospace;font-size:10.5px;color:#14B8A6;background:rgba(13,148,136,0.12);border:1px solid rgba(13,148,136,0.4);border-radius:8px;padding:4px 10px">open_navigation</span>
+    </div>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:900}}">
+const STAGES = [
+  { n:1, color:'#00C2CB', cls:'UtteranceSource',   sig:'interface UtteranceSource { suspend fun capture(): Utterance }', note:'Utterance(text: String, source: InputMode, confidence: Float)' },
+  { n:2, color:'#64FFDA', cls:'ConcurrentClassifier', sig:'suspend fun classify(u: Utterance): Classification', note:'rule classifier ∥ domain sniffer via async { } … awaitAll()' },
+  { n:3, color:'#FFB347', cls:'ConfidenceGate',    sig:'fun route(c: Classification): Path = if (c.confidence >= 0.85f) Path.FAST else Path.LLM', note:'Path = FAST | LLM' },
+  { n:4, color:'#7C3AED', cls:'AgentRouter',       sig:'interface AgentRouter { fun route(intent: Intent): RouteResult }', note:'RouteResult = Resolved | ResolvedWithAlternatives | NoCapability' },
+  { n:5, color:'#FF6B6B', cls:'SafetyEvaluator',   sig:'interface SafetyEvaluator { fun evaluate(a: ToolCall): SafetyDecision }', note:'gate: SILENT | NOTIFY | CONFIRM | CONFIRM_BIOMETRIC | BLOCK | SUGGEST — SUGGEST is for proactive TaskGraphs fired by ScheduledIntentScheduler; it renders a dismissible card that only an explicit tap ever executes, through this same pipeline' },
+  { n:6, color:'#0D9488', cls:'ToolExecutor',      sig:'interface ToolExecutor<P, R> { suspend fun invoke(params: P): ToolResult<R> }', note:'registered in ToolExecutorRegistry, keyed by CapabilityTag' },
+  { n:7, color:'#00C2CB', cls:'ResultSynthesizer', sig:'interface ResultSynthesizer { fun render(r: ToolResult<*>): OutputCard }', note:'OutputCard → UI renderer, or spoken via Piper TTS' }
+];
+
+class Component extends DCLogic {
+  state = { sel: 0 };
+  pick(i){ this.setState({ sel: i }); }
+
+  detail(){
+    const h = React.createElement;
+    const s = STAGES[this.state.sel];
+    return h('div', { style:{ background:'#08111C', border:'1px solid '+s.color, borderRadius:14, padding:'13px 18px', boxShadow:'0 3px 12px rgba(0,0,0,0.25), 0 0 26px -14px '+s.color, display:'flex', alignItems:'center', gap:20 } },
+      h('div', { style:{ flexShrink:0 } },
+        h('div', { style:{ fontFamily:'Consolas,monospace', fontSize:8.5, letterSpacing:'3px', color:s.color, textTransform:'uppercase', marginBottom:5 } }, 'Stage '+s.n+' · primary class'),
+        h('div', { style:{ fontFamily:'Georgia,serif', fontWeight:700, fontSize:19, color:'#E6F1FF' } }, s.cls)
+      ),
+      h('div', { style:{ width:1, alignSelf:'stretch', background:'#1A2E4A' } }),
+      h('div', { style:{ minWidth:0 } },
+        h('div', { style:{ fontFamily:'Consolas,monospace', fontSize:13, color:'#CCD6F6', lineHeight:1.4 } }, s.sig),
+        h('div', { style:{ fontFamily:'Consolas,monospace', fontSize:11, color:'#8892B0', marginTop:5 } }, s.note)
+      )
+    );
+  }
+
+  renderVals(){
+    const v = { detailEl: this.detail() };
+    for (let i=0;i<7;i++){ v['sel'+(i+1)] = this.state.sel===i; v['onSel'+(i+1)] = () => this.pick(i); }
+    return v;
+  }
+}
+</script>
+</body>
+</html>

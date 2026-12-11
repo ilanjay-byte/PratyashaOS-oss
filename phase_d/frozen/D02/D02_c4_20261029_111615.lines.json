@@ -1,0 +1,74 @@
+[
+ {
+  "i": 1,
+  "n": 12,
+  "conf": 0.9314,
+  "text": "HORAMAVU HEALTH CENTER, Bangalore"
+ },
+ {
+  "i": 2,
+  "n": 12,
+  "conf": 0.9443,
+  "text": "Dr. Meena Iyer, MBBS"
+ },
+ {
+  "i": 3,
+  "n": 12,
+  "conf": 0.9778,
+  "text": "Reg. No. KMC-71904"
+ },
+ {
+  "i": 4,
+  "n": 12,
+  "conf": 0.9709,
+  "text": "Patient: Sunita Verma"
+ },
+ {
+  "i": 5,
+  "n": 12,
+  "conf": 0.9724,
+  "text": "Age/Sex: 34/F"
+ },
+ {
+  "i": 6,
+  "n": 12,
+  "conf": 0.9959,
+  "text": "Date: 14/09/2026"
+ },
+ {
+  "i": 7,
+  "n": 12,
+  "conf": 0.9938,
+  "text": "Diagnosis: Acute Gastritis"
+ },
+ {
+  "i": 8,
+  "n": 12,
+  "conf": 0.9842,
+  "text": "Vitals: BP 118/76 Pulse 82"
+ },
+ {
+  "i": 9,
+  "n": 12,
+  "conf": 0.9953,
+  "text": "Rx"
+ },
+ {
+  "i": 10,
+  "n": 12,
+  "conf": 0.9307,
+  "text": "1. Cap. Pantoprazole 40mg — 1-0-0 (OD) × 14 days"
+ },
+ {
+  "i": 11,
+  "n": 12,
+  "conf": 0.9952,
+  "text": "Advice: Avoid spicy food, review if symptoms persist."
+ },
+ {
+  "i": 12,
+  "n": 12,
+  "conf": 0.9067,
+  "text": "Dr. M. Iyer"
+ }
+]

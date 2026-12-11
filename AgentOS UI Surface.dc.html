@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#060911;font-family:Calibri,'Segoe UI',system-ui,sans-serif;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;align-items:center;gap:18px;padding:22px}
+  ::selection{background:rgba(0,194,203,0.3);color:#fff}
+  @keyframes micpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+  @keyframes ring{0%{transform:scale(1);opacity:.55}100%{transform:scale(2.1);opacity:0}}
+  @keyframes think{0%,80%,100%{transform:scale(.6);opacity:.35}40%{transform:scale(1);opacity:1}}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes wave{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
+  @keyframes blink{0%,100%{opacity:.25}50%{opacity:1}}
+  .fadein{animation:fade .32s ease}
+  .wbar{width:3px;background:#00C2CB;border-radius:2px;transform-origin:center;animation:wave 900ms ease-in-out infinite}
+</style>
+</helmet>
+
+<div style="display:flex;flex-direction:column;align-items:center;gap:14px">
+
+  <!-- state tabs -->
+  <div style="display:flex;gap:6px;background:#0D1B2A;border:1px solid #1A2E4A;border-radius:11px;padding:5px">
+    <sc-for list="{{ tabs }}" as="tab" hint-placeholder-count="5">
+      <button onClick="{{ tab.onClick }}" style="border:none;cursor:pointer;font-family:Consolas,monospace;font-size:11px;letter-spacing:.5px;padding:7px 13px;border-radius:8px;background:{{ tab.bg }};color:{{ tab.color }};transition:all .18s ease">{{ tab.label }}</button>
+    </sc-for>
+  </div>
+
+  <!-- ============ PHONE ============ -->
+  <div style="position:relative;width:390px;height:844px;background:#0A0E1A;border-radius:36px;overflow:hidden;box-shadow:0 24px 70px -20px rgba(0,0,0,0.8),0 0 0 1px #1A2E4A;display:flex;flex-direction:column">
+
+    <!-- ZONE 1 status strip -->
+    <div style="flex-shrink:0;height:28px;background:#0D1B2A;display:flex;align-items:center;justify-content:space-between;padding:0 16px">
+      <div style="display:flex;align-items:center;gap:7px"><span style="width:8px;height:8px;border-radius:50%;background:#00C2CB;box-shadow:0 0 7px #00C2CB"></span><span style="font-family:Consolas,monospace;font-size:10px;color:#8892B0;letter-spacing:.5px">AgentOS</span></div>
+      <div style="display:flex;align-items:center;gap:10px">
+        <span style="font-family:Consolas,monospace;font-size:10px;color:#FF6B6B;letter-spacing:.5px">OFFLINE</span>
+        <span style="font-family:Consolas,monospace;font-size:10px;color:#8892B0;letter-spacing:.5px">CPU <span style="color:#00C2CB">●</span></span>
+        <span style="font-family:Consolas,monospace;font-size:10px;color:#8892B0;letter-spacing:.5px">74%</span>
+      </div>
+    </div>
+
+    <!-- ZONE 2 output surface -->
+    <div style="flex:1;position:relative;min-height:0">{{ surface }}</div>
+
+    <!-- ZONE 3 intent bar -->
+    <div style="flex-shrink:0">{{ intentBar }}</div>
+
+  </div>
+
+  <div style="font-family:Consolas,monospace;font-size:10px;color:#8892B0;letter-spacing:.5px">Tap a state · tap the mic to toggle listening</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:440,&quot;height&quot;:940}}">
+const TABS = [
+  { key:'idle',    label:'IDLE' },
+  { key:'think',   label:'THINKING' },
+  { key:'text',    label:'TEXT' },
+  { key:'contact', label:'CONTACT' },
+  { key:'cal',     label:'CALENDAR' },
+  { key:'suggest', label:'SUGGESTIONS' }
+];
+
+class Component extends DCLogic {
+  state = { active:'idle', mic:false };
+  set(k){ this.setState({ active:k }); }
+  toggleMic(){ this.setState(s => ({ mic:!s.mic })); }
+
+  surfaceView(){
+    const h = React.createElement;
+    const k = this.state.active;
+    const wrap = (children) => h('div', { key:k, className:'fadein', style:{ position:'absolute', inset:0, display:'flex', flexDirection:'column', padding:'0 20px' } }, children);
+
+    if(k==='idle'){
+      return wrap(h('div', { style:{ flex:1, display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', gap:0 } },
+        h('div', { style:{ fontFamily:'Georgia,serif', fontSize:64, color:'#E6F1FF', letterSpacing:'-0.02em', lineHeight:1 } }, '08:42'),
+        h('div', { style:{ fontSize:14, color:'#8892B0', marginTop:12 } }, 'Tuesday, 7 July'),
+        h('div', { style:{ display:'flex', gap:8, marginTop:24 } },
+          ['📍 Koramangala','🚶 Walking','🌤 Bright'].map((p,i)=>h('span',{ key:i, style:{ fontFamily:'Calibri,system-ui,sans-serif', fontSize:11.5, color:'#CCD6F6', background:'#112240', border:'1px solid #1A2E4A', borderRadius:20, padding:'6px 11px', whiteSpace:'nowrap' } }, p))
+        )
+      ));
+    }
+    if(k==='think'){
+      return wrap(h('div', { style:{ flex:1, display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center' } },
+        h('div', { style:{ display:'flex', gap:9 } },
+          [0,1,2].map(i=>h('span',{ key:i, style:{ width:10, height:10, borderRadius:'50%', background:'#00C2CB', animation:'think 1.2s ease-in-out infinite', animationDelay:(i*0.16)+'s' } }))),
+        h('div', { style:{ fontSize:14, color:'#8892B0', marginTop:22, fontFamily:'Consolas,monospace' } }, 'Using calendar_read…')
+      ));
+    }
+    if(k==='text'){
+      return wrap(h('div', { style:{ flex:1, display:'flex', flexDirection:'column', justifyContent:'center' } },
+        h('div', { style:{ background:'#112240', border:'0.5px solid #1A2E4A', borderRadius:14, padding:'18px 18px 16px', boxShadow:'0 8px 24px rgba(0,0,0,0.35)' } },
+          h('div', { style:{ fontFamily:'Georgia,serif', fontSize:18, color:'#00C2CB', marginBottom:12 } }, "Here's what I found"),
+          h('p', { style:{ margin:'0 0 12px', fontSize:15, lineHeight:1.55, color:'#CCD6F6' } }, 'Your next free slot is Thursday afternoon. You have three meetings tomorrow, the first at 9 AM.'),
+          h('p', { style:{ margin:0, fontSize:15, lineHeight:1.55, color:'#CCD6F6' } }, 'I can block focus time or draft an agenda — just tell me which.'),
+          h('div', { style:{ marginTop:14, textAlign:'right', fontFamily:'Consolas,monospace', color:'#00C2CB', fontSize:14, letterSpacing:'2px', animation:'blink 1s ease-in-out infinite' } }, '●●●')
+        )
+      ));
+    }
+    if(k==='contact'){
+      return wrap(h('div', { style:{ flex:1, display:'flex', flexDirection:'column', justifyContent:'center' } },
+        h('div', { style:{ background:'#112240', border:'0.5px solid #1A2E4A', borderRadius:14, padding:18, boxShadow:'0 8px 24px rgba(0,0,0,0.35)' } },
+          h('div', { style:{ display:'flex', alignItems:'center', gap:14 } },
+            h('div', { style:{ width:52, height:52, borderRadius:'50%', background:'#00C2CB', color:'#0A0E1A', display:'flex', alignItems:'center', justifyContent:'center', fontFamily:'Georgia,serif', fontSize:24, fontWeight:700, flexShrink:0 } }, 'P'),
+            h('div', {}, h('div', { style:{ fontFamily:'Georgia,serif', fontSize:18, color:'#E6F1FF' } }, 'Priya Sharma'), h('div', { style:{ fontFamily:'Consolas,monospace', fontSize:12, color:'#8892B0', marginTop:3 } }, '+91 98765 43210'))
+          ),
+          h('button', { style:{ width:'100%', marginTop:16, height:46, border:'none', borderRadius:12, background:'#00C2CB', color:'#0A0E1A', fontFamily:'Calibri,system-ui,sans-serif', fontSize:15, fontWeight:700, cursor:'pointer', display:'flex', alignItems:'center', justifyContent:'center', gap:8 } }, '📞  Call')
+        )
+      ));
+    }
+    if(k==='suggest'){
+      return wrap(h('div', { style:{ flex:1, display:'flex', flexDirection:'column', justifyContent:'center' } },
+        h('div', { style:{ fontFamily:'Consolas,monospace', fontSize:9, letterSpacing:'4px', color:'#00C2CB', textTransform:'uppercase', marginBottom:10 } }, 'Suggestions'),
+        h('div', { style:{ display:'flex', alignItems:'flex-start', gap:12, background:'#112240', border:'0.5px solid #1A2E4A', borderRadius:14, padding:16, boxShadow:'0 8px 24px rgba(0,0,0,0.35)' } },
+          h('div', { style:{ width:34, height:34, borderRadius:'50%', background:'rgba(100,255,218,0.12)', display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0, fontSize:16 } }, '💡'),
+          h('div', { style:{ flex:1 } }, h('div', { style:{ fontSize:14.5, color:'#E6F1FF', lineHeight:1.4 } }, 'Set daily reminders for AVAS 10mg, 1x/day for 90 days?')),
+          h('div', { style:{ display:'flex', gap:6, flexShrink:0 } },
+            h('button', { style:{ width:28, height:28, borderRadius:'50%', border:'none', background:'rgba(0,194,203,0.15)', color:'#00C2CB', cursor:'pointer', fontSize:14 } }, '✓'),
+            h('button', { style:{ width:28, height:28, borderRadius:'50%', border:'none', background:'rgba(136,146,176,0.15)', color:'#8892B0', cursor:'pointer', fontSize:13 } }, '✕')
+          )
+        ),
+        h('div', { style:{ marginTop:10, fontSize:11, color:'#8892B0', lineHeight:1.5 } }, 'Proactive — the app proposed this on its own. Renders inline, not as a blocking sheet; nothing executes without the ✓ tap.')
+      ));
+    }
+    // cal
+    const events = [
+      { t:'09:00', title:'Team standup', loc:'Meet · Design room' },
+      { t:'11:30', title:'1:1 with Rahul', loc:'Cafeteria, 3rd floor' },
+      { t:'16:00', title:'Design review', loc:'Room Nebula' }
+    ];
+    return wrap(h('div', { style:{ flex:1, display:'flex', flexDirection:'column', justifyContent:'center' } },
+      h('div', { style:{ background:'#112240', border:'0.5px solid #1A2E4A', borderRadius:14, padding:'16px 18px', boxShadow:'0 8px 24px rgba(0,0,0,0.35)' } },
+        h('div', { style:{ fontFamily:'Consolas,monospace', fontSize:9, letterSpacing:'4px', color:'#00C2CB', textTransform:'uppercase', marginBottom:14 } }, 'Today'),
+        events.map((e,i)=>h('div',{ key:i, style:{ display:'flex', gap:12, alignItems:'baseline', padding:'11px 0', borderTop: i? '1px solid #1A2E4A':'none' } },
+          h('span', { style:{ fontFamily:'Consolas,monospace', fontSize:13, color:'#64FFDA', width:52, flexShrink:0 } }, e.t),
+          h('div', {}, h('div', { style:{ fontSize:14, color:'#E6F1FF' } }, e.title), h('div', { style:{ fontSize:11, color:'#8892B0', marginTop:2 } }, e.loc))
+        )),
+        h('div', { style:{ borderTop:'1px solid #1A2E4A', paddingTop:11, marginTop:4, fontSize:12, color:'#8892B0', fontStyle:'italic' } }, 'No more events today')
+      )
+    ));
+  }
+
+  intentBarView(){
+    const h = React.createElement;
+    const mic = this.state.mic;
+    const micBtn = h('button', { onClick:()=>this.toggleMic(), style:{ position:'relative', width:48, height:48, borderRadius:'50%', border:'none', cursor:'pointer', flexShrink:0, background: mic?'#00C2CB':'#1A2E4A', display:'flex', alignItems:'center', justifyContent:'center', animation: mic?'micpulse 600ms ease-in-out infinite':'none' } },
+      mic ? h('span', { style:{ position:'absolute', inset:0, borderRadius:'50%', border:'2px solid #00C2CB', animation:'ring 1.2s ease-out infinite' } }) : null,
+      h('svg', { width:20, height:20, viewBox:'0 0 24 24', fill:'none' },
+        h('rect', { x:9, y:3, width:6, height:11, rx:3, fill: mic?'#0A0E1A':'#E6F1FF' }),
+        h('path', { d:'M6 11a6 6 0 0012 0M12 17v3', stroke: mic?'#0A0E1A':'#E6F1FF', strokeWidth:1.8, strokeLinecap:'round' })
+      )
+    );
+
+    if(!mic){
+      // collapsed
+      return h('div', { style:{ height:64, background:'#112240', boxShadow:'0 -8px 24px rgba(0,0,0,0.4)', display:'flex', alignItems:'center', gap:12, padding:'0 14px 0 20px' } },
+        h('span', { style:{ flex:1, fontSize:16, color:'#8892B0' } }, 'What would you like to do?'),
+        micBtn
+      );
+    }
+    // expanded
+    return h('div', { style:{ minHeight:160, background:'#112240', boxShadow:'0 -8px 24px rgba(0,0,0,0.4)', display:'flex', flexDirection:'column', padding:'16px 20px 14px' } },
+      h('div', { style:{ fontFamily:'Consolas,monospace', fontSize:9, letterSpacing:'3px', color:'#00C2CB', textTransform:'uppercase', marginBottom:10 } }, 'Listening…'),
+      h('div', { style:{ flex:1, fontSize:16, lineHeight:1.5, color:'#64FFDA' } }, 'Call Priya and tell her', h('span',{ style:{ color:'#8892B0' } }, '…')),
+      h('div', { style:{ display:'flex', alignItems:'center', justifyContent:'space-between', gap:14, marginTop:14 } },
+        h('div', { style:{ flex:1, display:'flex', alignItems:'center', gap:3, height:34 } },
+          Array.from({length:20}).map((_,i)=>h('span',{ key:i, className:'wbar', style:{ height:'100%', animationDelay:(i*0.06)+'s', opacity:0.5+0.5*Math.abs(Math.sin(i)) } }))),
+        micBtn
+      )
+    );
+  }
+
+  renderVals(){
+    const active = this.state.active;
+    return {
+      tabs: TABS.map(t => ({
+        label:t.label,
+        onClick:()=>this.set(t.key),
+        bg: active===t.key ? 'rgba(0,194,203,0.16)' : 'transparent',
+        color: active===t.key ? '#00C2CB' : '#8892B0'
+      })),
+      surface: this.surfaceView(),
+      intentBar: this.intentBarView()
+    };
+  }
+}
+</script>
+</body>
+</html>

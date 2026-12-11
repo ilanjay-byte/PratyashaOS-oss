@@ -1,0 +1,20 @@
+{
+ "doc": "D13",
+ "capture": 2,
+ "build": "f1f56f0",
+ "time": "2026-10-29 11:55:04.146",
+ "condition": "clean",
+ "photo_device_file": "1793255104148_03dab255-60ad-4e26-a4c1-a1d1347ac106.jpg",
+ "doc_confidence": 0.9003518,
+ "gate_tau": 0.87,
+ "gate_passed": true,
+ "outcome": "extracted",
+ "gemma_raw": "[{\"name\":\"Sunrise Family Clinic\",\"dose\":\"10mg\",\"timesPerDay\":1,\"durationDays\":90}]",
+ "backstop_dropped": [
+  "Sunrise Family Clinic"
+ ],
+ "proposed_count": 0,
+ "final_cards": [],
+ "gemma_attribution": "sequential",
+ "notes": []
+}

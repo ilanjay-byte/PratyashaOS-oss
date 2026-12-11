@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#060911;font-family:Calibri,'Segoe UI',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  ::selection{background:rgba(0,194,203,0.3);color:#fff}
+  .band{transition:box-shadow .15s ease,opacity .18s ease,transform .12s ease}
+  .band:hover{transform:translateX(2px)}
+  .pmark{transition:all .16s ease}
+  a{color:inherit}
+</style>
+</helmet>
+
+<div style="position:relative;width:1280px;height:1000px;background:#0A0E1A;color:#CCD6F6;padding:20px 28px 16px;display:flex;flex-direction:column;overflow:hidden">
+
+  <!-- HEADER -->
+  <div style="flex-shrink:0;margin-bottom:11px">
+    <div style="font-family:Consolas,monospace;font-size:9px;letter-spacing:4px;color:#00C2CB;text-transform:uppercase">AgentOS&nbsp;&nbsp;·&nbsp;&nbsp;Complete Architecture&nbsp;&nbsp;·&nbsp;&nbsp;F34 hardware-verified</div>
+    <div style="font-family:Georgia,serif;font-weight:700;font-size:25px;color:#E6F1FF;margin-top:5px;letter-spacing:-0.01em">Five layers, one proactive loop. One intent. Fully offline.</div>
+  </div>
+
+  <!-- BODY: bands + sidebar -->
+  <div style="flex:1;display:flex;gap:12px;min-height:0">
+
+    <!-- BANDS COLUMN -->
+    <div style="flex:1;display:flex;flex-direction:column;min-width:0">
+
+      <!-- BAND 1 UI -->
+      <div class="band" onClick="{{ onBandUI }}" style="height:132px;display:flex;gap:2px;cursor:pointer;border-radius:12px;box-shadow:{{ ringUI }}">
+        <div style="width:52px;flex-shrink:0;background:rgba(124,58,237,0.16);border:1px solid rgba(124,58,237,0.45);border-radius:10px 0 0 10px;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;transform:rotate(180deg);font-family:Consolas,monospace;font-size:10px;letter-spacing:3px;color:#9B6BF0;opacity:{{ mainDim }}">UI</div>
+        <div style="flex:1;display:flex;gap:2px;min-width:0">
+          <div style="width:322px;flex-shrink:0;background:rgba(124,58,237,0.09);border:1px solid #1A2E4A;border-left:4px solid #7C3AED;padding:11px 14px;opacity:{{ mainDim }}">
+            <div style="font-family:Georgia,serif;font-weight:700;font-size:16px;color:#E6F1FF">UI Surface</div>
+            <div style="font-size:11px;color:#8892B0;margin-top:3px;line-height:1.35">Jetpack Compose — intent bar, output renderer, confirm gates</div>
+            <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:10px">
+              <span style="font-family:Consolas,monospace;font-size:9px;color:#CCD6F6;background:#112240;border:1px solid #1A2E4A;border-radius:6px;padding:3px 7px">IntentBar</span>
+              <span style="font-family:Consolas,monospace;font-size:9px;color:#CCD6F6;background:#112240;border:1px solid #1A2E4A;border-radius:6px;padding:3px 7px">OutputSurface</span>
+              <span style="font-family:Consolas,monospace;font-size:9px;color:#CCD6F6;background:#112240;border:1px solid #1A2E4A;border-radius:6px;padding:3px 7px">ConfirmSheet</span>
+              <span style="font-family:Consolas,monospace;font-size:9px;color:#CCD6F6;background:#112240;border:1px solid #1A2E4A;border-radius:6px;padding:3px 7px">MediaPlayer</span>
+              <span style="font-family:Consolas,monospace;font-size:9px;color:#64FFDA;background:rgba(100,255,218,0.08);border:1px solid rgba(100,255,218,0.3);border-radius:6px;padding:3px 7px">SuggestionsSummary</span>
+              <span style="font-family:Consolas,monospace;font-size:9px;color:#64FFDA;background:rgba(100,255,218,0.08);border:1px solid rgba(100,255,218,0.3);border-radius:6px;padding:3px 7px">CameraViewfinder</span>
+              <span style="font-family:Consolas,monospace;font-size:9px;color:#CCD6F6;background:#112240;border:1px solid #1A2E4A;border-radius:6px;padding:3px 7px">CallScreen</span>
+            </div>
+          </div>
+          <div style="flex:1;background:#0D1B2A;border:1px solid #1A2E4A;padding:11px 14px;min-width:0;opacity:{{ mainDim }};display:flex;flex-direction:column;justify-content:center;gap:7px">
+            <div style="display:flex;align-items:center;gap:6px;font-family:Consolas,monospace;font-size:9.5px;flex-wrap:wrap"><span style="color:#CCD6F6;background:#112240;border:1px solid #1A2E4A;border-radius:5px;padding:2px 6px">Text</span><span style="color:#00C2CB">→</span><span style="color:#8892B0">AgentShell</span><span style="color:#00C2CB">→</span><span style="color:#64FFDA;background:rgba(100,255,218,0.08);border:1px solid rgba(100,255,218,0.3);border-radius:5px;padding:2px 6px">Card</span></div>
+            <div style="display:flex;align-items:center;gap:6px;font-family:Consolas,monospace;font-size:9.5px;flex-wrap:wrap"><span style="color:#CCD6F6;background:#112240;border:1px solid #1A2E4A;border-radius:5px;padding:2px 6px">Voice</span><span style="color:#9B6BF0">→ STT</span><span style="color:#00C2CB">→</span><span style="color:#8892B0">AgentShell</span><span style="color:#00C2CB">→</span><span style="color:#64FFDA;background:rgba(100,255,218,0.08);border:1px solid rgba(100,255,218,0.3);border-radius:5px;padding:2px 6px">Card + TTS</span></div>
+            <div style="display:flex;align-items:center;gap:6px;font-family:Consolas,monospace;font-size:9.5px;flex-wrap:wrap"><span style="color:#CCD6F6;background:#112240;border:1px solid #1A2E4A;border-radius:5px;padding:2px 6px">Media</span><span style="color:#00C2CB">→</span><span style="color:#8892B0">MediaController</span><span style="color:#00C2CB">→</span><span style="color:#64FFDA;background:rgba(100,255,218,0.08);border:1px solid rgba(100,255,218,0.3);border-radius:5px;padding:2px 6px">Player</span></div>
+          </div>
+          <div style="width:200px;flex-shrink:0;background:#0D1B2A;border:1px solid #1A2E4A;border-radius:0 10px 10px 0;padding:11px 13px;opacity:{{ futureDim }}">
+            <div style="font-family:Consolas,monospace;font-size:8px;letter-spacing:2px;color:#FFB347;text-transform:uppercase;margin-bottom:8px">Built, not shown left</div>
+            <div style="display:flex;flex-direction:column;gap:5px">
+              <span style="font-family:Consolas,monospace;font-size:9.5px;color:#CCD6F6;background:#112240;border:1px solid #1A2E4A;border-radius:6px;padding:3px 7px">RemindersSummary</span>
+              <span style="font-family:Consolas,monospace;font-size:9.5px;color:#CCD6F6;background:#112240;border:1px solid #1A2E4A;border-radius:6px;padding:3px 7px">MedicationsSummary</span>
+              <span style="font-family:Consolas,monospace;font-size:9.5px;color:#8892B0;background:#112240;border:1px dashed #374151;border-radius:6px;padding:3px 7px">ActivityLog — designed, not built</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- arrow 1→2 -->
+      <div style="height:15px;display:flex;align-items:center;padding:0 56px;justify-content:space-between;opacity:{{ mainDim }}">
+        <span style="font-family:Consolas,monospace;font-size:8px;color:#00C2CB">↓ Intent submitted</span>
+        <span style="font-family:Consolas,monospace;font-size:8px;color:#00C2CB">OutputCard returned ↑</span>
+      </div>
+
+      <!-- BAND 2 ORCH -->
+      <div class="band" onClick="{{ onBandOrch }}" style="height:150px;display:flex;gap:2px;cursor:pointer;border-radius:12px;box-shadow:{{ ringOrch }}">
+        <div style="width:52px;flex-shrink:0;background:rgba(8,145,178,0.16);border:1px solid rgba(8,145,178,0.5);border-radius:10px 0 0 10px;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;transform:rotate(180deg);font-family:Consolas,monospace;font-size:10px;letter-spacing:3px;color:#22B8D8;opacity:{{ mainDim }}">ORCH</div>
+        <div style="flex:1;display:flex;gap:2px;min-width:0">
+          <div style="width:322px;flex-shrink:0;background:rgba(8,145,178,0.09);border:1px solid #1A2E4A;border-left:4px solid #0891B2;padding:11px 14px;opacity:{{ mainDim }}">
+            <div style="font-family:Georgia,serif;font-weight:700;font-size:16px;color:#E6F1FF">Orchestration Engine</div>
+            <div style="font-family:Consolas,monospace;font-size:9.5px;color:#8892B0;margin-top:5px;line-height:1.5">GatedRetrievalCoordinator → AgentRouter → SafetyEvaluator</div>
+          </div>
+          <div style="flex:1;background:#0D1B2A;border:1px solid #1A2E4A;padding:11px 14px;min-width:0;opacity:{{ mainDim }};display:flex;flex-direction:column;justify-content:center">
+            <div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap">
+              <span style="font-family:Consolas,monospace;font-size:9.5px;color:#CCD6F6;background:#112240;border:1px solid #1A2E4A;border-radius:6px;padding:4px 8px">Classify</span><span style="color:#22B8D8">→</span>
+              <span style="font-family:Consolas,monospace;font-size:9.5px;color:#CCD6F6;background:#112240;border:1px solid #1A2E4A;border-radius:6px;padding:4px 8px">Route</span><span style="color:#22B8D8">→</span>
+              <span style="font-family:Consolas,monospace;font-size:9.5px;color:#FF6B6B;background:rgba(255,107,107,0.09);border:1px solid rgba(255,107,107,0.4);border-radius:6px;padding:4px 8px">Safety Gate</span><span style="color:#22B8D8">→</span>
+              <span style="font-family:Consolas,monospace;font-size:9.5px;color:#CCD6F6;background:#112240;border:1px solid #1A2E4A;border-radius:6px;padding:4px 8px">Execute</span><span style="color:#22B8D8">→</span>
+              <span style="font-family:Consolas,monospace;font-size:9.5px;color:#CCD6F6;background:#112240;border:1px solid #1A2E4A;border-radius:6px;padding:4px 8px">Synthesize</span>
+            </div>
+            <div style="font-family:Consolas,monospace;font-size:9px;color:#8892B0;margin-top:11px">1.2s hard timeout · fail closed · SILENT→NOTIFY→CONFIRM→BLOCK, plus SUGGEST (proactive, never auto-executes)</div>
+          </div>
+          <div style="width:200px;flex-shrink:0;background:#0D1B2A;border:1px solid #1A2E4A;border-radius:0 10px 10px 0;padding:11px 13px;opacity:{{ mainDim }}">
+            <div style="font-family:Consolas,monospace;font-size:8px;letter-spacing:2px;color:#22B8D8;text-transform:uppercase;margin-bottom:8px">Data models</div>
+            <div style="display:flex;flex-wrap:wrap;gap:5px">
+              <span style="font-family:Consolas,monospace;font-size:9px;color:#CCD6F6;background:#112240;border:1px solid #1A2E4A;border-radius:6px;padding:3px 7px">TaskGraph</span>
+              <span style="font-family:Consolas,monospace;font-size:9px;color:#CCD6F6;background:#112240;border:1px solid #1A2E4A;border-radius:6px;padding:3px 7px">CapabilityTag</span>
+              <span style="font-family:Consolas,monospace;font-size:9px;color:#CCD6F6;background:#112240;border:1px solid #1A2E4A;border-radius:6px;padding:3px 7px">ToolSpec</span>
+              <span style="font-family:Consolas,monospace;font-size:9px;color:#CCD6F6;background:#112240;border:1px solid #1A2E4A;border-radius:6px;padding:3px 7px">ToolResult</span>
+              <span style="font-family:Consolas,monospace;font-size:9px;color:#64FFDA;background:rgba(100,255,218,0.08);border:1px solid rgba(100,255,218,0.3);border-radius:6px;padding:3px 7px">ScheduledIntent</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- arrow 2→3/4 -->
+      <div style="height:15px;display:flex;align-items:center;padding:0 56px;justify-content:space-between;opacity:{{ mainDim }}">
+        <span style="font-family:Consolas,monospace;font-size:8px;color:#0D9488">↓ classifyIntent() / embed()</span>
+        <span style="font-family:Consolas,monospace;font-size:8px;color:#8892B0">ToolExecutorRegistry.invoke() ↓</span>
+      </div>
+
+      <!-- BAND 3 AI -->
+      <div class="band" onClick="{{ onBandAI }}" style="height:132px;display:flex;gap:2px;cursor:pointer;border-radius:12px;box-shadow:{{ ringAI }}">
+        <div style="width:52px;flex-shrink:0;background:rgba(13,148,136,0.18);border:1px solid rgba(13,148,136,0.5);border-radius:10px 0 0 10px;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;transform:rotate(180deg);font-family:Consolas,monospace;font-size:10px;letter-spacing:3px;color:#14B8A6;opacity:{{ mainDim }}">AI</div>
+        <div style="flex:1;display:flex;gap:2px;min-width:0">
+          <div style="width:322px;flex-shrink:0;background:rgba(13,148,136,0.1);border:1px solid #1A2E4A;border-left:4px solid #0D9488;padding:11px 14px;opacity:{{ mainDim }}">
+            <div style="font-family:Georgia,serif;font-weight:700;font-size:16px;color:#E6F1FF">On-Device AI Runtime</div>
+            <div style="font-family:Consolas,monospace;font-size:9px;color:#8892B0;margin-top:5px;line-height:1.5">llama.cpp JNI + ONNX Runtime — both CPU-only on this SoC (real finding below)</div>
+          </div>
+          <div style="flex:1;background:#0D1B2A;border:1px solid #1A2E4A;padding:11px 14px;min-width:0;opacity:{{ mainDim }};display:flex;align-items:center;gap:9px">
+            <div style="flex:1;background:#112240;border:1px solid rgba(0,194,203,0.4);border-radius:9px;padding:9px 11px"><div style="font-family:Consolas,monospace;font-size:9px;color:#00C2CB;font-weight:600">CPU — A78 (llama.cpp)</div><div style="font-family:Consolas,monospace;font-size:10px;color:#CCD6F6;margin-top:4px">Qwen2-VL-2B</div></div>
+            <span style="font-family:Consolas,monospace;font-size:10px;color:#64FFDA">∥</span>
+            <div style="flex:1;background:#112240;border:1px solid rgba(0,194,203,0.4);border-radius:9px;padding:9px 11px"><div style="font-family:Consolas,monospace;font-size:9px;color:#00C2CB;font-weight:600">CPU — A78 (ONNX RT)</div><div style="font-family:Consolas,monospace;font-size:10px;color:#CCD6F6;margin-top:4px">Whisper · Piper · MiniLM · Tesseract</div></div>
+          </div>
+          <div style="width:200px;flex-shrink:0;background:#0D1B2A;border:1px solid #1A2E4A;border-radius:0 10px 10px 0;padding:11px 13px;opacity:{{ mainDim }};display:flex;flex-direction:column;gap:6px;justify-content:center">
+            <span style="font-family:Consolas,monospace;font-size:9px;color:#64FFDA;background:rgba(100,255,218,0.08);border:1px solid rgba(100,255,218,0.3);border-radius:6px;padding:4px 8px;text-align:center">No cloud</span>
+            <span style="font-family:Consolas,monospace;font-size:9px;color:#00C2CB;background:rgba(0,194,203,0.08);border:1px solid rgba(0,194,203,0.3);border-radius:6px;padding:4px 8px;text-align:center">≤ 453 MB resident</span>
+            <span style="font-family:Consolas,monospace;font-size:9px;color:#FFB347;background:rgba(255,179,71,0.08);border:1px solid rgba(255,179,71,0.3);border-radius:6px;padding:4px 8px;text-align:center">GBNF constrained</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- arrow 3→5 -->
+      <div style="height:15px;display:flex;align-items:center;padding:0 56px;justify-content:space-between;opacity:{{ mainDim }}">
+        <span style="font-family:Consolas,monospace;font-size:8px;color:#00C2CB">↓ llama.cpp → cpu0+cpu1 pinned</span>
+        <span style="font-family:Consolas,monospace;font-size:8px;color:#9B6BF0">ONNX → NNAPI → APU ↓</span>
+      </div>
+
+      <!-- BAND 4 NATIVE -->
+      <div class="band" onClick="{{ onBandNative }}" style="height:150px;display:flex;gap:2px;cursor:pointer;border-radius:12px;box-shadow:{{ ringNative }}">
+        <div style="width:52px;flex-shrink:0;background:rgba(55,65,81,0.4);border:1px solid #4b5563;border-radius:10px 0 0 10px;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;transform:rotate(180deg);font-family:Consolas,monospace;font-size:9px;letter-spacing:2px;color:#9aa6b8;opacity:{{ mainDim }}">NATIVE</div>
+        <div style="flex:1;display:flex;gap:2px;min-width:0">
+          <div style="width:322px;flex-shrink:0;background:rgba(55,65,81,0.18);border:1px solid #1A2E4A;border-left:4px solid #374151;padding:11px 14px;opacity:{{ mainDim }}">
+            <div style="font-family:Georgia,serif;font-weight:700;font-size:16px;color:#E6F1FF">Native Capabilities</div>
+            <div style="font-family:Consolas,monospace;font-size:9.5px;color:#8892B0;margin-top:5px;line-height:1.5">108 tools across 13 domains + SensorFusionService</div>
+          </div>
+          <div style="flex:1;background:#0D1B2A;border:1px solid #1A2E4A;padding:10px 13px;min-width:0;opacity:{{ mainDim }};display:flex;flex-direction:column;justify-content:center;gap:5px">
+            <div style="display:flex;gap:5px"><span style="font-family:Consolas,monospace;font-size:8.5px;color:#00C2CB;background:rgba(0,194,203,0.1);border:1px solid rgba(0,194,203,0.35);border-radius:5px;padding:3px 7px">make_call</span><span style="font-family:Consolas,monospace;font-size:8.5px;color:#00C2CB;background:rgba(0,194,203,0.1);border:1px solid rgba(0,194,203,0.35);border-radius:5px;padding:3px 7px">hold_call</span><span style="font-family:Consolas,monospace;font-size:8.5px;color:#00C2CB;background:rgba(0,194,203,0.1);border:1px solid rgba(0,194,203,0.35);border-radius:5px;padding:3px 7px">send_sms</span><span style="font-family:Consolas,monospace;font-size:8.5px;color:#00C2CB;background:rgba(0,194,203,0.1);border:1px solid rgba(0,194,203,0.35);border-radius:5px;padding:3px 7px">delete_message_thread</span></div>
+            <div style="display:flex;gap:5px"><span style="font-family:Consolas,monospace;font-size:8.5px;color:#64FFDA;background:rgba(100,255,218,0.1);border:1px solid rgba(100,255,218,0.35);border-radius:5px;padding:3px 7px">calendar_write</span><span style="font-family:Consolas,monospace;font-size:8.5px;color:#FFB347;background:rgba(255,179,71,0.1);border:1px solid rgba(255,179,71,0.35);border-radius:5px;padding:3px 7px">set_alarm</span><span style="font-family:Consolas,monospace;font-size:8.5px;color:#9B6BF0;background:rgba(124,58,237,0.12);border:1px solid rgba(124,58,237,0.4);border-radius:5px;padding:3px 7px">wifi_connect</span><span style="font-family:Consolas,monospace;font-size:8.5px;color:#9B6BF0;background:rgba(124,58,237,0.12);border:1px solid rgba(124,58,237,0.4);border-radius:5px;padding:3px 7px">bluetooth_on</span></div>
+            <div style="display:flex;gap:5px;flex-wrap:wrap"><span style="font-family:Consolas,monospace;font-size:8.5px;color:#9B6BF0;background:rgba(124,58,237,0.12);border:1px solid rgba(124,58,237,0.4);border-radius:5px;padding:3px 7px">get_location</span><span style="font-family:Consolas,monospace;font-size:8.5px;color:#9B6BF0;background:rgba(124,58,237,0.12);border:1px solid rgba(124,58,237,0.4);border-radius:5px;padding:3px 7px">open_navigation</span><span style="font-family:Consolas,monospace;font-size:8.5px;color:#9B6BF0;background:rgba(124,58,237,0.12);border:1px solid rgba(124,58,237,0.4);border-radius:5px;padding:3px 7px">read_prescription</span><span style="font-family:Consolas,monospace;font-size:8.5px;color:#9B6BF0;background:rgba(124,58,237,0.12);border:1px solid rgba(124,58,237,0.4);border-radius:5px;padding:3px 7px">save_named_place</span><span style="font-family:Consolas,monospace;font-size:8.5px;color:#9B6BF0;background:rgba(124,58,237,0.12);border:1px solid rgba(124,58,237,0.4);border-radius:5px;padding:3px 7px">memory_search</span></div>
+          </div>
+          <div style="width:200px;flex-shrink:0;background:#0D1B2A;border:1px solid #1A2E4A;border-radius:0 10px 10px 0;padding:10px 12px;opacity:{{ mainDim }}">
+            <div style="font-family:Consolas,monospace;font-size:8px;letter-spacing:2px;color:#00C2CB;text-transform:uppercase;margin-bottom:6px">Sensor feeds</div>
+            <div style="font-family:Consolas,monospace;font-size:8.5px;color:#8892B0;line-height:1.65">Accel+Gyro <span style="color:#00C2CB">→</span> ActivityState<br>GPS <span style="color:#00C2CB">→</span> LocationContext<br>Light <span style="color:#00C2CB">→</span> LightCondition<br>Proximity <span style="color:#00C2CB">→</span> deviceInPocket<br>Baro <span style="color:#00C2CB">→</span> altitudeM</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- arrow 4→5 -->
+      <div style="height:15px;display:flex;align-items:center;padding:0 56px;opacity:{{ mainDim }}">
+        <span style="font-family:Consolas,monospace;font-size:8px;color:#8892B0">↓ Android APIs → HAL → hardware</span>
+      </div>
+
+      <!-- BAND 5 HW -->
+      <div class="band" onClick="{{ onBandHW }}" style="height:98px;display:flex;gap:2px;cursor:pointer;border-radius:12px;box-shadow:{{ ringHW }}">
+        <div style="width:52px;flex-shrink:0;background:rgba(31,41,55,0.6);border:1px solid #374151;border-radius:10px 0 0 10px;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;transform:rotate(180deg);font-family:Consolas,monospace;font-size:10px;letter-spacing:3px;color:#8892B0;opacity:{{ mainDim }}">HW</div>
+        <div style="flex:1;display:flex;gap:2px;min-width:0">
+          <div style="width:322px;flex-shrink:0;background:rgba(31,41,55,0.35);border:1px solid #1A2E4A;border-left:4px solid #1F2937;padding:11px 14px;opacity:{{ mainDim }};display:flex;flex-direction:column;justify-content:center">
+            <div style="font-family:Georgia,serif;font-weight:700;font-size:15px;color:#E6F1FF">Galaxy F34 5G (SM-E346B)</div>
+            <div style="font-family:Consolas,monospace;font-size:9.5px;color:#8892B0;margin-top:3px">Exynos 1280</div>
+          </div>
+          <div style="flex:1;background:#0D1B2A;border:1px solid #1A2E4A;padding:11px 12px;min-width:0;opacity:{{ mainDim }};display:flex;align-items:center;gap:6px">
+            <div style="flex:1;background:#112240;border:1px solid rgba(0,194,203,0.35);border-radius:8px;padding:7px 8px;text-align:center"><div style="font-family:Consolas,monospace;font-size:9px;color:#00C2CB;font-weight:600">2× A78</div><div style="font-family:Consolas,monospace;font-size:8px;color:#8892B0;margin-top:2px">2.4GHz · LLM</div></div>
+            <div style="flex:1;background:#112240;border:1px solid #374151;border-radius:8px;padding:7px 8px;text-align:center"><div style="font-family:Consolas,monospace;font-size:9px;color:#CCD6F6;font-weight:600">6× A55</div><div style="font-family:Consolas,monospace;font-size:8px;color:#8892B0;margin-top:2px">2.0GHz · I/O</div></div>
+            <div style="flex:1;background:#112240;border:1px solid #374151;border-radius:8px;padding:7px 8px;text-align:center"><div style="font-family:Consolas,monospace;font-size:9px;color:#8892B0;font-weight:600">APU 3.0</div><div style="font-family:Consolas,monospace;font-size:8px;color:#8892B0;margin-top:2px">unused — no NNAPI backend</div></div>
+            <div style="flex:1;background:#112240;border:1px solid #374151;border-radius:8px;padding:7px 8px;text-align:center"><div style="font-family:Consolas,monospace;font-size:9px;color:#CCD6F6;font-weight:600">Mali-G68 MP4</div><div style="font-family:Consolas,monospace;font-size:8px;color:#8892B0;margin-top:2px">Vulkan — open build blocker</div></div>
+          </div>
+          <div style="width:200px;flex-shrink:0;background:#0D1B2A;border:1px solid #1A2E4A;border-radius:0 10px 10px 0;padding:10px 12px;opacity:{{ mainDim }};display:flex;flex-direction:column;justify-content:center">
+            <div style="font-family:Consolas,monospace;font-size:9px;color:#CCD6F6;line-height:1.5">6GB LPDDR4X</div>
+            <div style="font-family:Consolas,monospace;font-size:8px;color:#8892B0;line-height:1.45;margin-top:6px">Device-Owner kiosk mode · not LineageOS/Magisk</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT SIDEBAR: phases -->
+    <div style="width:186px;flex-shrink:0;display:flex;flex-direction:column;gap:10px">
+      <div class="pmark" onClick="{{ onPhase1 }}" style="flex:1;background:{{ p1bg }};border:1.5px solid {{ p1border }};border-radius:12px;padding:13px 14px;cursor:pointer;box-shadow:{{ p1glow }};opacity:{{ p1op }}">
+        <div style="font-family:Consolas,monospace;font-size:8px;letter-spacing:2px;color:#00C2CB;text-transform:uppercase">Shipped · F34, real hardware</div>
+        <div style="font-family:Georgia,serif;font-weight:700;font-size:15px;color:#E6F1FF;margin-top:6px">Device bring-up + reactive tools</div>
+        <div style="font-size:11px;color:#CCD6F6;line-height:1.5;margin-top:6px">Device Owner kiosk · 5 layers live<br>108 tools · telephony/SMS system roles</div>
+      </div>
+      <div class="pmark" onClick="{{ onPhase2 }}" style="flex:1;background:{{ p2bg }};border:1.5px solid {{ p2border }};border-radius:12px;padding:13px 14px;cursor:pointer;box-shadow:{{ p2glow }};opacity:{{ p2op }}">
+        <div style="font-family:Consolas,monospace;font-size:8px;letter-spacing:2px;color:#00C2CB;text-transform:uppercase">Shipped · same F34, real hardware</div>
+        <div style="font-family:Georgia,serif;font-weight:700;font-size:15px;color:#E6F1FF;margin-top:6px">Proactive layer + external connectors</div>
+        <div style="font-size:11px;color:#CCD6F6;line-height:1.5;margin-top:6px">SUGGEST tier · medicine schedule OCR<br>Nominatim/OSRM/TomTom · frequent-dest.</div>
+      </div>
+      <div class="pmark" onClick="{{ onPhase3 }}" style="flex:1;background:{{ p3bg }};border:1.5px solid {{ p3border }};border-radius:12px;padding:13px 14px;cursor:pointer;box-shadow:{{ p3glow }};opacity:{{ p3op }}">
+        <div style="font-family:Consolas,monospace;font-size:8px;letter-spacing:2px;color:#FFB347;text-transform:uppercase">Open, real gaps — not speculative</div>
+        <div style="font-family:Georgia,serif;font-weight:700;font-size:15px;color:#E6F1FF;margin-top:6px">Device/2nd-phone-blocked items</div>
+        <div style="font-size:11px;color:#CCD6F6;line-height:1.5;margin-top:6px">merge_calls · Health Connect (OS bug)<br>unmute UI · a scheduled 2-phone test</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM: invariants -->
+  <div style="flex-shrink:0;margin-top:11px;display:flex;gap:8px">
+    <div style="flex:1;background:#0D1B2A;border:1px solid #1A2E4A;border-radius:9px;padding:8px 10px;display:flex;gap:8px;align-items:flex-start"><span style="font-family:Georgia,serif;font-weight:700;font-size:15px;color:#00C2CB;line-height:1">1</span><span style="font-size:9.5px;color:#CCD6F6;line-height:1.3">Local-only inference — zero cloud calls</span></div>
+    <div style="flex:1;background:#0D1B2A;border:1px solid #1A2E4A;border-radius:9px;padding:8px 10px;display:flex;gap:8px;align-items:flex-start"><span style="font-family:Georgia,serif;font-weight:700;font-size:15px;color:#00C2CB;line-height:1">2</span><span style="font-size:9.5px;color:#CCD6F6;line-height:1.3">Fail-closed routing — no gaps filled by guessing</span></div>
+    <div style="flex:1;background:#0D1B2A;border:1px solid #1A2E4A;border-radius:9px;padding:8px 10px;display:flex;gap:8px;align-items:flex-start"><span style="font-family:Georgia,serif;font-weight:700;font-size:15px;color:#00C2CB;line-height:1">3</span><span style="font-size:9.5px;color:#CCD6F6;line-height:1.3">Source-tagged data — confidence always explicit</span></div>
+    <div style="flex:1;background:#0D1B2A;border:1px solid #1A2E4A;border-radius:9px;padding:8px 10px;display:flex;gap:8px;align-items:flex-start"><span style="font-family:Georgia,serif;font-weight:700;font-size:15px;color:#00C2CB;line-height:1">4</span><span style="font-size:9.5px;color:#CCD6F6;line-height:1.3">Append-only history — state tables are projections</span></div>
+    <div style="flex:1;background:#0D1B2A;border:1px solid #1A2E4A;border-radius:9px;padding:8px 10px;display:flex;gap:8px;align-items:flex-start"><span style="font-family:Georgia,serif;font-weight:700;font-size:15px;color:#00C2CB;line-height:1">5</span><span style="font-size:9.5px;color:#CCD6F6;line-height:1.3">ToolSpec ≠ ToolExecutor — testability boundary held</span></div>
+  </div>
+
+  <!-- OVERLAY -->
+  {{ overlay }}
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:1000}}">
+const BANDS = {
+  ui: { title:'UI Surface', accent:'#7C3AED', kicker:'UI SURFACE · JETPACK COMPOSE',
+    desc:'The Compose front end: the intent bar captures text or voice, the output surface renders typed cards, confirm sheets gate risky actions, the media player runs background playback, and SuggestionsSummary renders the proactive layer’s SUGGEST-tier cards (approve/dismiss, never auto-executes) alongside real Reminders/Notifications/Medications sections on the home screen.',
+    links:[ ['Intent bar + output surface','AgentOS UI Surface.dc.html'], ['Confirmation gates + feedback','AgentOS Confirm Gates.dc.html'], ['Media player','AgentOS Media Player.dc.html'] ] },
+  orch: { title:'Orchestration Engine', accent:'#22B8DF', kicker:'ORCHESTRATION LAYER',
+    desc:'Turns an utterance into action: concurrent classification, capability routing, a safety gate, tool execution, and result synthesis — all under a 1.2s fail-closed timeout. Backed by the capability-aligned context database. The same engine also runs proactively: ScheduledIntentScheduler fires background-triggered TaskGraphs (a day-ahead reminder, a parking-spot save, a medicine schedule) through the identical safety-gated execution path, surfaced as a SUGGEST-tier card that only a real tap ever executes.',
+    links:[ ['Intent resolution pipeline','AgentOS Orchestration.dc.html'], ['Context database schema','AgentOS Context DB.dc.html'] ] },
+  ai: { title:'On-Device AI Runtime', accent:'#14B8A6', kicker:'AI RUNTIME LAYER',
+    desc:'Six specialist models/engines, all confirmed CPU-only on this device’s A78 cores (a real, measured finding, not the original design assumption — this SoC’s APU 3.0 has no working NNAPI backend for either llama.cpp or ONNX Runtime): Qwen2-VL-2B (llama.cpp, GBNF-constrained), Whisper (STT), Piper (TTS), MiniLM (embeddings), and Tesseract 5.5.1 (OCR, tessdata_best + Sauvola adaptive thresholding) via ONNX Runtime/tesseract4android. ≤ 453 MB resident.',
+    links:[ ['Model portfolio','AgentOS AI Runtime.dc.html'], ['Inference pipeline + ModelManager','AgentOS AI Runtime Pipeline.dc.html'] ] },
+  native: { title:'Native Capabilities', accent:'#9aa6b8', kicker:'NATIVE CAPABILITIES LAYER',
+    desc:'108 tools (ToolCatalog, real-hardware-verified count) mapped to Android APIs across telephony, messaging, calendar/clock, contacts, location, media, connectivity, camera/OCR, and proactive/device domains — including the default-Dialer and default-SMS-app system roles — plus the SensorFusionService that feeds AgentContext at 1Hz (now with dwell-detection and fix-staleness tracking for the frequent-destination/parking-spot features). ToolSpec metadata is always kept separate from ToolExecutor execution.',
+    links:[ ['Tool registry + executors','AgentOS Tool Registry.dc.html'], ['Sensor integration layer','AgentOS Sensor Layer.dc.html'] ] },
+  hw: { title:'Galaxy F34 5G (SM-E346B) — Hardware', accent:'#8892B0', kicker:'HARDWARE LAYER',
+    desc:'Exynos 1280: 2× A78 for LLM inference, 6× A55 for I/O and tools. No NNAPI backend in this project’s vendored llama.cpp (confirmed against an open upstream feature request, not assumed) — every model runs CPU-only; Mali-G68 MP4’s Vulkan path is a real, still-open build blocker (missing SPIRV-Headers), not a working fallback yet. 6GB LPDDR4X. Device-Owner kiosk mode (DevicePolicyManager), not LineageOS/Magisk — the bootloader is locked fleet-wide from One UI 8 onward, no known public bypass.',
+    links:[] }
+};
+
+class Component extends DCLogic {
+  state = { band:null, phase:null };
+  openBand(k){ this.setState({ band:k }); }
+  close(){ this.setState({ band:null }); }
+  togglePhase(p){ this.setState(s => ({ phase: s.phase===p ? null : p })); }
+
+  overlayEl(){
+    const h = React.createElement;
+    if(!this.state.band) return null;
+    const b = BANDS[this.state.band];
+    return h('div', { onClick:()=>this.close(), style:{ position:'absolute', inset:0, background:'rgba(6,9,17,0.78)', display:'flex', alignItems:'center', justifyContent:'center', zIndex:50 } },
+      h('div', { onClick:(e)=>e.stopPropagation(), style:{ width:560, background:'#0D1B2A', border:'1px solid '+b.accent+'88', borderRadius:16, padding:'26px 28px', boxShadow:'0 24px 70px -18px rgba(0,0,0,0.8), 0 0 40px -18px '+b.accent } },
+        h('div', { style:{ display:'flex', justifyContent:'space-between', alignItems:'flex-start' } },
+          h('div', {},
+            h('div', { style:{ fontFamily:'Consolas,monospace', fontSize:9, letterSpacing:'4px', color:b.accent, textTransform:'uppercase' } }, b.kicker),
+            h('div', { style:{ fontFamily:'Georgia,serif', fontWeight:700, fontSize:24, color:'#E6F1FF', marginTop:8 } }, b.title)
+          ),
+          h('button', { onClick:()=>this.close(), style:{ background:'transparent', border:'1px solid #1A2E4A', color:'#8892B0', borderRadius:8, width:30, height:30, cursor:'pointer', fontSize:15, flexShrink:0 } }, '✕')
+        ),
+        h('div', { style:{ fontSize:13.5, color:'#CCD6F6', lineHeight:1.6, marginTop:14 } }, b.desc),
+        b.links.length
+          ? h('div', { style:{ marginTop:18 } },
+              h('div', { style:{ fontFamily:'Consolas,monospace', fontSize:8.5, letterSpacing:'2px', color:'#8892B0', textTransform:'uppercase', marginBottom:9 } }, 'Detailed diagrams'),
+              h('div', { style:{ display:'flex', flexDirection:'column', gap:8 } },
+                b.links.map((l,i)=>h('a',{ key:i, href:encodeURI(l[1]), target:'_blank', style:{ display:'flex', alignItems:'center', justifyContent:'space-between', textDecoration:'none', background:'#112240', border:'1px solid '+b.accent+'55', borderRadius:10, padding:'11px 14px' } },
+                  h('span',{ style:{ fontSize:13, color:'#E6F1FF' } }, l[0]),
+                  h('span',{ style:{ color:b.accent, fontSize:14 } }, '→')
+                ))
+              )
+            )
+          : h('div', { style:{ marginTop:16, fontFamily:'Consolas,monospace', fontSize:11, color:'#8892B0', fontStyle:'italic' } }, 'Foundation layer — no sub-diagram; details above.')
+      )
+    );
+  }
+
+  renderVals(){
+    const ph = this.state.phase;
+    // phase 1 = all current (main) content; phase 2 lights future block; dim main when a non-1 phase selected
+    const mainDim = ph && ph!==1 ? 0.28 : 1;
+    const futureDim = ph===2 ? 1 : (ph ? 0.22 : 0.4);
+
+    const pstyle = (n, accent) => {
+      const on = ph===n;
+      return {
+        bg: on ? 'rgba(0,194,203,0.06)' : '#0D1B2A',
+        border: on ? accent : '#1A2E4A',
+        glow: on ? '0 0 22px -6px '+accent : 'none',
+        op: ph && !on ? 0.4 : 1
+      };
+    };
+    const s1=pstyle(1,'#00C2CB'), s2=pstyle(2,'#FFB347'), s3=pstyle(3,'#8892B0');
+
+    const ring = (k) => this.state.band===k ? '0 0 0 2px currentColor, 0 0 22px -6px #00C2CB' : 'none';
+
+    return {
+      onBandUI:()=>this.openBand('ui'), onBandOrch:()=>this.openBand('orch'), onBandAI:()=>this.openBand('ai'), onBandNative:()=>this.openBand('native'), onBandHW:()=>this.openBand('hw'),
+      ringUI: this.state.band==='ui' ? '0 0 0 2px #7C3AED' : 'none',
+      ringOrch: this.state.band==='orch' ? '0 0 0 2px #0891B2' : 'none',
+      ringAI: this.state.band==='ai' ? '0 0 0 2px #0D9488' : 'none',
+      ringNative: this.state.band==='native' ? '0 0 0 2px #6b7280' : 'none',
+      ringHW: this.state.band==='hw' ? '0 0 0 2px #4b5563' : 'none',
+      mainDim, futureDim,
+      onPhase1:()=>this.togglePhase(1), onPhase2:()=>this.togglePhase(2), onPhase3:()=>this.togglePhase(3),
+      p1bg:s1.bg, p1border:s1.border, p1glow:s1.glow, p1op:s1.op,
+      p2bg:s2.bg, p2border:s2.border, p2glow:s2.glow, p2op:s2.op,
+      p3bg:s3.bg, p3border:s3.border, p3glow:s3.glow, p3op:s3.op,
+      overlay: this.overlayEl()
+    };
+  }
+}
+</script>
+</body>
+</html>

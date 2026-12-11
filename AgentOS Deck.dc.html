@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#060911;font-family:Calibri,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  section[data-label]{background:#0A0E1A;color:#E6F1FF;padding:96px 110px;display:flex;flex-direction:column;overflow:hidden}
+  .kick{font-family:Consolas,monospace;font-size:17px;letter-spacing:4px;color:#00C2CB;text-transform:uppercase}
+  .h2{font-family:Georgia,serif;font-weight:500;letter-spacing:-0.02em;color:#E6F1FF;margin:0}
+  .mut{color:#8892B0}
+</style>
+</helmet>
+
+<x-import component-from-global-scope="deck-stage" from="./deck-stage.js" width="1920" height="1080" hint-size="100%,100%">
+
+  <!-- 1 · TITLE -->
+  <section data-label="Title" data-speaker-notes="AgentOS: an intent-driven operating system that replaces apps with on-device AI agents. No menus, no cloud. Phase 1 experiment." style="justify-content:center;align-items:center;text-align:center;background:radial-gradient(100% 90% at 50% 38%,#112240 0%,#0A0E1A 62%)">
+    <div style="display:inline-flex;align-items:center;gap:11px;padding:9px 18px;border:1px solid rgba(255,255,255,0.12);border-radius:100px;font-family:Consolas,monospace;font-size:15px;letter-spacing:3px;color:#8892B0;margin-bottom:52px">
+      <span style="width:8px;height:8px;border-radius:50%;background:#00C2CB;box-shadow:0 0 12px rgba(0,194,203,0.6)"></span>RUNNING ON A REAL DEVICE · GALAXY F34 5G · 108 TOOLS
+    </div>
+    <h1 style="font-family:Georgia,serif;font-weight:500;font-size:104px;line-height:1.02;letter-spacing:-0.035em;margin:0;max-width:20ch">The phone that listens, understands, and <span style="color:#00C2CB">acts</span>.</h1>
+    <p style="max-width:60ch;margin:40px auto 0;font-size:26px;line-height:1.6;color:#8892B0">An intent-driven operating system that replaces apps with on-device AI agents and API orchestration. No menus. No searching. No cloud.</p>
+    <div style="max-width:680px;width:100%;margin:60px auto 0;display:flex;align-items:center;gap:16px;padding:18px 20px 18px 28px;background:#112240;border:1px solid rgba(255,255,255,0.12);border-radius:20px;box-shadow:0 30px 70px -30px rgba(0,0,0,0.8)">
+      <span style="font-family:Consolas,monospace;font-size:18px;color:#00C2CB">&#8250;</span>
+      <span style="flex:1;text-align:left;font-size:22px;color:#E6F1FF">Book a ride to the airport<span style="display:inline-block;width:2px;height:24px;background:#00C2CB;vertical-align:-4px;margin-left:3px"></span></span>
+      <span style="width:52px;height:52px;border-radius:50%;background:rgba(0,194,203,0.14);display:flex;align-items:center;justify-content:center"><span style="width:14px;height:23px;border-radius:7px;background:#00C2CB"></span></span>
+    </div>
+  </section>
+
+  <!-- 2 · PROBLEM -->
+  <section data-label="Problem" data-speaker-notes="The average user has 80+ apps installed but opens only 9 regularly. The rest is friction: app overload, intent lost in UI, no intelligence connecting your data, and cloud privacy tradeoffs." style="background:#0C1220">
+    <div class="kick">The Problem</div>
+    <h2 class="h2" style="font-size:60px;line-height:1.05;margin-top:22px">Why do phones still work like 2007?</h2>
+    <div style="display:grid;grid-template-columns:0.85fr 1.15fr;gap:56px;align-items:center;margin-top:52px;flex:1">
+      <div style="padding:38px;border:1px solid rgba(0,194,203,0.3);border-radius:20px;background:rgba(0,194,203,0.06)">
+        <div style="font-family:Georgia,serif;font-size:72px;font-weight:600;letter-spacing:-0.02em;color:#00C2CB;line-height:1">80+ <span style="font-size:28px;color:#8892B0;font-weight:400">apps installed</span></div>
+        <div style="margin-top:16px;font-size:21px;line-height:1.5;color:#8892B0">The average user has more than 80 apps — and opens only <strong style="color:#E6F1FF">9</strong> regularly. The rest is friction.</div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <div style="padding:26px 28px;background:#112240;border:1px solid rgba(255,255,255,0.08);border-radius:16px"><div style="display:flex;align-items:baseline;gap:12px"><span style="font-family:Consolas,monospace;font-size:15px;color:#00C2CB">01</span><span style="font-family:Georgia,serif;font-size:23px">App overload</span></div><div style="margin-top:10px;font-size:17px;line-height:1.5;color:#8892B0">Users juggle dozens of siloed apps. Context switching is constant.</div></div>
+        <div style="padding:26px 28px;background:#112240;border:1px solid rgba(255,255,255,0.08);border-radius:16px"><div style="display:flex;align-items:baseline;gap:12px"><span style="font-family:Consolas,monospace;font-size:15px;color:#00C2CB">02</span><span style="font-family:Georgia,serif;font-size:23px">Intent lost in UI</span></div><div style="margin-top:10px;font-size:17px;line-height:1.5;color:#8892B0">You know what you want. The phone makes you figure out how.</div></div>
+        <div style="padding:26px 28px;background:#112240;border:1px solid rgba(255,255,255,0.08);border-radius:16px"><div style="display:flex;align-items:baseline;gap:12px"><span style="font-family:Consolas,monospace;font-size:15px;color:#00C2CB">03</span><span style="font-family:Georgia,serif;font-size:23px">No intelligence</span></div><div style="margin-top:10px;font-size:17px;line-height:1.5;color:#8892B0">All your data, but nothing connects the dots. Calendar, maps, contacts — isolated.</div></div>
+        <div style="padding:26px 28px;background:#112240;border:1px solid rgba(255,255,255,0.08);border-radius:16px"><div style="display:flex;align-items:baseline;gap:12px"><span style="font-family:Consolas,monospace;font-size:15px;color:#00C2CB">04</span><span style="font-family:Georgia,serif;font-size:23px">Privacy tradeoffs</span></div><div style="margin-top:10px;font-size:17px;line-height:1.5;color:#8892B0">Cloud AI ships your data to remote servers. No control, no transparency.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · VISION -->
+  <section data-label="Vision" data-speaker-notes="The vision: you speak your intent, on-device AI understands and plans it into a task graph, and agents act on your behalf by invoking APIs and native capabilities." style="justify-content:center">
+    <div style="text-align:center"><div class="kick">The Vision</div>
+    <h2 class="h2" style="font-size:58px;line-height:1.06;margin:22px auto 0;max-width:20ch">A phone that understands what you want — and does it.</h2></div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:64px">
+      <div style="padding:40px 34px;background:#112240;border:1px solid rgba(255,255,255,0.08);border-radius:20px"><div style="width:46px;height:46px;border-radius:12px;background:rgba(0,194,203,0.12);display:flex;align-items:center;justify-content:center;font-family:Consolas,monospace;font-size:18px;color:#00C2CB">01</div><div style="margin-top:24px;font-family:Georgia,serif;font-size:27px">You speak your intent</div><div style="margin-top:12px;font-size:18px;line-height:1.55;color:#8892B0">Natural language in. No menus, no searching, no tapping through screens.</div></div>
+      <div style="padding:40px 34px;background:#112240;border:1px solid rgba(255,255,255,0.08);border-radius:20px"><div style="width:46px;height:46px;border-radius:12px;background:rgba(0,194,203,0.12);display:flex;align-items:center;justify-content:center;font-family:Consolas,monospace;font-size:18px;color:#00C2CB">02</div><div style="margin-top:24px;font-family:Georgia,serif;font-size:27px">AI understands and plans</div><div style="margin-top:12px;font-size:18px;line-height:1.55;color:#8892B0">On-device models parse intent, build a task graph, and select the right tools.</div></div>
+      <div style="padding:40px 34px;background:#112240;border:1px solid rgba(255,255,255,0.08);border-radius:20px"><div style="width:46px;height:46px;border-radius:12px;background:rgba(0,194,203,0.12);display:flex;align-items:center;justify-content:center;font-family:Consolas,monospace;font-size:18px;color:#00C2CB">03</div><div style="margin-top:24px;font-family:Georgia,serif;font-size:27px">Agents act for you</div><div style="margin-top:12px;font-size:18px;line-height:1.55;color:#8892B0">Sub-agents invoke APIs, native capabilities, and services to execute the plan.</div></div>
+    </div>
+  </section>
+
+  <!-- 4 · SEE IT THINK -->
+  <section data-label="See it think" data-speaker-notes="An example intent, 'Book a ride to the airport', flows through the full on-device loop: capture, classify, task graph, safety gate with biometric approval, execute, synthesize. Resolved via LLM path in 1.42s." style="background:radial-gradient(120% 80% at 50% 0%,#0C1A33 0%,#0A0E1A 62%)">
+    <div class="kick">See it think · The loop</div>
+    <h2 class="h2" style="font-size:56px;margin-top:20px">Intent in. Action out.</h2>
+    <div style="display:flex;gap:60px;align-items:center;margin-top:48px;flex:1">
+      <!-- pipeline -->
+      <div style="width:260px;flex-shrink:0;position:relative">
+        <div style="position:absolute;left:7px;top:8px;bottom:8px;width:1px;background:rgba(255,255,255,0.1)"></div>
+        <div style="font-family:Consolas,monospace;font-size:14px;letter-spacing:3px;color:#8892B0;margin-bottom:18px">PIPELINE</div>
+        <div style="display:flex;flex-direction:column;gap:20px">
+          <div style="display:flex;align-items:center;gap:16px"><span style="width:15px;height:15px;border-radius:50%;background:#00C2CB"></span><span style="font-family:Consolas,monospace;font-size:17px;color:#8892B0">Capture</span></div>
+          <div style="display:flex;align-items:center;gap:16px"><span style="width:15px;height:15px;border-radius:50%;background:#00C2CB"></span><span style="font-family:Consolas,monospace;font-size:17px;color:#8892B0">Classify</span></div>
+          <div style="display:flex;align-items:center;gap:16px"><span style="width:15px;height:15px;border-radius:50%;background:#00C2CB;box-shadow:0 0 14px rgba(0,194,203,0.7)"></span><span style="font-family:Consolas,monospace;font-size:17px;color:#E6F1FF;font-weight:600">Task graph</span></div>
+          <div style="display:flex;align-items:center;gap:16px"><span style="width:15px;height:15px;border-radius:50%;background:#00C2CB"></span><span style="font-family:Consolas,monospace;font-size:17px;color:#8892B0">Safety</span></div>
+          <div style="display:flex;align-items:center;gap:16px"><span style="width:15px;height:15px;border-radius:50%;border:2px solid #8892B0"></span><span style="font-family:Consolas,monospace;font-size:17px;color:#8892B0">Execute</span></div>
+          <div style="display:flex;align-items:center;gap:16px"><span style="width:15px;height:15px;border-radius:50%;border:2px solid #8892B0"></span><span style="font-family:Consolas,monospace;font-size:17px;color:#8892B0">Synthesize</span></div>
+        </div>
+      </div>
+      <!-- task graph card -->
+      <div style="flex:1;background:#0D1B2A;border:1px solid rgba(255,255,255,0.09);border-radius:20px;padding:34px 38px;align-self:stretch;display:flex;flex-direction:column;justify-content:center">
+        <div style="display:inline-flex;align-self:flex-start;gap:10px;align-items:center;padding:9px 16px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.09);border-radius:10px;margin-bottom:22px"><span style="color:#00C2CB;font-size:16px">&#8220;</span><span style="font-size:18px;color:#8892B0">Book a ride to the airport</span></div>
+        <div style="display:flex;gap:10px;margin-bottom:24px"><span style="font-family:Consolas,monospace;font-size:15px;padding:6px 12px;border-radius:8px;background:rgba(0,194,203,0.12);color:#00C2CB">Mobility</span><span style="font-family:Consolas,monospace;font-size:15px;padding:6px 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.1);color:#8892B0">LLM path</span></div>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div style="display:flex;align-items:center;gap:14px"><span style="width:22px;height:22px;border-radius:50%;background:#00C2CB;display:flex;align-items:center;justify-content:center;color:#0A0E1A;font-size:13px">&#10003;</span><span style="font-family:Consolas,monospace;font-size:17px;color:#E6F1FF">resolve_location <span class="mut" style="font-size:14px">· home → BLR T2</span></span></div>
+          <div style="display:flex;align-items:center;gap:14px"><span style="width:22px;height:22px;border-radius:50%;background:#00C2CB;display:flex;align-items:center;justify-content:center;color:#0A0E1A;font-size:13px">&#10003;</span><span style="font-family:Consolas,monospace;font-size:17px;color:#E6F1FF">get_quotes <span class="mut" style="font-size:14px">· 3 options · ₹640</span></span></div>
+          <div style="display:flex;align-items:center;gap:14px"><span style="width:22px;height:22px;border-radius:50%;border:2px solid #FFB347;display:flex;align-items:center;justify-content:center"></span><span style="font-family:Consolas,monospace;font-size:17px;color:#FFB347">confirm_payment <span class="mut" style="font-size:14px">· biometric gate</span></span></div>
+          <div style="display:flex;align-items:center;gap:14px"><span style="width:22px;height:22px;border-radius:50%;border:2px solid #8892B0"></span><span style="font-family:Consolas,monospace;font-size:17px;color:#8892B0">book_ride</span></div>
+        </div>
+      </div>
+      <!-- annotation -->
+      <div style="width:250px;flex-shrink:0">
+        <div style="font-family:Consolas,monospace;font-size:14px;letter-spacing:3px;color:#8892B0">NOW</div>
+        <div style="margin-top:12px;font-family:Georgia,serif;font-size:32px;color:#00C2CB">Planning</div>
+        <div style="margin-top:8px;font-size:17px;line-height:1.5;color:#8892B0">Intent is classified, routed to capabilities, and compiled into a task graph.</div>
+        <div style="margin-top:32px;padding-top:24px;border-top:1px solid rgba(255,255,255,0.08)">
+          <div style="font-family:Consolas,monospace;font-size:13px;letter-spacing:2px;color:#8892B0">LATENCY</div>
+          <div style="font-family:Consolas,monospace;font-size:28px;color:#E6F1FF;margin-top:4px">1.42s</div>
+          <div style="font-family:Consolas,monospace;font-size:13px;letter-spacing:2px;color:#8892B0;margin-top:18px">RESOLVED VIA</div>
+          <div style="font-family:Consolas,monospace;font-size:16px;color:#8892B0;margin-top:4px">LLM path</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · HOW IT WORKS -->
+  <section data-label="How it works" data-speaker-notes="Every intent runs through six stages: capture, classify and route (65% resolve instantly with no LLM), build task graph, evaluate safety, execute agents, and synthesize the result.">
+    <div class="kick">How it works</div>
+    <h2 class="h2" style="font-size:52px;margin-top:20px">Six stages, every intent.</h2>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.07);border-radius:20px;overflow:hidden;margin-top:48px;flex:1">
+      <div style="background:#0C1220;padding:38px 36px"><div style="font-family:Georgia,serif;font-size:18px;font-weight:600;color:#00C2CB">01</div><div style="margin-top:18px;font-family:Georgia,serif;font-size:24px">Capture intent</div><div style="margin-top:12px;font-size:17px;line-height:1.55;color:#8892B0">Voice or text. Whisper Tiny transcribes speech on-device, under 200ms.</div></div>
+      <div style="background:#0C1220;padding:38px 36px"><div style="font-family:Georgia,serif;font-size:18px;font-weight:600;color:#00C2CB">02</div><div style="margin-top:18px;font-family:Georgia,serif;font-size:24px">Classify + route</div><div style="margin-top:12px;font-size:17px;line-height:1.55;color:#8892B0">Rule classifier and domain sniffer run concurrently. 65% resolve instantly, no LLM.</div></div>
+      <div style="background:#0C1220;padding:38px 36px"><div style="font-family:Georgia,serif;font-size:18px;font-weight:600;color:#00C2CB">03</div><div style="margin-top:18px;font-family:Georgia,serif;font-size:24px">Build task graph</div><div style="margin-top:12px;font-size:17px;line-height:1.55;color:#8892B0">Intent becomes a DAG of tool calls. Parallel branches execute simultaneously.</div></div>
+      <div style="background:#0C1220;padding:38px 36px"><div style="font-family:Georgia,serif;font-size:18px;font-weight:600;color:#00C2CB">04</div><div style="margin-top:18px;font-family:Georgia,serif;font-size:24px">Evaluate safety</div><div style="margin-top:12px;font-size:17px;line-height:1.55;color:#8892B0">Every action scored: reversibility, blast radius, auth scope. High risk needs biometrics.</div></div>
+      <div style="background:#0C1220;padding:38px 36px"><div style="font-family:Georgia,serif;font-size:18px;font-weight:600;color:#00C2CB">05</div><div style="margin-top:18px;font-family:Georgia,serif;font-size:24px">Execute agents</div><div style="margin-top:12px;font-size:17px;line-height:1.55;color:#8892B0">Sub-agents call native APIs and MCP connectors — calendar, calls, rides, payments.</div></div>
+      <div style="background:#0C1220;padding:38px 36px"><div style="font-family:Georgia,serif;font-size:18px;font-weight:600;color:#00C2CB">06</div><div style="margin-top:18px;font-family:Georgia,serif;font-size:24px">Synthesize result</div><div style="margin-top:12px;font-size:17px;line-height:1.55;color:#8892B0">Results render as typed cards: map, list, confirmation — or spoken via Piper TTS.</div></div>
+    </div>
+  </section>
+
+  <!-- 6 · ARCHITECTURE -->
+  <section data-label="Architecture" data-speaker-notes="Five layers, one intent: UI Surface, Orchestration Engine, On-Device AI Runtime, Native Capabilities, and Hardware — all running on a real Galaxy F34 5G (SM-E346B) in Device-Owner kiosk mode." style="background:#0C1220;justify-content:center">
+    <div style="text-align:center"><div class="kick">Architecture</div><h2 class="h2" style="font-size:52px;margin-top:18px">Five layers. One intent.</h2></div>
+    <div style="display:flex;flex-direction:column;gap:14px;max-width:1200px;margin:52px auto 0;width:100%">
+      <div style="display:grid;grid-template-columns:280px 1fr;gap:32px;align-items:center;padding:26px 34px;background:#112240;border:1px solid rgba(255,255,255,0.08);border-left:4px solid #7C3AED;border-radius:16px"><div><div style="font-family:Georgia,serif;font-size:22px">UI Surface</div><div style="font-family:Consolas,monospace;font-size:14px;letter-spacing:2px;color:#00C2CB;margin-top:4px">LAYER 5</div></div><div style="font-family:Consolas,monospace;font-size:17px;line-height:1.6;color:#8892B0">Intent bar · Output renderer · Activity log</div></div>
+      <div style="display:grid;grid-template-columns:280px 1fr;gap:32px;align-items:center;padding:26px 34px;background:#112240;border:1px solid rgba(255,255,255,0.08);border-left:4px solid #0891B2;border-radius:16px"><div><div style="font-family:Georgia,serif;font-size:22px">Orchestration Engine</div><div style="font-family:Consolas,monospace;font-size:14px;letter-spacing:2px;color:#00C2CB;margin-top:4px">LAYER 4</div></div><div style="font-family:Consolas,monospace;font-size:17px;line-height:1.6;color:#8892B0">Intent parser · Agent router · Safety evaluator · Tool registry · Context DB</div></div>
+      <div style="display:grid;grid-template-columns:280px 1fr;gap:32px;align-items:center;padding:26px 34px;background:#112240;border:1px solid rgba(255,255,255,0.08);border-left:4px solid #0D9488;border-radius:16px"><div><div style="font-family:Georgia,serif;font-size:22px">On-Device AI Runtime</div><div style="font-family:Consolas,monospace;font-size:14px;letter-spacing:2px;color:#00C2CB;margin-top:4px">LAYER 3</div></div><div style="font-family:Consolas,monospace;font-size:17px;line-height:1.6;color:#8892B0">Qwen2-VL-2B (classifier fallback + prescription reading) · Whisper · Piper TTS · MiniLM · PaddleOCR + Tesseract OCR — all CPU-only (A78), no working NNAPI backend on this SoC</div></div>
+      <div style="display:grid;grid-template-columns:280px 1fr;gap:32px;align-items:center;padding:26px 34px;background:#112240;border:1px solid rgba(255,255,255,0.08);border-left:4px solid #374151;border-radius:16px"><div><div style="font-family:Georgia,serif;font-size:22px">Native Capabilities</div><div style="font-family:Consolas,monospace;font-size:14px;letter-spacing:2px;color:#00C2CB;margin-top:4px">LAYER 2</div></div><div style="font-family:Consolas,monospace;font-size:17px;line-height:1.6;color:#8892B0">Default-Dialer + default-SMS system roles · Calendar · Sensors · Camera/OCR · Connectivity · Proactive scheduler · Nominatim/OSRM routing · 108 tools total</div></div>
+      <div style="display:grid;grid-template-columns:280px 1fr;gap:32px;align-items:center;padding:26px 34px;background:#112240;border:1px solid rgba(255,255,255,0.08);border-left:4px solid #1F2937;border-radius:16px"><div><div style="font-family:Georgia,serif;font-size:22px">Hardware</div><div style="font-family:Consolas,monospace;font-size:14px;letter-spacing:2px;color:#00C2CB;margin-top:4px">LAYER 1</div></div><div style="font-family:Consolas,monospace;font-size:17px;line-height:1.6;color:#8892B0">2× Cortex-A78 (LLM) · 6× Cortex-A55 (I/O) · CPU-only inference · 6GB LPDDR4X</div></div>
+      <div style="text-align:center;font-family:Consolas,monospace;font-size:15px;color:#8892B0;margin-top:8px">Galaxy F34 5G (SM-E346B) · Exynos 1280 · 6GB · Device-Owner kiosk mode · no NNAPI backend</div>
+    </div>
+  </section>
+
+  <!-- 7 · DIFFERENTIATION -->
+  <section data-label="Differentiation" data-speaker-notes="What makes AgentOS different: fully offline, privacy by design and fail-closed refusals, sub-second common tasks, an open MCP-compatible tool registry, a real SUGGEST-tier proactive layer that proposes but never auto-executes, and no app paradigm.">
+    <div class="kick">Differentiation</div>
+    <h2 class="h2" style="font-size:52px;margin-top:20px">What makes AgentOS different.</h2>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:48px;flex:1">
+      <div style="padding:32px;background:#112240;border:1px solid rgba(255,255,255,0.08);border-radius:18px"><div style="width:10px;height:10px;border-radius:50%;background:#00C2CB;box-shadow:0 0 10px rgba(0,194,203,0.6)"></div><div style="margin-top:20px;font-family:Georgia,serif;font-size:23px">Fully offline</div><div style="margin-top:12px;font-size:17px;line-height:1.55;color:#8892B0">Every AI model runs on-device. No cloud subscription, no network. Your data never leaves the phone.</div></div>
+      <div style="padding:32px;background:#112240;border:1px solid rgba(255,255,255,0.08);border-radius:18px"><div style="width:10px;height:10px;border-radius:50%;background:#00C2CB;box-shadow:0 0 10px rgba(0,194,203,0.6)"></div><div style="margin-top:20px;font-family:Georgia,serif;font-size:23px">Privacy by design</div><div style="margin-top:12px;font-size:17px;line-height:1.55;color:#8892B0">On-device inference, hardware-backed credential vault. Fail-closed by design: a request with no matching capability gets an honest refusal, never a fabricated answer.</div></div>
+      <div style="padding:32px;background:#112240;border:1px solid rgba(255,255,255,0.08);border-radius:18px"><div style="width:10px;height:10px;border-radius:50%;background:#00C2CB;box-shadow:0 0 10px rgba(0,194,203,0.6)"></div><div style="margin-top:20px;font-family:Georgia,serif;font-size:23px">Sub-second tasks</div><div style="margin-top:12px;font-size:17px;line-height:1.55;color:#8892B0">The rule classifier handles 65% of intents instantly — no LLM. Common tasks feel instantaneous.</div></div>
+      <div style="padding:32px;background:#112240;border:1px solid rgba(255,255,255,0.08);border-radius:18px"><div style="width:10px;height:10px;border-radius:50%;background:#00C2CB;box-shadow:0 0 10px rgba(0,194,203,0.6)"></div><div style="margin-top:20px;font-family:Georgia,serif;font-size:23px">Open connectors</div><div style="margin-top:12px;font-size:17px;line-height:1.55;color:#8892B0">MCP-compatible tool registry. Any API can be a tool. Hot-pluggable — no OS update needed.</div></div>
+      <div style="padding:32px;background:#112240;border:1px solid rgba(255,255,255,0.08);border-radius:18px"><div style="width:10px;height:10px;border-radius:50%;background:#00C2CB;box-shadow:0 0 10px rgba(0,194,203,0.6)"></div><div style="margin-top:20px;font-family:Georgia,serif;font-size:23px">Proposes, never assumes</div><div style="margin-top:12px;font-size:17px;line-height:1.55;color:#8892B0">A real SUGGEST tier — day-ahead reminders, parking-spot memory, a photographed prescription — proposes proactively but never auto-executes. Only an explicit tap runs it.</div></div>
+      <div style="padding:32px;background:#112240;border:1px solid rgba(255,255,255,0.08);border-radius:18px"><div style="width:10px;height:10px;border-radius:50%;background:#00C2CB;box-shadow:0 0 10px rgba(0,194,203,0.6)"></div><div style="margin-top:20px;font-family:Georgia,serif;font-size:23px">No app paradigm</div><div style="margin-top:12px;font-size:17px;line-height:1.55;color:#8892B0">Replace 80+ apps with one intent layer. You express what you want; the OS figures out how.</div></div>
+    </div>
+  </section>
+
+  <!-- 8 · ACTIVITY LOG -->
+  <section data-label="Activity log" data-speaker-notes="Every action the OS takes is logged and inspectable — every tool call, every risk score. Crucially, when there's no capability, it gives a clear refusal rather than a hallucinated answer." style="background:#0C1220;justify-content:center">
+    <div class="kick">Auditable activity log</div>
+    <h2 class="h2" style="font-size:52px;margin-top:18px">Nothing is hidden.</h2>
+    <p style="font-size:21px;line-height:1.6;color:#8892B0;margin:16px 0 40px;max-width:70ch">Every action the OS takes is logged and inspectable — every tool call, every risk score.</p>
+    <div style="max-width:1200px">
+      <div style="display:flex;align-items:center;gap:24px;padding:24px 6px;border-bottom:1px solid rgba(255,255,255,0.09)"><span style="font-family:Consolas,monospace;font-size:17px;color:#8892B0;width:60px">20:14</span><div style="flex:1"><div style="font-family:Georgia,serif;font-size:22px">Set daily reminders for AVAS 10mg, 1x/day for 90 days?</div><div style="font-family:Consolas,monospace;font-size:15px;color:#8892B0;margin-top:3px">Proactive · SUGGEST, approved by tap</div></div><span style="font-family:Consolas,monospace;font-size:17px;color:#64FFDA">Real recurring alarm set</span></div>
+      <div style="display:flex;align-items:center;gap:24px;padding:24px 6px;border-bottom:1px solid rgba(255,255,255,0.09)"><span style="font-family:Consolas,monospace;font-size:17px;color:#8892B0;width:60px">19:02</span><div style="flex:1"><div style="font-family:Georgia,serif;font-size:22px">Call Priya</div><div style="font-family:Consolas,monospace;font-size:15px;color:#8892B0;margin-top:3px">Communication · fast path · default-Dialer role</div></div><span style="font-family:Consolas,monospace;font-size:17px;color:#64FFDA">Call placed · 38ms</span></div>
+      <div style="display:flex;align-items:center;gap:24px;padding:24px 6px;border-bottom:1px solid rgba(255,255,255,0.09)"><span style="font-family:Consolas,monospace;font-size:17px;color:#8892B0;width:60px">18:30</span><div style="flex:1"><div style="font-family:Georgia,serif;font-size:22px">Scan this prescription</div><div style="font-family:Consolas,monospace;font-size:15px;color:#8892B0;margin-top:3px">Camera + PaddleOCR + Qwen2-VL re-read</div></div><span style="font-family:Consolas,monospace;font-size:17px;color:#64FFDA">1 medication proposed</span></div>
+      <div style="display:flex;align-items:center;gap:24px;padding:24px 6px;border-bottom:1px solid rgba(255,255,255,0.09)"><span style="font-family:Consolas,monospace;font-size:17px;color:#8892B0;width:60px">17:45</span><div style="flex:1"><div style="font-family:Georgia,serif;font-size:22px">How stressed am I right now?</div><div style="font-family:Consolas,monospace;font-size:15px;color:#8892B0;margin-top:3px">Health · no reliable sensor signal exists on-device — never a hallucinated answer</div></div><span style="font-family:Consolas,monospace;font-size:17px;color:#FF6B6B">Refused — no capability</span></div>
+    </div>
+  </section>
+
+  <!-- 9 · ROADMAP -->
+  <section data-label="Roadmap" data-speaker-notes="Real status, same F34 device throughout: device bring-up and reactive tools shipped, the proactive layer and external connectors shipped, and a short list of real open gaps — not a speculative multi-device roadmap.">
+    <div class="kick">Roadmap</div>
+    <h2 class="h2" style="font-size:52px;margin-top:20px">Shipped on one real device. Real gaps, not guesses.</h2>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:48px;flex:1">
+      <div style="padding:36px 32px;background:#112240;border:1px solid rgba(255,255,255,0.08);border-radius:20px;display:flex;flex-direction:column"><div style="display:flex;justify-content:space-between"><span style="font-family:Consolas,monospace;font-size:15px;letter-spacing:2px;color:#00C2CB">SHIPPED</span><span style="font-family:Consolas,monospace;font-size:15px;color:#8892B0">real hardware</span></div><div style="margin-top:16px;font-family:Georgia,serif;font-size:30px;font-weight:600">Device bring-up</div><div style="margin-top:4px;font-size:16px;color:#8892B0">Galaxy F34 5G (SM-E346B)</div><div style="margin-top:24px;display:flex;flex-direction:column;gap:11px;flex:1;font-size:16px;line-height:1.4;color:#8892B0"><div><span style="color:#00C2CB">→</span> Device-Owner kiosk mode, live</div><div><span style="color:#00C2CB">→</span> Qwen2-VL-2B</div><div><span style="color:#00C2CB">→</span> 108 tools · default-Dialer + SMS roles</div><div><span style="color:#00C2CB">→</span> Real inbound calls/SMS persisted</div></div><div style="margin-top:20px;padding-top:16px;border-top:1px solid rgba(255,255,255,0.08);display:flex;gap:9px;font-size:16px"><span style="color:#64FFDA">✓</span><span>"Call Priya" resolves instantly, offline</span></div></div>
+      <div style="padding:36px 32px;background:#112240;border:1px solid rgba(255,255,255,0.08);border-radius:20px;display:flex;flex-direction:column"><div style="display:flex;justify-content:space-between"><span style="font-family:Consolas,monospace;font-size:15px;letter-spacing:2px;color:#00C2CB">SHIPPED</span><span style="font-family:Consolas,monospace;font-size:15px;color:#8892B0">same F34</span></div><div style="margin-top:16px;font-family:Georgia,serif;font-size:30px;font-weight:600">Proactive layer</div><div style="margin-top:4px;font-size:16px;color:#8892B0">No new hardware needed</div><div style="margin-top:24px;display:flex;flex-direction:column;gap:11px;flex:1;font-size:16px;line-height:1.4;color:#8892B0"><div><span style="color:#00C2CB">→</span> SUGGEST tier — proposes, never assumes</div><div><span style="color:#00C2CB">→</span> Medicine schedule from a real photo</div><div><span style="color:#00C2CB">→</span> Free connectors: Nominatim/OSRM/TomTom</div><div><span style="color:#00C2CB">→</span> Frequent-destination routing, real dwell log</div></div><div style="margin-top:20px;padding-top:16px;border-top:1px solid rgba(255,255,255,0.08);display:flex;gap:9px;font-size:16px"><span style="color:#64FFDA">✓</span><span>Real prescription → real recurring alarm</span></div></div>
+      <div style="padding:36px 32px;background:#112240;border:1px solid rgba(255,255,255,0.08);border-radius:20px;display:flex;flex-direction:column"><div style="display:flex;justify-content:space-between"><span style="font-family:Consolas,monospace;font-size:15px;letter-spacing:2px;color:#FFB347">OPEN</span><span style="font-family:Consolas,monospace;font-size:15px;color:#8892B0">real gaps</span></div><div style="margin-top:16px;font-family:Georgia,serif;font-size:30px;font-weight:600">Known limits</div><div style="margin-top:4px;font-size:16px;color:#8892B0">Not speculative — specific and named</div><div style="margin-top:24px;display:flex;flex-direction:column;gap:11px;flex:1;font-size:16px;line-height:1.4;color:#8892B0"><div><span style="color:#FFB347">→</span> merge_calls needs 2 simultaneous real calls</div><div><span style="color:#FFB347">→</span> Workout sleep-read blocked by an OS bug</div><div><span style="color:#FFB347">→</span> No real UI yet to un-mute a suggestion category</div><div><span style="color:#FFB347">→</span> TomTom traffic key not yet registered</div></div><div style="margin-top:20px;padding-top:16px;border-top:1px solid rgba(255,255,255,0.08);display:flex;gap:9px;font-size:16px"><span style="color:#8892B0">—</span><span>Each needs a 2nd device or 2nd phone, not more code</span></div></div>
+    </div>
+  </section>
+
+  <!-- 10 · OPPORTUNITY -->
+  <section data-label="Opportunity" data-speaker-notes="The app paradigm is breaking. 3.8B smartphones, a $330B app market, 71% of users want AI to reduce app switching. Hardware bets like Rabbit and Humane failed — the winning move is the orchestration layer, not the device." style="background:#0C1220">
+    <div style="display:grid;grid-template-columns:0.9fr 1.1fr;gap:64px;align-items:start;flex:1">
+      <div><div class="kick">Opportunity</div><h2 class="h2" style="font-size:52px;line-height:1.04;margin-top:20px">The app paradigm is breaking.</h2>
+        <div style="margin-top:44px;display:flex;flex-direction:column;gap:22px">
+          <div style="display:flex;align-items:baseline;gap:24px;padding-bottom:22px;border-bottom:1px solid rgba(255,255,255,0.08)"><span style="font-family:Georgia,serif;font-size:56px;font-weight:600;letter-spacing:-0.02em;color:#00C2CB;min-width:170px">3.8B</span><span style="font-size:19px;color:#8892B0">smartphones globally</span></div>
+          <div style="display:flex;align-items:baseline;gap:24px;padding-bottom:22px;border-bottom:1px solid rgba(255,255,255,0.08)"><span style="font-family:Georgia,serif;font-size:56px;font-weight:600;letter-spacing:-0.02em;color:#00C2CB;min-width:170px">$330B</span><span style="font-size:19px;color:#8892B0">mobile app market, 2025</span></div>
+          <div style="display:flex;align-items:baseline;gap:24px"><span style="font-family:Georgia,serif;font-size:56px;font-weight:600;letter-spacing:-0.02em;color:#00C2CB;min-width:170px">71%</span><span style="font-size:19px;color:#8892B0">of users want AI to reduce app switching</span></div>
+        </div>
+      </div>
+      <div>
+        <div style="font-family:Consolas,monospace;font-size:15px;letter-spacing:2px;color:#8892B0;text-transform:uppercase;margin-bottom:18px">Who else is in this space</div>
+        <div style="display:flex;flex-direction:column;gap:1px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.07);border-radius:16px;overflow:hidden">
+          <div style="display:grid;grid-template-columns:210px 1fr;gap:16px;padding:18px 26px;background:rgba(255,255,255,0.02)"><span style="font-family:Georgia,serif;font-size:18px;color:#8892B0">Rabbit R1</span><span style="font-size:16px;color:#8892B0">Failed — financial distress, 2025</span></div>
+          <div style="display:grid;grid-template-columns:210px 1fr;gap:16px;padding:18px 26px;background:rgba(255,255,255,0.02)"><span style="font-family:Georgia,serif;font-size:18px;color:#8892B0">Humane AI Pin</span><span style="font-size:16px;color:#8892B0">Shut down — sold to HP for $116M</span></div>
+          <div style="display:grid;grid-template-columns:210px 1fr;gap:16px;padding:18px 26px;background:rgba(255,255,255,0.02)"><span style="font-family:Georgia,serif;font-size:18px;color:#8892B0">Apple Intelligence</span><span style="font-size:16px;color:#8892B0">App-layer only — not OS-level</span></div>
+          <div style="display:grid;grid-template-columns:210px 1fr;gap:16px;padding:18px 26px;background:rgba(255,255,255,0.02)"><span style="font-family:Georgia,serif;font-size:18px;color:#8892B0">Samsung Galaxy AI</span><span style="font-size:16px;color:#8892B0">Coordinator layer — still app-centric</span></div>
+          <div style="display:grid;grid-template-columns:210px 1fr;gap:16px;padding:18px 26px;background:rgba(0,194,203,0.1)"><span style="font-family:Georgia,serif;font-size:18px;color:#00C2CB">AgentOS</span><span style="font-size:16px;color:#E6F1FF">On-device, offline, open architecture</span></div>
+        </div>
+        <div style="margin-top:22px;padding:22px 26px;border:1px solid rgba(0,194,203,0.3);border-radius:16px;background:rgba(0,194,203,0.06);font-size:18px;line-height:1.5;color:#E6F1FF"><strong style="color:#00C2CB">Lesson:</strong> hardware bets fail. The winning move is the orchestration layer — not the device.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 · CLOSING -->
+  <section data-label="Closing" data-speaker-notes="The phone of the next decade doesn't have apps. It has intent." style="justify-content:center;align-items:center;text-align:center;background:radial-gradient(100% 90% at 50% 40%,#112240 0%,#0A0E1A 60%)">
+    <h2 class="h2" style="font-size:92px;line-height:1.05;max-width:18ch">The phone of the next decade doesn't have apps. It has <span style="color:#00C2CB">intent</span>.</h2>
+    <div style="margin-top:52px;font-family:Consolas,monospace;font-size:17px;letter-spacing:3px;color:#8892B0">AGENTOS · GALAXY F34 5G · REAL HARDWARE · 2026</div>
+  </section>
+
+</x-import>
+</x-dc>
+</body>
+</html>

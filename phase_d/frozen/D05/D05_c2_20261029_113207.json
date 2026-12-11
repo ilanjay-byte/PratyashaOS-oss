@@ -1,0 +1,20 @@
+{
+ "doc": "D05",
+ "capture": 2,
+ "build": "f1f56f0",
+ "time": "2026-10-29 11:32:07.001",
+ "condition": "clean",
+ "photo_device_file": "1793253727002_f3e813ec-4fd4-483f-ae6e-c21a6b8ec5c6.jpg",
+ "doc_confidence": 0.9389298,
+ "gate_tau": 0.87,
+ "gate_passed": true,
+ "outcome": "extracted",
+ "gemma_raw": "[{\"name\":\"Horamavu Health Center,\",\"dose\":\"10mg\",\"timesPerDay\":1, \"durationDays\": 90}]",
+ "backstop_dropped": [
+  "Horamavu Health Center,"
+ ],
+ "proposed_count": 0,
+ "final_cards": [],
+ "gemma_attribution": "sequential",
+ "notes": []
+}

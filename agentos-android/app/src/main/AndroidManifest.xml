@@ -1,0 +1,463 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Runtime (dangerous) permissions — Layer 2: Native Capabilities -->
+    <uses-permission android:name="android.permission.CALL_PHONE" />
+    <uses-permission android:name="android.permission.SEND_SMS" />
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
+    <!-- save_contact — see SaveContactExecutor. -->
+    <uses-permission android:name="android.permission.WRITE_CONTACTS" />
+    <uses-permission android:name="android.permission.READ_CALENDAR" />
+    <uses-permission android:name="android.permission.WRITE_CALENDAR" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Base capability: real inbound SMS/call awareness — see IncomingSmsReceiver /
+         IncomingCallListener. READ_CALL_LOG is needed alongside READ_PHONE_STATE for the
+         ringing call's actual number to be included (post-Android 10 behavior for any app
+         that isn't the default dialer). -->
+    <uses-permission android:name="android.permission.RECEIVE_SMS" />
+    <!-- message_log_query/reply_to_last_message — see SmsLogLookup. A normal dangerous
+         permission (unlike marking-as-read/deleting, which the SMS content provider
+         restricts to the default SMS app), silently granted the same way as the rest here. -->
+    <uses-permission android:name="android.permission.READ_SMS" />
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+    <uses-permission android:name="android.permission.READ_CALL_LOG" />
+    <!-- delete_call_log_entry (home-screen notifications summary's delete action) — a normal
+         dangerous permission; unlike SMS, the call log doesn't restrict deletion to a
+         "default app" role. See DeleteCallLogEntryExecutor. -->
+    <uses-permission android:name="android.permission.WRITE_CALL_LOG" />
+    <!-- answer_call/reject_call — see AnswerCallExecutor.kt / RejectCallExecutor.kt. Unlike
+         CALL_SCREENING (AgentOsCallScreeningService), this is a normal dangerous runtime
+         permission, silently granted the same way CALL_PHONE etc. are — no role/adb step. -->
+    <uses-permission android:name="android.permission.ANSWER_PHONE_CALLS" />
+    <!-- Layer 3: real mic capture for on-device Whisper STT (see WhisperTranscriber) -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <!-- Required on API 29+ to use Sensor.TYPE_STEP_COUNTER (see SensorFusionService /
+         FitnessInsightsExecutor). -->
+    <uses-permission android:name="android.permission.ACTIVITY_RECOGNITION" />
+    <!-- bluetooth_status_query/bluetooth_on/bluetooth_off — see BluetoothExecutors.kt.
+         BLUETOOTH_CONNECT is the API 31+ runtime permission BluetoothAdapter#isEnabled/
+         #getBondedDevices/#enable/#disable all require; BLUETOOTH/BLUETOOTH_ADMIN are the
+         legacy normal (install-time) permissions the same calls needed on API 26-30 — capped
+         with maxSdkVersion so they don't linger as unused declarations on newer installs. -->
+    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <!-- AGENTOS_CAMERA_PLAN.md — the Gallery reads every photo/video on the phone through
+         MediaStore (Ilan's 2026-11-04 decision). API 33+ split media permissions; API 34+
+         "selected photos only" partial access still works; older devices use the legacy read
+         permission. The camera itself writes to DCIM/AgentOS through MediaStore, which needs no
+         permission on API 29+ (legacy write capped at 28). -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+    <!-- play_local_music: the user's own songs (LocalMusicLibrary). -->
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28" />
+
+    <!-- AGENTOS_HEALTH_FITNESS_PLAN.md — WorkoutSessionService records workouts as a "health"
+         foreground service (API 34+ requires this plus ACTIVITY_RECOGNITION, already declared
+         above). BLUETOOTH_SCAN finds standard Heart Rate Service (0x180D) monitors; flagged
+         neverForLocation since scan results are never used to derive location. Health Connect
+         was removed deliberately — AgentOS owns its health data end to end. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_HEALTH" />
+    <uses-permission
+        android:name="android.permission.BLUETOOTH_SCAN"
+        android:usesPermissionFlags="neverForLocation" />
+
+    <!-- Normal permissions (auto-granted, must still be declared) -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- wifi_status_query/wifi_on/wifi_off — see WifiExecutors.kt. Both normal (install-time)
+         permissions; CHANGE_WIFI_STATE is required to call setWifiEnabled() at all, though
+         whether that call actually succeeds is gated separately by Android's own Device
+         Owner/Profile Owner exception (see WifiOnExecutor's kdoc), not by this permission. -->
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+    <!-- play_archive_media is the tool allowed to require network — the real archive.org
+         connector, see ArchiveOrgConnector.kt (which itself reuses JamendoConnector/
+         PixabayConnector's playback plumbing). -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- mute_call/unmute_call/speakerphone_on/speakerphone_off — AudioManager.
+         setMicrophoneMute()/setSpeakerphoneOn() during an active call, see
+         CallAudioExecutors.kt. Normal protection level, no runtime request needed. -->
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
+    <!-- Android 14+ requires this specific foreground-service-type permission for
+         real native audio playback (JamendoPlaybackService) — see JamendoConnector.kt. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <!-- Required by the stock Clock app (com.google.android.deskclock) to accept
+         ACTION_SET_ALARM/ACTION_DISMISS_ALARM from another app — without this,
+         SetAlarmExecutor/CancelAlarmExecutor's intent is rejected with a
+         SecurityException at dispatch time, not a missing-permission result the
+         executor can catch and report normally. Normal protection level, no
+         runtime request needed. SetAlarmExecutor itself no longer uses ACTION_SET_ALARM
+         (see AlarmScheduler, 2026-08-24) but SET_TIMER still does, and CancelAlarmExecutor's
+         fallback still tries ACTION_DISMISS_ALARM for any non-AgentOS alarm. -->
+    <uses-permission android:name="com.android.alarm.permission.SET_ALARM" />
+    <!-- AlarmRingingService's real ringtone playback + vibration + wake lock while an
+         AgentOS-owned alarm rings — see its kdoc. All three are normal protection level,
+         auto-granted at install, no runtime request needed. -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <!-- AlarmScheduler's real AlarmManager.setAlarmClock() call — contrary to this project's
+         earlier assumption (and contrary to older Android docs), confirmed on real F34
+         hardware 2026-08-24 that setAlarmClock() is NOT exempt from the exact-alarm
+         permission gate on this OS version: it threw a real SecurityException without one.
+         USE_EXACT_ALARM (API 33+, normal protection level, auto-granted at install, no user
+         step) is declared first since AgentOS's alarm feature is a genuine, honest use of
+         "the app's core function is alarms" — the category that permission exists for.
+         SCHEDULE_EXACT_ALARM is declared alongside as a fallback for any OS/OEM build that
+         doesn't honor USE_EXACT_ALARM for a sideloaded app: it needs a one-time manual grant
+         via Settings > Apps > AgentOS > Alarms & reminders (or
+         `am start -a android.settings.REQUEST_SCHEDULE_EXACT_ALARM -d package:com.agentos.app`),
+         same one-time-manual-step precedent as the NotificationListener/CallScreening grants
+         in DEVICE_OWNER_SETUP.md — not something Device Owner's silent-grant path covers,
+         since this is an AppOps-gated special permission, not a standard runtime one. -->
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <!-- BootRescheduleReceiver — AlarmManager forgets every alarm across a reboot; this is
+         what lets a still-pending AgentOS alarm survive one. -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- Lets AlarmRingingService's notification launch AlarmRingingActivity directly over
+         the lock screen (setFullScreenIntent) instead of just a tap-to-open heads-up. Normal
+         protection level pre-API 34; on API 34+ the user can revoke it in Settings > Special
+         app access > Alarms & reminders, in which case the notification gracefully degrades
+         to a heads-up instead of crashing — see AlarmRingingActivity's kdoc. -->
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+    <!-- AGENTOS_FEATURE_BACKLOG.md Telephony Tier 2 — Android 14+ requires this specific
+         foreground-service-type permission for AgentOsInCallService's startForeground() while
+         a real call is active, same FOREGROUND_SERVICE_MEDIA_PLAYBACK precedent above for
+         JamendoPlaybackService/AlarmRingingService. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_PHONE_CALL" />
+
+    <!-- Camera hardware is optional so install isn't blocked on cameraless
+         Firebase Test Lab device configs -->
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
+
+    <!-- Android 11+ package visibility: make_call/send_sms are direct
+         system-service binder calls (TelecomManager/SmsManager), not Intent
+         resolution — no <queries> entry needed for those. Only the two
+         alarm implicit intents need this. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.SET_ALARM" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.DISMISS_ALARM" />
+        </intent>
+        <!-- AGENTOS_EXTERNAL_API_CONNECTOR_LAYER_PLAN.md Phase 1 — OpenNavigationExecutor's own
+             geo: ACTION_VIEW intent. Real F34 finding: without this entry,
+             Intent.resolveActivity() reported "no app can handle" even though Google Maps is
+             genuinely installed and does declare a geo: intent-filter (confirmed independently
+             via `adb shell cmd package query-activities`, which bypasses this same
+             package-visibility restriction) — Android 11+ package visibility hides it from a
+             normal app's own resolveActivity()/startActivity() call without this. -->
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="geo" />
+        </intent>
+        <!-- GoogleMapsHandoff: navigation and the live traffic layer go to Google Maps when installed. -->
+        <package android:name="com.google.android.apps.maps" />
+    </queries>
+
+    <application
+        android:allowBackup="false"
+        android:fullBackupContent="@xml/backup_rules"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:label="AgentOS"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:theme="@style/Theme.AgentOS"
+        android:supportsRtl="true"
+        android:networkSecurityConfig="@xml/network_security_config">
+
+        <!-- MainActivity starts portrait-locked (the design system's fixed canvas, see
+             CLAUDE.md) — VideoPlayerOverlay temporarily switches this to
+             SCREEN_ORIENTATION_USER while a video is showing (fullscreen landscape playback
+             on rotation), restoring portrait on close. android:configChanges below keeps the
+             Activity (and the live ExoPlayer/PlayerView inside it) alive across that rotation
+             instead of Android recreating the whole Activity — recreating would tear down the
+             AI runtime (Gemma/Whisper/Piper/Room) and restart playback, not just resize a
+             layout. -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:screenOrientation="portrait"
+            android:launchMode="singleTop"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|smallestScreenSize"
+            android:theme="@style/Theme.AgentOS">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- HOME + DEFAULT makes MainActivity a candidate home-screen app at all —
+                 required for DeviceOwnerManager.setSelfAsHomeApp's
+                 addPersistentPreferredActivity call (Phase 1 Task 5) to have anything
+                 valid to point at. Being a candidate isn't the same as being locked in
+                 as the *only* one — that's what addPersistentPreferredActivity does at
+                 runtime, gated on Device Owner status, not this manifest entry alone. -->
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.HOME" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <!-- AGENTOS_FEATURE_BACKLOG.md Messaging Tier 2 — the real "compose" component
+                 Android requires before offering AgentOS as a default-SMS-app candidate at all
+                 (one of 4; see MainActivity.handleComposeIntent's own kdoc for why this reuses
+                 the main Activity rather than a dedicated compose screen). Each scheme needs
+                 its own <data> element — a single element with multiple android:scheme
+                 attributes isn't valid, only the last would apply. -->
+            <intent-filter>
+                <action android:name="android.intent.action.SENDTO" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="sms" />
+                <data android:scheme="smsto" />
+                <data android:scheme="mms" />
+                <data android:scheme="mmsto" />
+            </intent-filter>
+            <!-- AGENTOS_FEATURE_BACKLOG.md Telephony Tier 2 — the real dial-pad component
+                 RoleManager.ROLE_DIALER eligibility requires. Reuses MainActivity rather than a
+                 dedicated dial-pad Activity — see MainActivity.handleDialIntent's own kdoc,
+                 same reasoning handleComposeIntent's SENDTO filter above already established
+                 for messaging. -->
+            <intent-filter>
+                <action android:name="android.intent.action.DIAL" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.DIAL" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="tel" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="tel" />
+            </intent-filter>
+        </activity>
+
+
+        <service
+            android:name=".native.sensor.SensorFusionService"
+            android:exported="false"
+            android:foregroundServiceType="location" />
+
+        <!-- AGENTOS_HEALTH_FITNESS_PLAN.md — an active workout recording (see WorkoutSession). -->
+        <service
+            android:name=".health.WorkoutSessionService"
+            android:exported="false"
+            android:foregroundServiceType="health" />
+
+        <!-- Real native audio playback (no other app involved) for the Jamendo
+             play_media provider — see JamendoConnector.kt / JamendoPlaybackService.kt. -->
+        <service
+            android:name=".media.JamendoPlaybackService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
+
+        <!-- Real AgentOS-owned alarm ringing — see AlarmScheduler/AlarmRingingService/
+             AlarmRingingActivity's kdocs. Replaces delegating alarm dismiss/UI entirely to
+             whatever Clock app happens to be installed (see AGENTOS_FEATURE_BACKLOG.md
+             2026-08-24). -->
+        <receiver android:name=".alarm.AlarmRingReceiver" android:exported="false" />
+        <receiver android:name=".alarm.BootRescheduleReceiver" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- AGENTOS_PROACTIVE_LAYER_PLAN.md Phase 0 — the real AlarmManager.
+             setExactAndAllowWhileIdle target for a scheduled proactive proposal, and its own
+             reboot-survival receiver, same shape as the pair right above for the alarm-clock
+             system. -->
+        <receiver android:name=".proactive.ScheduledIntentFireReceiver" android:exported="false" />
+        <receiver android:name=".proactive.ScheduledIntentBootReceiver" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+        <service
+            android:name=".alarm.AlarmRingingService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
+        <activity
+            android:name=".alarm.AlarmRingingActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:launchMode="singleTask"
+            android:theme="@style/Theme.AgentOS" />
+
+        <!-- AGENTOS_FEATURE_BACKLOG.md Telephony Tier 2 — the real incoming/ongoing-call
+             screen, launched by AgentOsInCallService. Same lock-screen-visible manifest shape
+             as AlarmRingingActivity right above (see CallActivity's own kdoc for why). -->
+        <activity
+            android:name=".telephony.incall.CallActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:launchMode="singleTask"
+            android:theme="@style/Theme.AgentOS" />
+
+        <!-- Base capability: real inbound SMS — see IncomingSmsReceiver.kt. Manifest-registered
+             (not dynamic) specifically so it fires even if AgentOS's process isn't currently
+             running; the system starts it briefly just to deliver the broadcast. -->
+        <receiver
+            android:name=".telephony.IncomingSmsReceiver"
+            android:exported="true"
+            android:permission="android.permission.BROADCAST_SMS">
+            <intent-filter>
+                <action android:name="android.provider.Telephony.SMS_RECEIVED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- AGENTOS_FEATURE_BACKLOG.md Messaging Tier 2 — the remaining 3 of the 4 real
+             components Android requires before it will even offer AgentOS as a candidate
+             default SMS app; see each class's own kdoc. android:permission on the two
+             receivers requires the *sender* hold that permission (only the system holds
+             either), same protective role android:permission already plays on
+             IncomingSmsReceiver right above. -->
+        <receiver
+            android:name=".telephony.SmsDeliverReceiver"
+            android:exported="true"
+            android:permission="android.permission.BROADCAST_SMS">
+            <intent-filter>
+                <action android:name="android.provider.Telephony.SMS_DELIVER" />
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name=".telephony.MmsWapPushDeliverReceiver"
+            android:exported="true"
+            android:permission="android.permission.BROADCAST_WAP_PUSH">
+            <intent-filter>
+                <action android:name="android.provider.Telephony.WAP_PUSH_DELIVER" />
+                <data android:mimeType="application/vnd.wap.mms-message" />
+            </intent-filter>
+        </receiver>
+        <service
+            android:name=".telephony.RespondViaMessageService"
+            android:exported="true"
+            android:permission="android.permission.SEND_RESPOND_VIA_MESSAGE">
+            <intent-filter>
+                <action android:name="android.intent.action.RESPOND_VIA_MESSAGE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="sms" />
+                <data android:scheme="smsto" />
+                <data android:scheme="mms" />
+                <data android:scheme="mmsto" />
+            </intent-filter>
+        </service>
+
+        <service
+            android:name=".native.executors.AgentNotificationListenerService"
+            android:exported="true"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+
+        <!-- Real call-blocking half of spam handling — see AgentOsCallScreeningService.kt.
+             Inert until AgentOS actually holds android.app.role.CALL_SCREENING, which (unlike
+             Device Owner permissions) has no silent-grant path and is set once via
+             `adb shell cmd role add-role-holder android.app.role.CALL_SCREENING com.agentos.app`
+             — see DEVICE_OWNER_SETUP.md. -->
+        <service
+            android:name=".telephony.AgentOsCallScreeningService"
+            android:exported="true"
+            android:permission="android.permission.BIND_SCREENING_SERVICE">
+            <intent-filter>
+                <action android:name="android.telecom.CallScreeningService" />
+            </intent-filter>
+        </service>
+
+        <!-- AGENTOS_FEATURE_BACKLOG.md Telephony Tier 2 — the real InCallService component
+             RoleManager.ROLE_DIALER eligibility requires, alongside MainActivity's ACTION_DIAL
+             filters above. IN_CALL_SERVICE_UI=true is what tells Android AgentOS's own
+             CallActivity (not the system/other dialer's UI) renders for every real call once
+             this role is held — see AgentOsInCallService's own kdoc for why there is no
+             "hold the role without a UI" option. Coexists unmodified with
+             AgentOsCallScreeningService above (CALL_SCREENING pre-ring reject still runs
+             first; DIALER and CALL_SCREENING are separate roles Android allows holding
+             simultaneously). -->
+        <service
+            android:name=".telephony.incall.AgentOsInCallService"
+            android:exported="true"
+            android:permission="android.permission.BIND_INCALL_SERVICE"
+            android:foregroundServiceType="phoneCall">
+            <meta-data
+                android:name="android.telecom.IN_CALL_SERVICE_UI"
+                android:value="true" />
+            <intent-filter>
+                <action android:name="android.telecom.InCallService" />
+            </intent-filter>
+        </service>
+
+        <!-- Device Owner foundation (AGENTOS_F34_DEVICE_PLAN.md Phase 1) — replaces the
+             root/Magisk "OS Base" plan, which F34's locked bootloader ruled out. Granted
+             via `adb shell dpm set-device-owner com.agentos.app/.deviceowner.AgentDeviceAdminReceiver`,
+             not through any in-app or Settings UI flow. -->
+        <receiver
+            android:name=".deviceowner.AgentDeviceAdminReceiver"
+            android:exported="true"
+            android:permission="android.permission.BIND_DEVICE_ADMIN">
+            <meta-data
+                android:name="android.app.device_admin"
+                android:resource="@xml/device_admin_policies" />
+            <intent-filter>
+                <action android:name="android.app.action.DEVICE_ADMIN_ENABLED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Assistant-role experiment, Phase 0 skeleton (AgentOS_ClaudeCode_Plan_
+             AssistantRoleExperiment.md) — deliberately disposable, no real behavior yet.
+             Only job: let AgentOS appear as a selectable "Digital assistant app" so Phase 0's
+             feasibility question can be answered on the real F34. android.voice_interaction
+             meta-data + BIND_VOICE_INTERACTION follow the same shape Android requires of any
+             third-party assistant app (see the sessionService below), same "one Settings
+             toggle" profile the distribution-path brief compared against Device Owner. -->
+        <service
+            android:name=".assistant.AgentVoiceInteractionService"
+            android:exported="true"
+            android:permission="android.permission.BIND_VOICE_INTERACTION">
+            <intent-filter>
+                <action android:name="android.service.voice.VoiceInteractionService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.voice_interaction"
+                android:resource="@xml/voice_interaction_service" />
+        </service>
+        <service
+            android:name=".assistant.AgentVoiceInteractionSessionService"
+            android:exported="true"
+            android:permission="android.permission.BIND_VOICE_INTERACTION" />
+        <!-- Empty stub — see AgentRecognitionService's kdoc for why this exists defensively
+             rather than because real STT runs through it (it doesn't; WhisperTranscriber does). -->
+        <service
+            android:name=".assistant.AgentRecognitionService"
+            android:exported="true"
+            android:permission="android.permission.BIND_RECOGNITION_SERVICE">
+            <intent-filter>
+                <action android:name="android.speech.RecognitionService" />
+            </intent-filter>
+        </service>
+
+        <!-- Required by com.spotify.android:auth's browser-based OAuth flow (real Web
+             API search — see SpotifyConnector.kt) to catch the redirect back from
+             Spotify's login page. Must match the Redirect URI registered on the
+             Spotify Developer dashboard exactly. -->
+        <activity
+            android:name="com.spotify.sdk.android.auth.browser.RedirectUriReceiverActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="agentos" android:host="spotify-callback" />
+            </intent-filter>
+        </activity>
+    </application>
+
+</manifest>

@@ -1,0 +1,80 @@
+[
+ {
+  "i": 1,
+  "n": 13,
+  "conf": 0.864,
+  "text": "SUNRIsE FAMILY CLINiC, Bangalore"
+ },
+ {
+  "i": 2,
+  "n": 13,
+  "conf": 0.9841,
+  "text": "Dr. Arvind Rao"
+ },
+ {
+  "i": 3,
+  "n": 13,
+  "conf": 0.9109,
+  "text": "Patien: NEHA KAPOOR"
+ },
+ {
+  "i": 4,
+  "n": 13,
+  "conf": 0.9299,
+  "text": "Age/sex:31"
+ },
+ {
+  "i": 5,
+  "n": 13,
+  "conf": 0.9389,
+  "text": "Date: 24109/2026"
+ },
+ {
+  "i": 6,
+  "n": 13,
+  "conf": 0.9974,
+  "text": "Diagnosis:"
+ },
+ {
+  "i": 7,
+  "n": 13,
+  "conf": 0.9766,
+  "text": "MIGRAINE"
+ },
+ {
+  "i": 8,
+  "n": 13,
+  "conf": 0.9431,
+  "text": "vitals: BP 11674"
+ },
+ {
+  "i": 9,
+  "n": 13,
+  "conf": 0.8178,
+  "text": "Rx"
+ },
+ {
+  "i": 10,
+  "n": 13,
+  "conf": 0.6704,
+  "text": "1. TAB NAPRoxEN 250g-1-O-1(BD)×day"
+ },
+ {
+  "i": 11,
+  "n": 13,
+  "conf": 0.9297,
+  "text": "ADUICE: AVOID TRIGGERS,"
+ },
+ {
+  "i": 12,
+  "n": 13,
+  "conf": 0.9507,
+  "text": "ADEQUATE SLEEP"
+ },
+ {
+  "i": 13,
+  "n": 13,
+  "conf": 0.9022,
+  "text": "A. Rao"
+ }
+]

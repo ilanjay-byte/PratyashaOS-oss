@@ -1,0 +1,22 @@
+{
+ "doc": "D07",
+ "capture": 3,
+ "build": "f1f56f0",
+ "time": "2026-10-29 11:37:28.432",
+ "condition": "clean",
+ "photo_device_file": "1793254048435_28e13c4a-ada7-49c3-ba95-1dc5c05c0f41.jpg",
+ "doc_confidence": 0.8924864,
+ "gate_tau": 0.87,
+ "gate_passed": true,
+ "outcome": "extracted",
+ "gemma_raw": "[{\"name\":\"Green Park Clinician\",\"dose\":\"10mg\",\"timesPerDay\":1,\"durationDays\":90}]",
+ "backstop_dropped": [
+  "Green Park Clinician"
+ ],
+ "proposed_count": 0,
+ "final_cards": [],
+ "gemma_attribution": "sequential",
+ "notes": [
+  "Rx line not detected by OCR in captures 1 and 3"
+ ]
+}

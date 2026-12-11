@@ -1,0 +1,4 @@
+09-24 14:05:31.101 I/ReadPrescriptionExecutor(24863): ocrConfidence=0.82817614 ocrText=国\nbox\n0：\n□\nimage_a556fa40.jpg\nQQ⊕\n。\n0\ni\nQr Search\n□=□Aav②\nSUNRISE FAMILY CLINIC, Bangalore\nDr. Arvind Rao\nPatient: Rajesh Gupta\nAge/Sex: 39/M\nPhone: 9845998877\nDate: 21/09/2026\nDiagnosis:AcidReflux, Skin infection(cellulitis, lefleg)\nVitals: Temp 99.6 F\nR\n1.\n1.Cap.Pantoprazole40mg-1-0-0(D)x14dy\n2.Cap.Aoxiin 51-1-1(Ts)dy\nAdice:EavAR\n2OENNA\n6\n8\n油
+09-24 14:05:44.563 I/PrescriptionParser(24863): Gemma raw output: [{"name": "ZolvaX", "dose": "10mg", "timesPerDay": 1, "durationDays": 90}]
+09-24 14:05:44.566 W/PrescriptionParser(24863): dropped 1 fabricated medication(s): [ZolvaX]
+09-24 14:05:44.638 I/MedicineScheduleMemory(24863): propose: 0 medication(s) extracted

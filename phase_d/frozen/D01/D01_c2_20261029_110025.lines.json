@@ -1,0 +1,98 @@
+[
+ {
+  "i": 1,
+  "n": 16,
+  "conf": 0.8903,
+  "text": "ed Kawzer A"
+ },
+ {
+  "i": 2,
+  "n": 16,
+  "conf": 0.8614,
+  "text": "SUNRISE FAMiLY CLINIC, Bangalore"
+ },
+ {
+  "i": 3,
+  "n": 16,
+  "conf": 0.9494,
+  "text": "Dr. Arvind Rao, MBBS, MD (Gen. Medicine)"
+ },
+ {
+  "i": 4,
+  "n": 16,
+  "conf": 0.9593,
+  "text": "Reg. No. KMC-88213"
+ },
+ {
+  "i": 5,
+  "n": 16,
+  "conf": 0.976,
+  "text": "Patient: Ramesh Sharma"
+ },
+ {
+  "i": 6,
+  "n": 16,
+  "conf": 0.9539,
+  "text": "Age/Sex: 52/M"
+ },
+ {
+  "i": 7,
+  "n": 16,
+  "conf": 0.9974,
+  "text": "Phone: 9845112233"
+ },
+ {
+  "i": 8,
+  "n": 16,
+  "conf": 0.9878,
+  "text": "Date: 12/09/2026"
+ },
+ {
+  "i": 9,
+  "n": 16,
+  "conf": 0.9542,
+  "text": "Diagnosis: Type 2 Diabetes Melitus, Hyperlipiemia"
+ },
+ {
+  "i": 10,
+  "n": 16,
+  "conf": 0.9394,
+  "text": "Advice: Low sugar/fat diet, review after 90 days."
+ },
+ {
+  "i": 11,
+  "n": 16,
+  "conf": 0.9726,
+  "text": "Vitals: BP 138/86 Pulse 78 Temp 98.4 F"
+ },
+ {
+  "i": 12,
+  "n": 16,
+  "conf": 0.9671,
+  "text": "Rx"
+ },
+ {
+  "i": 13,
+  "n": 16,
+  "conf": 0.8724,
+  "text": "2.Tab.Atoastatin 10mg-0-0-1(OD)×90days"
+ },
+ {
+  "i": 14,
+  "n": 16,
+  "conf": 0.9289,
+  "text": "1.Tab. Metformin 500mg-1-0-1 (BD)× 90 days"
+ },
+ {
+  "i": 15,
+  "n": 16,
+  "conf": 0.9455,
+  "text": "Dr.A.Rao"
+ },
+ {
+  "i": 16,
+  "n": 16,
+  "conf": 0.0726,
+  "text": "T"
+ }
+]

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Referenced by AgentDeviceAdminReceiver via the android.app.device_admin
+  meta-data entry in AndroidManifest.xml. Required for the receiver to be a
+  valid device admin target for `adb shell dpm set-device-owner` (see
+  AGENTOS_F34_DEVICE_PLAN.md Phase 1).
+
+  Kept to the minimum policy set rather than the usual kiosk-sample
+  boilerplate (password/wipe/camera policies) — the capabilities AgentOS
+  actually needs (setDefaultLauncher, startLockTask/stopLockTask,
+  setPermissionGrantState) come from Device Owner *status* itself once
+  granted, not from anything declared here. force-lock is the one policy
+  those capabilities' surrounding lock-task/kiosk flow plausibly touches;
+  wipe-data and password policies are deliberately left out since AgentOS
+  has no legitimate use for either.
+-->
+<device-admin xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-policies>
+        <force-lock />
+    </uses-policies>
+</device-admin>

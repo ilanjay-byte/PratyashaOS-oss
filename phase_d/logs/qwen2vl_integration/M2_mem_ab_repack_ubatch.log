@@ -1,0 +1,68 @@
+== base (repack=true ubatch=512): 145s, peak RSS 2499 MB, peak anon 2873 MB, min MemAvailable 0 MB, samples not in front: 29
+I AgentOsGgml: load_tensors:   CPU_Mapped model buffer size =   927.31 MiB
+I AgentOsGgml: load_tensors:   CPU_REPACK model buffer size =   934.14 MiB
+I AgentOsGgml: llama_context:        CPU  output buffer size =     2.32 MiB
+I AgentOsGgml: llama_kv_cache:        CPU KV buffer size =   168.00 MiB
+I AgentOsGgml: sched_reserve:        CPU compute buffer size =   302.75 MiB
+I AgentOsGgml: reserve_compute_meta:        CPU compute buffer size =     7.07 MiB
+I Qwen2VlEngine: READ 770x64: prompt=57 generated=3 load=9967ms generate=10335ms
+I Qwen2VlEngine: READ 574x64: prompt=50 generated=10 load=0ms generate=8238ms
+I Qwen2VlEngine: READ 928x64: prompt=62 generated=25 load=0ms generate=14222ms
+I Qwen2VlEngine: READ 568x64: prompt=49 generated=6 load=0ms generate=7384ms
+I Qwen2VlEngine: READ 876x64: prompt=60 generated=23 load=0ms generate=12601ms
+I Qwen2VlEngine: READ 107x64: prompt=33 generated=1 load=0ms generate=2424ms
+I Qwen2VlEngine: READ 471x64: prompt=46 generated=28 load=0ms generate=9025ms
+I Qwen2VlEngine: READ 520x64: prompt=48 generated=6 load=0ms generate=7219ms
+I HandwritingReader: re-read 8 of 16 lines in 81551ms, 0 fell back to OCR
+I Qwen2VlEngine: EXTRACT: prompt=782 reused=0 generated=100 load=0ms generate=40179ms
+I Qwen2VlEngine: READ 101x64: prompt=33 generated=1 load=0ms generate=2229ms
+I Qwen2VlEngine: READ 758x64: prompt=56 generated=26 load=0ms generate=11851ms
+I Qwen2VlEngine: READ 205x64: prompt=36 generated=4 load=0ms generate=3531ms
+I HandwritingReader: re-read 3 of 10 lines in 17618ms, 0 fell back to OCR
+I Qwen2VlEngine: EXTRACT: prompt=679 reused=577 generated=36 load=0ms generate=8806ms
+
+== ub128 (repack=true ubatch=128): 155s, peak RSS 2777 MB, peak anon 2981 MB, min MemAvailable 0 MB, samples not in front: 31
+I AgentOsGgml: load_tensors:   CPU_Mapped model buffer size =   927.31 MiB
+I AgentOsGgml: load_tensors:   CPU_REPACK model buffer size =   934.14 MiB
+I AgentOsGgml: llama_context:        CPU  output buffer size =     2.32 MiB
+I AgentOsGgml: llama_kv_cache:        CPU KV buffer size =   168.00 MiB
+I AgentOsGgml: sched_reserve:        CPU compute buffer size =    75.69 MiB
+I AgentOsGgml: reserve_compute_meta:        CPU compute buffer size =     7.07 MiB
+I Qwen2VlEngine: READ 770x64: prompt=57 generated=3 load=8303ms generate=12881ms
+I Qwen2VlEngine: READ 574x64: prompt=50 generated=10 load=0ms generate=8737ms
+I Qwen2VlEngine: READ 928x64: prompt=62 generated=25 load=0ms generate=13517ms
+I Qwen2VlEngine: READ 568x64: prompt=49 generated=6 load=0ms generate=7790ms
+I Qwen2VlEngine: READ 876x64: prompt=60 generated=23 load=0ms generate=13756ms
+I Qwen2VlEngine: READ 107x64: prompt=33 generated=1 load=0ms generate=2498ms
+I Qwen2VlEngine: READ 471x64: prompt=46 generated=28 load=0ms generate=10082ms
+I Qwen2VlEngine: READ 520x64: prompt=48 generated=6 load=0ms generate=8117ms
+I HandwritingReader: re-read 8 of 16 lines in 85835ms, 0 fell back to OCR
+I Qwen2VlEngine: EXTRACT: prompt=782 reused=0 generated=100 load=0ms generate=44609ms
+I Qwen2VlEngine: READ 101x64: prompt=33 generated=1 load=0ms generate=2534ms
+I Qwen2VlEngine: READ 758x64: prompt=56 generated=26 load=0ms generate=13014ms
+I Qwen2VlEngine: READ 205x64: prompt=36 generated=4 load=0ms generate=3868ms
+I HandwritingReader: re-read 3 of 10 lines in 19423ms, 0 fell back to OCR
+I Qwen2VlEngine: EXTRACT: prompt=679 reused=577 generated=36 load=0ms generate=9844ms
+
+== norepack_ub128 (repack=false ubatch=128): 195s, peak RSS 2434 MB, peak anon 2915 MB, min MemAvailable 0 MB, samples not in front: 39
+I AgentOsGgml: load_tensors:   CPU_Mapped model buffer size =   934.69 MiB
+I AgentOsGgml: llama_context:        CPU  output buffer size =     2.32 MiB
+I AgentOsGgml: llama_kv_cache:        CPU KV buffer size =   168.00 MiB
+I AgentOsGgml: sched_reserve:        CPU compute buffer size =    75.69 MiB
+I AgentOsGgml: reserve_compute_meta:        CPU compute buffer size =     7.07 MiB
+I Qwen2VlEngine: READ 770x64: prompt=57 generated=3 load=4339ms generate=12613ms
+I Qwen2VlEngine: READ 574x64: prompt=50 generated=10 load=0ms generate=11183ms
+I Qwen2VlEngine: READ 928x64: prompt=62 generated=25 load=0ms generate=18077ms
+I Qwen2VlEngine: READ 568x64: prompt=49 generated=6 load=0ms generate=10319ms
+I Qwen2VlEngine: READ 876x64: prompt=60 generated=23 load=0ms generate=16599ms
+I Qwen2VlEngine: READ 107x64: prompt=33 generated=1 load=0ms generate=3585ms
+I Qwen2VlEngine: READ 471x64: prompt=46 generated=28 load=0ms generate=11925ms
+I Qwen2VlEngine: READ 520x64: prompt=48 generated=6 load=0ms generate=9951ms
+I HandwritingReader: re-read 8 of 16 lines in 98716ms, 0 fell back to OCR
+I Qwen2VlEngine: EXTRACT: prompt=782 reused=0 generated=100 load=0ms generate=66878ms
+I Qwen2VlEngine: READ 101x64: prompt=33 generated=1 load=0ms generate=3600ms
+I Qwen2VlEngine: READ 758x64: prompt=56 generated=26 load=0ms generate=15749ms
+I Qwen2VlEngine: READ 205x64: prompt=36 generated=4 load=0ms generate=5095ms
+I HandwritingReader: re-read 3 of 10 lines in 24452ms, 0 fell back to OCR
+I Qwen2VlEngine: EXTRACT: prompt=679 reused=577 generated=36 load=0ms generate=12600ms
+

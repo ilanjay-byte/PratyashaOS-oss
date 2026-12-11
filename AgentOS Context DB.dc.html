@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#060911;font-family:Calibri,'Segoe UI',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  ::selection{background:rgba(0,194,203,0.3);color:#fff}
+  .tcol::-webkit-scrollbar{width:7px}
+  .tcol::-webkit-scrollbar-thumb{background:#1A2E4A;border-radius:4px}
+  .tcol::-webkit-scrollbar-track{background:transparent}
+  .t2card{transition:border-color .15s ease,background .15s ease}
+  .t2card:hover{border-color:rgba(0,194,203,0.5)!important}
+</style>
+</helmet>
+
+<div style="position:relative;width:1280px;height:900px;background:#0A0E1A;color:#CCD6F6;padding:24px 32px 18px;display:flex;flex-direction:column;overflow:hidden">
+
+  <!-- HEADER -->
+  <div style="flex-shrink:0;margin-bottom:14px">
+    <div style="font-family:Consolas,monospace;font-size:9px;letter-spacing:4px;color:#00C2CB;text-transform:uppercase">Orchestration Layer&nbsp;&nbsp;·&nbsp;&nbsp;Context Database</div>
+    <div style="font-family:Georgia,serif;font-weight:700;font-size:27px;color:#E6F1FF;margin-top:7px;letter-spacing:-0.01em">Capability-aligned schema — zero cross-domain overlap</div>
+  </div>
+
+  <!-- THREE COLUMNS -->
+  <div style="flex:1;display:flex;gap:14px;min-height:0">
+
+    <!-- ============ COLUMN 1 · TIER 1 ============ -->
+    <div style="flex:1;display:flex;flex-direction:column;min-height:0">
+      <div style="flex-shrink:0;background:rgba(124,58,237,0.16);border:1px solid rgba(124,58,237,0.45);border-radius:12px;height:40px;display:flex;align-items:center;gap:9px;padding:0 15px">
+        <span style="width:8px;height:8px;border-radius:50%;background:#7C3AED"></span>
+        <span style="font-family:Georgia,serif;font-weight:700;font-size:15px;color:#E6F1FF">Tier 1 — Conversation</span>
+      </div>
+      <div style="flex-shrink:0;font-size:11.5px;color:#8892B0;margin:8px 2px 10px;font-style:italic">Append-only spine. Every turn, every domain.</div>
+
+      <div class="tcol" style="flex:1;overflow-y:auto;padding-right:6px;display:flex;flex-direction:column;gap:12px">
+
+        <!-- Table A -->
+        <div style="background:#112240;border:1px solid #1A2E4A;border-radius:14px;padding:13px 15px;box-shadow:0 3px 12px rgba(0,0,0,0.25)">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="2" stroke="#7C3AED" stroke-width="1.8"/><path d="M3 9h18M9 9v11" stroke="#7C3AED" stroke-width="1.8"/></svg><span style="font-family:Consolas,monospace;font-size:13px;color:#E6F1FF;font-weight:600">conversation_turn</span></div>
+          <div style="display:flex;flex-direction:column">
+            <div style="display:flex;align-items:baseline;gap:8px;padding:3px 0;border-bottom:1px solid rgba(26,46,74,0.6)"><span style="font-family:Consolas,monospace;font-size:11px;color:#CCD6F6;min-width:112px">turn_id</span><span style="font-family:Consolas,monospace;font-size:10px;color:#00C2CB">TEXT</span><span style="font-family:Consolas,monospace;font-size:10px;color:#8892B0">PRIMARY KEY</span></div>
+            <div style="background:rgba(255,179,71,0.1);border-radius:6px;margin:2px -6px;padding:4px 6px"><div style="display:flex;align-items:baseline;gap:8px"><span style="font-family:Consolas,monospace;font-size:11px;color:#FFB347;min-width:106px">parent_turn_id</span><span style="font-family:Consolas,monospace;font-size:10px;color:#00C2CB">TEXT</span><span style="font-family:Consolas,monospace;font-size:10px;color:#8892B0">→ clarification replies</span></div><div style="font-family:Consolas,monospace;font-size:9.5px;color:#FFB347;margin-top:3px;line-height:1.35">Added to link clarification chains — never mutated</div></div>
+            <div style="display:flex;align-items:baseline;gap:8px;padding:3px 0;border-bottom:1px solid rgba(26,46,74,0.6)"><span style="font-family:Consolas,monospace;font-size:11px;color:#CCD6F6;min-width:112px">turn_kind</span><span style="font-family:Consolas,monospace;font-size:10px;color:#00C2CB">TEXT</span><span style="font-family:Consolas,monospace;font-size:9.5px;color:#8892B0;flex:1">ORIGINAL | CLARIFICATION_REPLY</span></div>
+            <div style="display:flex;align-items:baseline;gap:8px;padding:3px 0;border-bottom:1px solid rgba(26,46,74,0.6)"><span style="font-family:Consolas,monospace;font-size:11px;color:#CCD6F6;min-width:112px">utterance</span><span style="font-family:Consolas,monospace;font-size:10px;color:#00C2CB">TEXT</span><span style="font-family:Consolas,monospace;font-size:10px;color:#8892B0">NOT NULL</span></div>
+            <div style="display:flex;align-items:baseline;gap:8px;padding:3px 0;border-bottom:1px solid rgba(26,46,74,0.6)"><span style="font-family:Consolas,monospace;font-size:11px;color:#CCD6F6;min-width:112px">domain</span><span style="font-family:Consolas,monospace;font-size:10px;color:#00C2CB">TEXT</span><span style="font-family:Consolas,monospace;font-size:9.5px;color:#8892B0;flex:1">nullable — unresolved turns</span></div>
+            <div style="display:flex;align-items:baseline;gap:8px;padding:3px 0;border-bottom:1px solid rgba(26,46,74,0.6)"><span style="font-family:Consolas,monospace;font-size:11px;color:#CCD6F6;min-width:112px">capability</span><span style="font-family:Consolas,monospace;font-size:10px;color:#00C2CB">TEXT</span><span style="font-family:Consolas,monospace;font-size:10px;color:#8892B0">nullable</span></div>
+            <div style="display:flex;align-items:baseline;gap:8px;padding:3px 0;border-bottom:1px solid rgba(26,46,74,0.6)"><span style="font-family:Consolas,monospace;font-size:11px;color:#CCD6F6;min-width:112px">confidence</span><span style="font-family:Consolas,monospace;font-size:10px;color:#00C2CB">REAL</span><span style="font-family:Consolas,monospace;font-size:10px;color:#8892B0">nullable</span></div>
+            <div style="display:flex;align-items:baseline;gap:8px;padding:3px 0"><span style="font-family:Consolas,monospace;font-size:11px;color:#CCD6F6;min-width:112px">created_at</span><span style="font-family:Consolas,monospace;font-size:10px;color:#00C2CB">INTEGER</span><span style="font-family:Consolas,monospace;font-size:10px;color:#8892B0">NOT NULL</span></div>
+          </div>
+        </div>
+
+        <!-- Table B -->
+        <div style="background:#112240;border:1px solid #1A2E4A;border-radius:14px;padding:13px 15px;box-shadow:0 3px 12px rgba(0,0,0,0.25)">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="2" stroke="#7C3AED" stroke-width="1.8"/><path d="M3 9h18M9 9v11" stroke="#7C3AED" stroke-width="1.8"/></svg><span style="font-family:Consolas,monospace;font-size:13px;color:#E6F1FF;font-weight:600">turn_outcome</span></div>
+          <div style="display:flex;flex-direction:column">
+            <div style="display:flex;align-items:baseline;gap:8px;padding:3px 0;border-bottom:1px solid rgba(26,46,74,0.6)"><span style="font-family:Consolas,monospace;font-size:11px;color:#CCD6F6;min-width:120px">turn_id</span><span style="font-family:Consolas,monospace;font-size:10px;color:#00C2CB">TEXT</span><span style="font-family:Consolas,monospace;font-size:9.5px;color:#8892B0;flex:1">PK → conversation_turn</span></div>
+            <div style="display:flex;align-items:baseline;gap:8px;padding:3px 0;border-bottom:1px solid rgba(26,46,74,0.6)"><span style="font-family:Consolas,monospace;font-size:11px;color:#CCD6F6;min-width:120px">routing_result</span><span style="font-family:Consolas,monospace;font-size:9.5px;color:#8892B0;flex:1">RESOLVED | NO_CAPABILITY | AWAITING_CLARIFICATION</span></div>
+            <div style="display:flex;align-items:baseline;gap:8px;padding:3px 0;border-bottom:1px solid rgba(26,46,74,0.6)"><span style="font-family:Consolas,monospace;font-size:11px;color:#CCD6F6;min-width:120px">safety_decision</span><span style="font-family:Consolas,monospace;font-size:9.5px;color:#8892B0;flex:1">SILENT | NOTIFY | CONFIRM | BLOCK</span></div>
+            <div style="display:flex;align-items:baseline;gap:8px;padding:3px 0;border-bottom:1px solid rgba(26,46,74,0.6)"><span style="font-family:Consolas,monospace;font-size:11px;color:#CCD6F6;min-width:120px">status</span><span style="font-family:Consolas,monospace;font-size:9.5px;color:#8892B0;flex:1">SUCCEEDED | FAILED | AWAITING_REPLY</span></div>
+            <div style="display:flex;align-items:baseline;gap:8px;padding:3px 0"><span style="font-family:Consolas,monospace;font-size:11px;color:#CCD6F6;min-width:120px">completed_at</span><span style="font-family:Consolas,monospace;font-size:10px;color:#00C2CB">INTEGER</span><span style="font-family:Consolas,monospace;font-size:9.5px;color:#8892B0;flex:1">null while AWAITING</span></div>
+          </div>
+        </div>
+
+        <div style="font-size:10.5px;color:#8892B0;font-style:italic;line-height:1.45;padding:0 2px">parent turn's completed_at is only written by the child's resolution — one update, one field.</div>
+      </div>
+    </div>
+
+    <!-- ============ COLUMN 2 · TIER 2 ============ -->
+    <div style="flex:1;display:flex;flex-direction:column;min-height:0">
+      <div style="flex-shrink:0;background:rgba(0,194,203,0.14);border:1px solid rgba(0,194,203,0.45);border-radius:12px;height:40px;display:flex;align-items:center;gap:9px;padding:0 15px">
+        <span style="width:8px;height:8px;border-radius:50%;background:#00C2CB"></span>
+        <span style="font-family:Georgia,serif;font-weight:700;font-size:15px;color:#E6F1FF">Tier 2 — Capability facts</span>
+      </div>
+      <div style="flex-shrink:0;font-size:11.5px;color:#8892B0;margin:8px 2px 10px;font-style:italic">One table family per domain. No shared columns. <span style="color:#00C2CB;font-style:normal">Click a card for SQL.</span></div>
+
+      <div class="tcol" style="flex:1;overflow-y:auto;padding-right:6px;display:flex;flex-direction:column;gap:10px">
+
+        <!-- Card A health_metric -->
+        <div class="t2card" onClick="{{ onTogA }}" style="background:#112240;border:1px solid #1A2E4A;border-radius:14px;padding:12px 14px;box-shadow:0 3px 12px rgba(0,0,0,0.25);cursor:pointer">
+          <div style="display:flex;align-items:center;gap:8px"><span style="width:7px;height:7px;border-radius:2px;background:#00C2CB"></span><span style="font-family:Consolas,monospace;font-size:12.5px;color:#E6F1FF;font-weight:600">health_metric</span><span style="font-family:Consolas,monospace;font-size:8.5px;color:#8892B0;margin-left:auto">HEALTH</span><span style="font-family:Consolas,monospace;font-size:12px;color:#00C2CB">{{ chevA }}</span></div>
+          <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:9px">
+            <span style="font-family:Consolas,monospace;font-size:9.5px;color:#CCD6F6;background:#0D1B2A;border:1px solid #1A2E4A;border-radius:6px;padding:3px 7px">metric_id</span>
+            <span style="font-family:Consolas,monospace;font-size:9.5px;color:#CCD6F6;background:#0D1B2A;border:1px solid #1A2E4A;border-radius:6px;padding:3px 7px">turn_id</span>
+            <span style="font-family:Consolas,monospace;font-size:9.5px;color:#CCD6F6;background:#0D1B2A;border:1px solid #1A2E4A;border-radius:6px;padding:3px 7px">capability</span>
+            <span style="font-family:Consolas,monospace;font-size:9.5px;color:#CCD6F6;background:#0D1B2A;border:1px solid #1A2E4A;border-radius:6px;padding:3px 7px">value_numeric</span>
+            <span style="font-family:Consolas,monospace;font-size:9.5px;color:#CCD6F6;background:#0D1B2A;border:1px solid #1A2E4A;border-radius:6px;padding:3px 7px">source</span>
+            <span style="font-family:Consolas,monospace;font-size:9.5px;color:#64FFDA;background:rgba(100,255,218,0.08);border:1px solid rgba(100,255,218,0.3);border-radius:6px;padding:3px 7px">confidence</span>
+            <span style="font-family:Consolas,monospace;font-size:9.5px;color:#CCD6F6;background:#0D1B2A;border:1px solid #1A2E4A;border-radius:6px;padding:3px 7px">measured_at</span>
+            <span style="font-family:Consolas,monospace;font-size:9.5px;color:#CCD6F6;background:#0D1B2A;border:1px solid #1A2E4A;border-radius:6px;padding:3px 7px">sample_window_s</span>
+          </div>
+          <div style="font-family:Consolas,monospace;font-size:9.5px;color:#8892B0;margin-top:8px;font-style:italic">confidence is load-bearing — drives UI presentation</div>
+          <sc-if value="{{ openA }}" hint-placeholder-val="{{ false }}">
+            <pre style="margin:10px 0 0;background:#08111C;border:1px solid rgba(0,194,203,0.3);border-radius:10px;padding:11px 13px;font-family:Consolas,monospace;font-size:10px;line-height:1.6;color:#8892B0;white-space:pre-wrap">CREATE TABLE <span style="color:#00C2CB">health_metric</span> (
+  metric_id       TEXT PRIMARY KEY,
+  turn_id         TEXT NOT NULL REFERENCES conversation_turn,
+  capability      TEXT NOT NULL,
+  value_numeric   REAL NOT NULL,
+  source          TEXT NOT NULL,  <span style="color:#FFB347">-- PHONE_ACCELEROMETER | PHONE_CAMERA_PPG</span>
+  confidence      TEXT NOT NULL,  <span style="color:#FFB347">-- MEASURED | ESTIMATED | LOW_CONFIDENCE</span>
+  measured_at     INTEGER NOT NULL,
+  sample_window_s INTEGER NOT NULL
+);</pre>
+          </sc-if>
+        </div>
+
+        <!-- Card E scheduled_intent (real, added for the proactive/SUGGEST layer) -->
+        <div class="t2card" onClick="{{ onTogE }}" style="background:#112240;border:1px solid #1A2E4A;border-radius:14px;padding:12px 14px;box-shadow:0 3px 12px rgba(0,0,0,0.25);cursor:pointer">
+          <div style="display:flex;align-items:center;gap:8px"><span style="width:7px;height:7px;border-radius:2px;background:#00C2CB"></span><span style="font-family:Consolas,monospace;font-size:12.5px;color:#E6F1FF;font-weight:600">scheduled_intent</span><span style="font-family:Consolas,monospace;font-size:8.5px;color:#8892B0;margin-left:auto">PROACTIVE</span><span style="font-family:Consolas,monospace;font-size:12px;color:#00C2CB">{{ chevE }}</span></div>
+          <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:9px">
+            <span style="font-family:Consolas,monospace;font-size:9.5px;color:#CCD6F6;background:#0D1B2A;border:1px solid #1A2E4A;border-radius:6px;padding:3px 7px">id</span>
+            <span style="font-family:Consolas,monospace;font-size:9.5px;color:#CCD6F6;background:#0D1B2A;border:1px solid #1A2E4A;border-radius:6px;padding:3px 7px">domain</span>
+            <span style="font-family:Consolas,monospace;font-size:9.5px;color:#CCD6F6;background:#0D1B2A;border:1px solid #1A2E4A;border-radius:6px;padding:3px 7px">task_graph_json</span>
+            <span style="font-family:Consolas,monospace;font-size:9.5px;color:#CCD6F6;background:#0D1B2A;border:1px solid #1A2E4A;border-radius:6px;padding:3px 7px">trigger_type</span>
+            <span style="font-family:Consolas,monospace;font-size:9.5px;color:#CCD6F6;background:#0D1B2A;border:1px solid #1A2E4A;border-radius:6px;padding:3px 7px">category</span>
+            <span style="font-family:Consolas,monospace;font-size:9.5px;color:#64FFDA;background:rgba(100,255,218,0.08);border:1px solid rgba(100,255,218,0.3);border-radius:6px;padding:3px 7px">status</span>
+            <span style="font-family:Consolas,monospace;font-size:9.5px;color:#CCD6F6;background:#0D1B2A;border:1px solid #1A2E4A;border-radius:6px;padding:3px 7px">expires_at</span>
+          </div>
+          <div style="font-family:Consolas,monospace;font-size:9.5px;color:#8892B0;margin-top:8px;font-style:italic">every SUGGEST-tier card — day-ahead reminders, parking-spot memory, medicine schedule — is one row here; status never auto-advances past FIRED without a real tap</div>
+          <sc-if value="{{ openE }}" hint-placeholder-val="{{ false }}">
+            <pre style="margin:10px 0 0;background:#08111C;border:1px solid rgba(0,194,203,0.3);border-radius:10px;padding:11px 13px;font-family:Consolas,monospace;font-size:10px;line-height:1.6;color:#8892B0;white-space:pre-wrap">CREATE TABLE <span style="color:#00C2CB">scheduled_intent</span> (
+  id              TEXT PRIMARY KEY,
+  domain          TEXT NOT NULL,
+  task_graph_json TEXT NOT NULL,
+  trigger_type    TEXT NOT NULL,  <span style="color:#FFB347">-- TIME | CONTEXT_STATE</span>
+  trigger_params  TEXT NOT NULL,
+  category        TEXT NOT NULL,  <span style="color:#FFB347">-- e.g. "parking_spot_memory" — mute key</span>
+  description     TEXT NOT NULL,  <span style="color:#FFB347">-- the SUGGEST card's own copy</span>
+  created_at      INTEGER NOT NULL,
+  expires_at      INTEGER NOT NULL,
+  status          TEXT NOT NULL   <span style="color:#FFB347">-- PENDING | FIRED | CANCELLED | EXPIRED</span>
+);</pre>
+          </sc-if>
+        </div>
+
+        <!-- Card F medication_schedule (real, added for the photographed-prescription feature) -->
+        <div class="t2card" onClick="{{ onTogF }}" style="background:#112240;border:1px solid #1A2E4A;border-radius:14px;padding:12px 14px;box-shadow:0 3px 12px rgba(0,0,0,0.25);cursor:pointer">
+          <div style="display:flex;align-items:center;gap:8px"><span style="width:7px;height:7px;border-radius:2px;background:#00C2CB"></span><span style="font-family:Consolas,monospace;font-size:12.5px;color:#E6F1FF;font-weight:600">medication_schedule</span><span style="font-family:Consolas,monospace;font-size:8.5px;color:#8892B0;margin-left:auto">HEALTH</span><span style="font-family:Consolas,monospace;font-size:12px;color:#00C2CB">{{ chevF }}</span></div>
+          <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:9px">
+            <span style="font-family:Consolas,monospace;font-size:9.5px;color:#CCD6F6;background:#0D1B2A;border:1px solid #1A2E4A;border-radius:6px;padding:3px 7px">id</span>
+            <span style="font-family:Consolas,monospace;font-size:9.5px;color:#CCD6F6;background:#0D1B2A;border:1px solid #1A2E4A;border-radius:6px;padding:3px 7px">name</span>
+            <span style="font-family:Consolas,monospace;font-size:9.5px;color:#CCD6F6;background:#0D1B2A;border:1px solid #1A2E4A;border-radius:6px;padding:3px 7px">dose</span>
+            <span style="font-family:Consolas,monospace;font-size:9.5px;color:#CCD6F6;background:#0D1B2A;border:1px solid #1A2E4A;border-radius:6px;padding:3px 7px">times_per_day</span>
+            <span style="font-family:Consolas,monospace;font-size:9.5px;color:#CCD6F6;background:#0D1B2A;border:1px solid #1A2E4A;border-radius:6px;padding:3px 7px">duration_days</span>
+            <span style="font-family:Consolas,monospace;font-size:9.5px;color:#CCD6F6;background:#0D1B2A;border:1px solid #1A2E4A;border-radius:6px;padding:3px 7px">alarm_request_codes</span>
+          </div>
+          <div style="font-family:Consolas,monospace;font-size:9.5px;color:#8892B0;margin-top:8px;font-style:italic">one row per approved course — photographed prescription → on-device OCR + LLM extraction → real recurring AlarmManager alarms, tracked here for clean deletion</div>
+          <sc-if value="{{ openF }}" hint-placeholder-val="{{ false }}">
+            <pre style="margin:10px 0 0;background:#08111C;border:1px solid rgba(0,194,203,0.3);border-radius:10px;padding:11px 13px;font-family:Consolas,monospace;font-size:10px;line-height:1.6;color:#8892B0;white-space:pre-wrap">CREATE TABLE <span style="color:#00C2CB">medication_schedule</span> (
+  id                   TEXT PRIMARY KEY,
+  name                 TEXT NOT NULL,
+  dose                 TEXT NOT NULL,
+  times_per_day        INTEGER NOT NULL,
+  duration_days        INTEGER NOT NULL,
+  started_at_millis    INTEGER NOT NULL,
+  expires_at_millis    INTEGER NOT NULL,
+  alarm_request_codes  TEXT NOT NULL,  <span style="color:#FFB347">-- encoded, for cancel-on-delete</span>
+  created_at           INTEGER NOT NULL
+);</pre>
+          </sc-if>
+        </div>
+
+        <!-- Card B calendar -->
+        <div class="t2card" onClick="{{ onTogB }}" style="background:#112240;border:1px solid #1A2E4A;border-radius:14px;padding:12px 14px;box-shadow:0 3px 12px rgba(0,0,0,0.25);cursor:pointer">
+          <div style="display:flex;align-items:center;gap:8px"><span style="width:7px;height:7px;border-radius:2px;background:#00C2CB"></span><span style="font-family:Consolas,monospace;font-size:12.5px;color:#E6F1FF;font-weight:600">calendar_context_cache</span><span style="font-family:Consolas,monospace;font-size:8.5px;color:#8892B0;margin-left:auto">CAL</span><span style="font-family:Consolas,monospace;font-size:12px;color:#00C2CB">{{ chevB }}</span></div>
+          <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:9px">
+            <span style="font-family:Consolas,monospace;font-size:9.5px;color:#CCD6F6;background:#0D1B2A;border:1px solid #1A2E4A;border-radius:6px;padding:3px 7px">event_id</span>
+            <span style="font-family:Consolas,monospace;font-size:9.5px;color:#CCD6F6;background:#0D1B2A;border:1px solid #1A2E4A;border-radius:6px;padding:3px 7px">title</span>
+            <span style="font-family:Consolas,monospace;font-size:9.5px;color:#CCD6F6;background:#0D1B2A;border:1px solid #1A2E4A;border-radius:6px;padding:3px 7px">start_at</span>
+            <span style="font-family:Consolas,monospace;font-size:9.5px;color:#CCD6F6;background:#0D1B2A;border:1px solid #1A2E4A;border-radius:6px;padding:3px 7px">end_at</span>
+            <span style="font-family:Consolas,monospace;font-size:9.5px;color:#CCD6F6;background:#0D1B2A;border:1px solid #1A2E4A;border-radius:6px;padding:3px 7px">last_synced_at</span>
+          </div>
+          <div style="font-family:Consolas,monospace;font-size:9.5px;color:#8892B0;margin-top:8px;font-style:italic">sync-on-read from CalendarContract — no confidence field needed</div>
+          <sc-if value="{{ openB }}" hint-placeholder-val="{{ false }}">
+            <pre style="margin:10px 0 0;background:#08111C;border:1px solid rgba(0,194,203,0.3);border-radius:10px;padding:11px 13px;font-family:Consolas,monospace;font-size:10px;line-height:1.6;color:#8892B0;white-space:pre-wrap">CREATE TABLE <span style="color:#00C2CB">calendar_context_cache</span> (
+  event_id       TEXT PRIMARY KEY,
+  title          TEXT NOT NULL,
+  start_at       INTEGER NOT NULL,
+  end_at         INTEGER NOT NULL,
+  last_synced_at INTEGER NOT NULL
+);</pre>
+          </sc-if>
+        </div>
+
+        <!-- Card C contact -->
+        <div class="t2card" onClick="{{ onTogC }}" style="background:#112240;border:1px solid #1A2E4A;border-radius:14px;padding:12px 14px;box-shadow:0 3px 12px rgba(0,0,0,0.25);cursor:pointer">
+          <div style="display:flex;align-items:center;gap:8px"><span style="width:7px;height:7px;border-radius:2px;background:#00C2CB"></span><span style="font-family:Consolas,monospace;font-size:12px;color:#E6F1FF;font-weight:600">contact_resolution</span><span style="font-family:Consolas,monospace;font-size:8.5px;color:#8892B0;margin-left:auto">COMMS</span><span style="font-family:Consolas,monospace;font-size:12px;color:#00C2CB">{{ chevC }}</span></div>
+          <div style="display:flex;align-items:stretch;gap:8px;margin-top:9px">
+            <div style="flex:1"><div style="font-family:Consolas,monospace;font-size:8.5px;letter-spacing:1px;color:#8892B0;margin-bottom:4px">HISTORY</div><div style="font-family:Consolas,monospace;font-size:9px;color:#CCD6F6;line-height:1.5;background:#0D1B2A;border:1px solid #1A2E4A;border-radius:8px;padding:6px 8px">resolution_id<br>turn_id<br>spoken_name<br>resolved_contact_id<br>was_ambiguous<br>resolved_at</div></div>
+            <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;width:64px;flex-shrink:0"><svg width="24" height="12" viewBox="0 0 24 12" fill="none"><path d="M1 6h18" stroke="#00C2CB" stroke-width="1.6"/><path d="M16 2l5 4-5 4" stroke="#00C2CB" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span style="font-family:Consolas,monospace;font-size:7.5px;color:#8892B0;text-align:center;margin-top:4px;line-height:1.3">StateProjector rebuildable</span></div>
+            <div style="flex:1"><div style="font-family:Consolas,monospace;font-size:8.5px;letter-spacing:1px;color:#8892B0;margin-bottom:4px">STATE</div><div style="font-family:Consolas,monospace;font-size:9px;color:#CCD6F6;line-height:1.5;background:#0D1B2A;border:1px solid #1A2E4A;border-radius:8px;padding:6px 8px">spoken_name <span style="color:#FFB347">PK</span><br>resolved_contact_id<br>resolution_count<br>last_resolved_at</div></div>
+          </div>
+          <sc-if value="{{ openC }}" hint-placeholder-val="{{ false }}">
+            <pre style="margin:10px 0 0;background:#08111C;border:1px solid rgba(0,194,203,0.3);border-radius:10px;padding:11px 13px;font-family:Consolas,monospace;font-size:10px;line-height:1.55;color:#8892B0;white-space:pre-wrap">CREATE TABLE <span style="color:#00C2CB">contact_resolution</span> (
+  resolution_id       TEXT PRIMARY KEY,
+  turn_id             TEXT NOT NULL REFERENCES conversation_turn,
+  spoken_name         TEXT NOT NULL,
+  resolved_contact_id TEXT NOT NULL,
+  was_ambiguous       INTEGER NOT NULL,
+  resolved_at         INTEGER NOT NULL
+);
+CREATE TABLE <span style="color:#00C2CB">contact_resolution_state</span> (
+  spoken_name         TEXT PRIMARY KEY,
+  resolved_contact_id TEXT NOT NULL,
+  resolution_count    INTEGER NOT NULL,
+  last_resolved_at    INTEGER NOT NULL
+);</pre>
+          </sc-if>
+        </div>
+
+        <!-- Card D location -->
+        <div class="t2card" onClick="{{ onTogD }}" style="background:#112240;border:1px solid #1A2E4A;border-radius:14px;padding:12px 14px;box-shadow:0 3px 12px rgba(0,0,0,0.25);cursor:pointer">
+          <div style="display:flex;align-items:center;gap:8px"><span style="width:7px;height:7px;border-radius:2px;background:#00C2CB"></span><span style="font-family:Consolas,monospace;font-size:12px;color:#E6F1FF;font-weight:600">location_reading</span><span style="font-family:Consolas,monospace;font-size:8.5px;color:#8892B0;margin-left:auto">DEVICE</span><span style="font-family:Consolas,monospace;font-size:12px;color:#00C2CB">{{ chevD }}</span></div>
+          <div style="display:flex;align-items:stretch;gap:8px;margin-top:9px">
+            <div style="flex:1"><div style="font-family:Consolas,monospace;font-size:8.5px;letter-spacing:1px;color:#8892B0;margin-bottom:4px">HISTORY</div><div style="font-family:Consolas,monospace;font-size:9px;color:#CCD6F6;line-height:1.5;background:#0D1B2A;border:1px solid #1A2E4A;border-radius:8px;padding:6px 8px">reading_id<br>turn_id<br>lat<br>lng<br>place_label<br>recorded_at</div></div>
+            <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;width:64px;flex-shrink:0"><svg width="24" height="12" viewBox="0 0 24 12" fill="none"><path d="M1 6h18" stroke="#00C2CB" stroke-width="1.6"/><path d="M16 2l5 4-5 4" stroke="#00C2CB" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span style="font-family:Consolas,monospace;font-size:7.5px;color:#8892B0;text-align:center;margin-top:4px;line-height:1.3">opt-in point-lookup</span></div>
+            <div style="flex:1"><div style="font-family:Consolas,monospace;font-size:8.5px;letter-spacing:1px;color:#8892B0;margin-bottom:4px">STATE</div><div style="font-family:Consolas,monospace;font-size:9px;color:#CCD6F6;line-height:1.5;background:#0D1B2A;border:1px solid #1A2E4A;border-radius:8px;padding:6px 8px">place_label <span style="color:#FFB347">PK</span><br>lat<br>lng<br>visit_count<br>last_visited_at</div></div>
+          </div>
+          <div style="font-family:Consolas,monospace;font-size:9px;color:#64FFDA;margin-top:8px;font-style:italic">built for real as NamedPlaceEntity/PlaceVisitEntity — a dwell-detected visit log plus a user-named place ("the gym"), resolved by navigation before ever hitting the geocoder</div>
+          <sc-if value="{{ openD }}" hint-placeholder-val="{{ false }}">
+            <pre style="margin:10px 0 0;background:#08111C;border:1px solid rgba(0,194,203,0.3);border-radius:10px;padding:11px 13px;font-family:Consolas,monospace;font-size:10px;line-height:1.55;color:#8892B0;white-space:pre-wrap">CREATE TABLE <span style="color:#00C2CB">location_reading</span> (
+  reading_id  TEXT PRIMARY KEY,
+  turn_id     TEXT NOT NULL REFERENCES conversation_turn,
+  lat         REAL NOT NULL,
+  lng         REAL NOT NULL,
+  place_label TEXT,
+  recorded_at INTEGER NOT NULL
+);
+CREATE TABLE <span style="color:#00C2CB">frequent_place_state</span> (
+  place_label     TEXT PRIMARY KEY,
+  lat             REAL NOT NULL,
+  lng             REAL NOT NULL,
+  visit_count     INTEGER NOT NULL,
+  last_visited_at INTEGER NOT NULL
+);</pre>
+          </sc-if>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ============ COLUMN 3 · TIER 3 ============ -->
+    <div style="flex:1;display:flex;flex-direction:column;min-height:0">
+      <div style="flex-shrink:0;background:rgba(100,255,218,0.14);border:1px solid rgba(100,255,218,0.45);border-radius:12px;height:40px;display:flex;align-items:center;gap:9px;padding:0 15px">
+        <span style="width:8px;height:8px;border-radius:50%;background:#64FFDA"></span>
+        <span style="font-family:Georgia,serif;font-weight:700;font-size:15px;color:#E6F1FF">Tier 3 — Semantic index</span>
+      </div>
+      <div style="flex-shrink:0;font-size:11.5px;color:#8892B0;margin:8px 2px 10px;font-style:italic">FAISS vectors + pointer table. Never duplicates Tier 2.</div>
+
+      <div class="tcol" style="flex:1;overflow-y:auto;padding-right:6px;display:flex;flex-direction:column;gap:10px">
+
+        <!-- memory_embedding table -->
+        <div style="background:#112240;border:1px solid #1A2E4A;border-radius:14px;padding:13px 15px;box-shadow:0 3px 12px rgba(0,0,0,0.25)">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="2" stroke="#64FFDA" stroke-width="1.8"/><path d="M3 9h18M9 9v11" stroke="#64FFDA" stroke-width="1.8"/></svg><span style="font-family:Consolas,monospace;font-size:13px;color:#E6F1FF;font-weight:600">memory_embedding</span></div>
+          <div style="display:flex;flex-direction:column">
+            <div style="display:flex;align-items:baseline;gap:8px;padding:3px 0;border-bottom:1px solid rgba(26,46,74,0.6)"><span style="font-family:Consolas,monospace;font-size:11px;color:#CCD6F6;min-width:104px">embedding_id</span><span style="font-family:Consolas,monospace;font-size:9.5px;color:#8892B0;flex:1">TEXT · FAISS index id</span></div>
+            <div style="display:flex;align-items:baseline;gap:8px;padding:3px 0;border-bottom:1px solid rgba(26,46,74,0.6)"><span style="font-family:Consolas,monospace;font-size:11px;color:#CCD6F6;min-width:104px">turn_id</span><span style="font-family:Consolas,monospace;font-size:9.5px;color:#8892B0;flex:1">TEXT → conversation_turn</span></div>
+            <div style="display:flex;align-items:baseline;gap:8px;padding:3px 0;border-bottom:1px solid rgba(26,46,74,0.6)"><span style="font-family:Consolas,monospace;font-size:11px;color:#CCD6F6;min-width:104px">domain</span><span style="font-family:Consolas,monospace;font-size:9.5px;color:#8892B0;flex:1">TEXT · domain-filtered retrieval</span></div>
+            <div style="display:flex;align-items:baseline;gap:8px;padding:3px 0;border-bottom:1px solid rgba(26,46,74,0.6)"><span style="font-family:Consolas,monospace;font-size:11px;color:#CCD6F6;min-width:104px">summary_text</span><span style="font-family:Consolas,monospace;font-size:9.5px;color:#8892B0;flex:1">TEXT · what got embedded (audit)</span></div>
+            <div style="display:flex;align-items:baseline;gap:8px;padding:3px 0"><span style="font-family:Consolas,monospace;font-size:11px;color:#CCD6F6;min-width:104px">created_at</span><span style="font-family:Consolas,monospace;font-size:10px;color:#64FFDA">INTEGER</span></div>
+          </div>
+        </div>
+
+        <!-- retrieval flow -->
+        <div style="background:#0D1B2A;border:1px solid #1A2E4A;border-radius:14px;padding:13px 15px">
+          <div style="font-family:Consolas,monospace;font-size:8.5px;letter-spacing:3px;color:#64FFDA;text-transform:uppercase;margin-bottom:11px">Retrieval flow</div>
+          <div style="display:flex;flex-direction:column;gap:5px">
+            <div style="display:flex;gap:9px;align-items:flex-start"><span style="font-family:Consolas,monospace;font-size:10px;color:#64FFDA;flex-shrink:0">1</span><span style="font-size:11px;color:#CCD6F6">New utterance arrives</span></div>
+            <div style="padding-left:6px"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1v7" stroke="#00C2CB" stroke-width="1.6"/><path d="M3 6l3 4 3-4" stroke="#00C2CB" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div style="display:flex;gap:9px;align-items:flex-start"><span style="font-family:Consolas,monospace;font-size:10px;color:#64FFDA;flex-shrink:0">2</span><span style="font-size:11px;color:#CCD6F6">Embed → 384-dim vector <span style="color:#8892B0">(all-MiniLM on APU)</span></span></div>
+            <div style="padding-left:6px"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1v7" stroke="#00C2CB" stroke-width="1.6"/><path d="M3 6l3 4 3-4" stroke="#00C2CB" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div style="display:flex;gap:9px;align-items:flex-start"><span style="font-family:Consolas,monospace;font-size:10px;color:#64FFDA;flex-shrink:0">3</span><div><span style="font-size:11px;color:#CCD6F6">FAISS.search(vector, topK=5)</span><div style="font-family:Consolas,monospace;font-size:9px;color:#FFB347;margin-top:2px;background:rgba(255,179,71,0.08);border:1px solid rgba(255,179,71,0.28);border-radius:6px;padding:3px 7px;display:inline-block">↳ domain filter if known (fast path)</div></div></div>
+            <div style="padding-left:6px"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1v7" stroke="#00C2CB" stroke-width="1.6"/><path d="M3 6l3 4 3-4" stroke="#00C2CB" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div style="display:flex;gap:9px;align-items:flex-start"><span style="font-family:Consolas,monospace;font-size:10px;color:#64FFDA;flex-shrink:0">4</span><span style="font-size:11px;color:#CCD6F6">Join embedding_id → turn_id → Tier 2 fact</span></div>
+            <div style="padding-left:6px"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1v7" stroke="#00C2CB" stroke-width="1.6"/><path d="M3 6l3 4 3-4" stroke="#00C2CB" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div style="display:flex;gap:9px;align-items:flex-start"><span style="font-family:Consolas,monospace;font-size:10px;color:#64FFDA;flex-shrink:0">5</span><span style="font-size:11px;color:#E6F1FF">Typed structured rows → LLM context <span style="color:#8892B0">(not a string)</span></span></div>
+          </div>
+        </div>
+
+        <!-- annotation -->
+        <div style="background:rgba(100,255,218,0.07);border:1px solid rgba(100,255,218,0.4);border-radius:12px;padding:12px 14px">
+          <div style="font-size:11.5px;color:#CCD6F6;line-height:1.5">The LLM sees <span style="color:#64FFDA">typed data</span> — a <span style="font-family:Consolas,monospace;font-size:10.5px">health_metric</span> row with its <span style="font-family:Consolas,monospace;font-size:10.5px;color:#64FFDA">confidence</span> field intact — not a flattened string that has lost type information.</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== BOTTOM STRIP ===== -->
+  <div style="flex-shrink:0;margin-top:12px;background:#0D1B2A;border:1px solid #1A2E4A;border-left:4px solid #00C2CB;border-radius:12px;padding:13px 20px;display:flex;align-items:center;gap:24px;box-shadow:0 3px 12px rgba(0,0,0,0.25)">
+    <div style="flex:1">
+      <div style="font-family:Consolas,monospace;font-size:9px;letter-spacing:3px;color:#00C2CB;text-transform:uppercase;margin-bottom:5px">Design rule</div>
+      <div style="font-size:12px;color:#CCD6F6;line-height:1.5">History tables are <span style="color:#E6F1FF;font-weight:600">append-only and mandatory</span> for every domain. State tables (fast point-lookups) are <span style="color:#E6F1FF;font-weight:600">opt-in</span> — always a derived, rebuildable projection: <span style="font-family:Consolas,monospace;font-size:11px;color:#FFB347">DELETE + replay history through StateProjector</span>.</div>
+    </div>
+    <div style="width:1px;height:44px;background:#1A2E4A"></div>
+    <div style="text-align:center;flex-shrink:0"><div style="font-family:Georgia,serif;font-weight:700;font-size:30px;color:#00C2CB;line-height:1">3</div><div style="font-family:Consolas,monospace;font-size:9px;letter-spacing:1px;color:#8892B0;margin-top:2px">TIERS</div></div>
+    <div style="text-align:center;flex-shrink:0"><div style="font-family:Georgia,serif;font-weight:700;font-size:30px;color:#64FFDA;line-height:1">0</div><div style="font-family:Consolas,monospace;font-size:9px;letter-spacing:1px;color:#8892B0;margin-top:2px">CROSS-DOMAIN FKs</div></div>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+  state = { open: {} };
+  tog(k){ this.setState(s => ({ open: { ...s.open, [k]: !s.open[k] } })); }
+  renderVals(){
+    const o = this.state.open;
+    return {
+      openA:!!o.A, openB:!!o.B, openC:!!o.C, openD:!!o.D, openE:!!o.E, openF:!!o.F,
+      chevA: o.A?'−':'+', chevB: o.B?'−':'+', chevC: o.C?'−':'+', chevD: o.D?'−':'+', chevE: o.E?'−':'+', chevF: o.F?'−':'+',
+      onTogA:()=>this.tog('A'), onTogB:()=>this.tog('B'), onTogC:()=>this.tog('C'), onTogD:()=>this.tog('D'), onTogE:()=>this.tog('E'), onTogF:()=>this.tog('F')
+    };
+  }
+}
+</script>
+</body>
+</html>

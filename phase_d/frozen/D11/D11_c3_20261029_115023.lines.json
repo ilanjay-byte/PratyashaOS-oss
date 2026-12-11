@@ -1,0 +1,74 @@
+[
+ {
+  "i": 1,
+  "n": 12,
+  "conf": 0.9466,
+  "text": "HORAMAVU HEALTH CENTER, Bangalore"
+ },
+ {
+  "i": 2,
+  "n": 12,
+  "conf": 0.9645,
+  "text": "Dr. Meena Iyer"
+ },
+ {
+  "i": 3,
+  "n": 12,
+  "conf": 0.8547,
+  "text": "Patient: VIKRAM SINGH"
+ },
+ {
+  "i": 4,
+  "n": 12,
+  "conf": 0.8556,
+  "text": "Age/sex: 55/m"
+ },
+ {
+  "i": 5,
+  "n": 12,
+  "conf": 0.9492,
+  "text": "Phone: 9811223344"
+ },
+ {
+  "i": 6,
+  "n": 12,
+  "conf": 0.9235,
+  "text": "Date: 2310912026"
+ },
+ {
+  "i": 7,
+  "n": 12,
+  "conf": 0.8183,
+  "text": "Diagnoss: HYPERTENSION,，TAPE 2 DABETES,DYSLIPDEMA"
+ },
+ {
+  "i": 8,
+  "n": 12,
+  "conf": 0.8387,
+  "text": "vitals: BP 144/90 PU2sE 82"
+ },
+ {
+  "i": 9,
+  "n": 12,
+  "conf": 0.49,
+  "text": " M"
+ },
+ {
+  "i": 10,
+  "n": 12,
+  "conf": 0.4833,
+  "text": "n "
+ },
+ {
+  "i": 11,
+  "n": 12,
+  "conf": 0.907,
+  "text": "Rx"
+ },
+ {
+  "i": 12,
+  "n": 12,
+  "conf": 0.5271,
+  "text": "m. Iyn"
+ }
+]

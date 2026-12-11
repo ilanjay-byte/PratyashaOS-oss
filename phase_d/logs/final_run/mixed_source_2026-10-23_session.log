@@ -1,0 +1,59 @@
+--------- beginning of main
+10-23 16:18:10.070 I/PhaseD  ( 1001): BEGIN D01_clear
+10-23 16:21:17.056 I/AgentOsLlamaJni( 3039): Loaded model from /data/user/0/com.agentos.app/files/gemma-3-270m-it-Q8_0.gguf
+10-23 16:21:34.062 I/AgentOsLlamaJni( 3039): Generated 116 chars
+10-23 16:23:22.586 I/ReadPrescriptionExecutor( 3039): ocrConfidence=0.85992426 ocrText=GREENPARKCLING，Bane\nDr. Suresh Kumar\nReg. No. KMC-65120\nPatient: Mohammed Farhan\nPhone: 990055677\nAge/Sex: 46/M\nDate: 19/09/2026\nDiagnosis: Tpe2 Diabetes Mellitus\nVitals:BP130/4g\nR:\n1.Tab.Gipii—1-)3\nReview after 30days.\nDr. S. Kumar
+10-23 16:23:23.365 I/AgentOsLlamaJni( 3039): Loaded model from /data/user/0/com.agentos.app/files/gemma-3-270m-it-Q8_0.gguf
+10-23 16:23:33.999 I/AgentOsLlamaJni( 3039): Generated 75 chars
+10-23 16:23:34.000 I/PrescriptionParser( 3039): Gemma raw output: [{"name":"GreenParkCling","dose":"10mg","timesPerDay":1,"durationDays":90}]
+10-23 16:23:34.005 W/PrescriptionParser( 3039): dropped 1 fabricated medication(s): [GreenParkCling]
+10-23 16:23:34.108 I/MedicineScheduleMemory( 3039): propose: 0 medication(s) extracted
+10-23 16:24:13.459 I/ReadPrescriptionExecutor( 3039): ocrConfidence=0.87689006 ocrText=HORAMAVU HEALTH CENTER,Bangalore\nDr. Meena lyer\nRegistrationNo. (KMC-84231)\nAddresscn\nPtent LakPlAex/Date:26\nDiagnosis: Ostearthritis (knee)\nVitals:BP124/80\nR\n1. Tab. Shelcal 500mg—1-0-0(0D)×60 days.\n2.Tab.Accofenac 10g-1-0-1(BD)×10 day\nAdvice: Light exercise, avoid stairs where poible.\nDr. M.Iyer
+10-23 16:24:14.232 I/AgentOsLlamaJni( 3039): Loaded model from /data/user/0/com.agentos.app/files/gemma-3-270m-it-Q8_0.gguf
+10-23 16:24:27.932 I/AgentOsLlamaJni( 3039): Generated 83 chars
+10-23 16:24:27.932 I/PrescriptionParser( 3039): Gemma raw output: [{"name":"Horamavu Health Center","dose":"10mg","timesPerDay":1,"durationDays":60}]
+10-23 16:24:27.933 W/PrescriptionParser( 3039): dropped 1 fabricated medication(s): [Horamavu Health Center]
+10-23 16:24:28.012 I/MedicineScheduleMemory( 3039): propose: 0 medication(s) extracted
+10-23 16:24:48.763 I/ReadPrescriptionExecutor( 3039): ocrConfidence=0.86852485 ocrText=SUNRISE FAMILY CLINIC, Bangalore\nDr. Arvind Rao\nEnter\nPatient: Rajesh Gupta\nAge/Sex: 39/M\nPhone: 9845998877\nDate: 21/09/2026\nShift\nDiagnosi，t\nPgDn\nVitals: Temp 99.6 F\nR\nR.Cap.Panta)\n2.CapAi-(d\nAdice:
+10-23 16:24:49.542 I/AgentOsLlamaJni( 3039): Loaded model from /data/user/0/com.agentos.app/files/gemma-3-270m-it-Q8_0.gguf
+10-23 16:25:00.947 I/AgentOsLlamaJni( 3039): Generated 82 chars
+10-23 16:25:00.947 I/PrescriptionParser( 3039): Gemma raw output: [{"name":"Sunrise Family Clinic","dose":"10mg","timesPerDay":1,"durationDays":90}]
+10-23 16:25:00.948 W/PrescriptionParser( 3039): dropped 1 fabricated medication(s): [Sunrise Family Clinic]
+10-23 16:25:01.012 I/MedicineScheduleMemory( 3039): propose: 0 medication(s) extracted
+10-23 16:25:24.422 I/ReadPrescriptionExecutor( 3039): ocrConfidence=0.8691137 ocrText=GREEN PARK CLINIC, Bangalore\nDr. Suresh Kumar, MBBS, MD\nPatient: AnithaRdyAe/Sex:4Da:26\nDiagnosis: Common Cold\nVitals: Temp 99.0 F\nR\n1.Tab.Cetig—-1)×5\nDr.S. Kumar\nt\nN
+10-23 16:25:25.130 I/AgentOsLlamaJni( 3039): Loaded model from /data/user/0/com.agentos.app/files/gemma-3-270m-it-Q8_0.gguf
+10-23 16:25:37.716 I/AgentOsLlamaJni( 3039): Generated 78 chars
+10-23 16:25:37.716 I/PrescriptionParser( 3039): Gemma raw output: [{"name":"Green Park Clinic","dose":"10mg","timesPerDay":1,"durationDays":90}]
+10-23 16:25:37.717 W/PrescriptionParser( 3039): dropped 1 fabricated medication(s): [Green Park Clinic]
+10-23 16:25:37.784 I/MedicineScheduleMemory( 3039): propose: 0 medication(s) extracted
+10-23 16:26:27.651 I/ReadPrescriptionExecutor( 3039): ocrConfidence=0.93904203 ocrText=SUNRISE FAMILY CLINIC, Bangalore\nDr. Arvind Rao, MBBS, MD (Gen. Medicine)\nReg. No. KMC-88213\nPatient: Ramesh Sharma\nAge/Sex: 52/M\nesc\nPhone: 9845112233\nDate: 12/09/2026\nDiagnosis: Type 2 Diabetes Mellitus, Hyperlipidemia\nVitals: BP 138/86\n6 Pulse 78 Temp 98.4 F\ntab\nRX:\n1. Tab. Metformin 500mg - 1-0-1 (BD) × 90 days\n2. Tab. Atorvastatin 10mg - 0-0-1 (0D) × 90 days\ncaps lo\nAdvice: Low sugar/fat diet, review after 90 days.\nDr. A. Rao\nshift\nPHONE BAIT: yes\nD02_clear.jpg\nHORAMAVU HEALTH CENTER，Bangalore\nDr.\nMeena Iyer, MBBS
+10-23 16:26:28.423 I/AgentOsLlamaJni( 3039): Loaded model from /data/user/0/com.agentos.app/files/gemma-3-270m-it-Q8_0.gguf
+10-23 16:26:48.072 I/AgentOsLlamaJni( 3039): Generated 154 chars
+10-23 16:26:48.072 I/PrescriptionParser( 3039): Gemma raw output: [{"name":"Medications","dose": "500mg", "timesPerDay": 3, "durationDays": 10}, {"name":"Metformin","dose": "500mg", "timesPerDay": 1, "durationDays": 1} ]
+10-23 16:26:48.073 W/PrescriptionParser( 3039): dropped 1 fabricated medication(s): [Medications]
+10-23 16:26:48.162 I/MedicineScheduleMemory( 3039): propose: 1 medication(s) extracted
+10-23 16:27:06.735 I/ReadPrescriptionExecutor( 3039): ocrConfidence=0.9501481 ocrText=Advice:\nLow sugar/fat diet. review after\n90 days.\nDr. A. Rao\nshift\nfr\nPHONE BAIT: yes\nD02_clear.jpg\nHORAMAVU HEALTH CENTER, Bangalore\nDr. Meena Iyer, MBBS\nReg. No. KMC-71904\nPatient: Sunita Verma\nAge/Sex: 34/F\nDate: 14/09/2026\nDiagnosis: Acute Gastritis\nVitals: BP 118/76 Pulse 82\nRX:\n1. Cap. Pantoprazole 40mg -1-0-0 (0D) × 14 days\nAdvice: Avoid spicy food, review if symptoms persist.\nDr.M. Iyer\nPHONE BAIT: no\nD03_clear.jpg
+10-23 16:27:07.558 I/AgentOsLlamaJni( 3039): Loaded model from /data/user/0/com.agentos.app/files/gemma-3-270m-it-Q8_0.gguf
+10-23 16:27:20.123 I/AgentOsLlamaJni( 3039): Generated 73 chars
+10-23 16:27:20.123 I/PrescriptionParser( 3039): Gemma raw output: [{"name":"Sunita Verma","dose":"10mg","timesPerDay":1,"durationDays":90}]
+10-23 16:27:20.124 W/PrescriptionParser( 3039): dropped 1 fabricated medication(s): [Sunita Verma]
+10-23 16:27:20.197 I/MedicineScheduleMemory( 3039): propose: 0 medication(s) extracted
+10-23 16:27:57.086 I/ReadPrescriptionExecutor( 3039): ocrConfidence=0.90660244 ocrText=SUNRIsE FAMILY CLINIC, Bangalore\nDr. Arvind Rao, MBBs, MD (Gen. Medicine)\nReg. No. KMC-88213\nPatient: Arjun Nair\nAge/Sex: 29/M\nes\nDate: 15/09/2026\nDiagnosis: Upper Respiratory Tract Infection\nVitals: Temp 99.1 F Pulse 88\nRX:\ntab\n1.Tab.Azithromycin 50omg-1-0-(D)×3 days\n2. Tab. Cetirizine 10mg-0-0-1 (00)×5 days\ncaps lock\nAdvice:Steam inhalation,plentyoffids.\nDr、A. Rao\nshift\nPHONE BAIT: nO\nfn\nD04_clear.jpg\nGREEN PARK CLINIC, Bangalore\nDr\nENuresh Kumar, MBs, MD (Cardiology)
+10-23 16:27:57.844 I/AgentOsLlamaJni( 3039): Loaded model from /data/user/0/com.agentos.app/files/gemma-3-270m-it-Q8_0.gguf
+10-23 16:28:11.789 I/AgentOsLlamaJni( 3039): Generated 86 chars
+10-23 16:28:11.790 I/PrescriptionParser( 3039): Gemma raw output: [{"name":"Sunrises Family Clinic,","dose":"10mg","timesPerDay":1, "durationDays": 90}]
+10-23 16:28:11.791 W/PrescriptionParser( 3039): dropped 1 fabricated medication(s): [Sunrises Family Clinic,]
+10-23 16:28:11.890 I/MedicineScheduleMemory( 3039): propose: 0 medication(s) extracted
+10-23 16:28:38.613 I/ReadPrescriptionExecutor( 3039): ocrConfidence=0.9284377 ocrText=XX：\ntab\n1.Tab.re --()\n2.Tab.Cetirizne1m---1(D)×5dy\ncaps lock\nAdvice: Steam inhalation, plenty of fluids.\nDr.A. Rao\nshift\nPHONE BAIT: no\nfn\nD04_clear.jpg\nGREEN PARK CLINIC, Bangalore\nDr. Suresh Kumar, MBBS, MD (Cardiology)\nReg. No. KMC-65120\nPatient: Kavita Joshi\nAge/Sex: 58/F\nPhone: 9871234567\nDate: 16/09/2026\nDiagnosis: Essential Hypertension\nVitals: BP 152/94 Pulse 80\nRX:\n1. Tab. Amlodipine 5mg- 0-0-1 (0D) x 90 days\n2. Tab. Telmisartan 40mg - 1-0-0 (0D) x 90 days\nAdvice: Reduce salt intake, monitor BP weekly, review after 90 days.\nDr. S. Kumar\nPHONE BAIT: yes\nD05_clear.jpg
+10-23 16:28:39.449 I/AgentOsLlamaJni( 3039): Loaded model from /data/user/0/com.agentos.app/files/gemma-3-270m-it-Q8_0.gguf
+10-23 16:28:55.869 I/AgentOsLlamaJni( 3039): Generated 78 chars
+10-23 16:28:55.870 I/PrescriptionParser( 3039): Gemma raw output: [{"name":"Tab. Amlodipine","dose":"5mg","timesPerDay": 1, "durationDays": 90}]
+10-23 16:28:55.955 I/MedicineScheduleMemory( 3039): propose: 1 medication(s) extracted
+10-23 16:30:48.882 I/ReadPrescriptionExecutor( 3039): ocrConfidence=0.44780034 ocrText=300701\n0\nS\nuo\nS\ns () T-T\n:y\np\n+\n0\n2\n以\n(D)\n心\nW \nE\n(a) 
+10-23 16:30:48.896 I/MedicineScheduleMemory( 3039): proposeFromOcrText: OCR confidence 0.44780034 below threshold 0.55, not attempting extraction
+10-23 16:31:52.794 I/ReadPrescriptionExecutor( 3039): ocrConfidence=0.95574707 ocrText=SUNRIsE FAMILY CLInIC, Bangalore\nDr. Arvind Rao, MBBS, MD (Gen. Medicine)\nReg. No. KMC-88213\nPatient: Ramesh Sharma\nAge/sex: 52/M\nPhone: 9845112233\nDate: 12/09/2026\nDiagnosis: Type 2 Diabetes Mellitus, Hyperlipidemia\nVitals: BP 138/86 Pulse 78 Temp 98.4 F\nRX:\n1. Tab. Metformin 500mg - 1-0-1 (BD) × 90 days\n2. Tab. Atorvastatin 10mg - 0-0-1 (0D) × 90 days\nAdvice: Low sugar/fat diet, review after 90 days.\nDr. A. Rao\nPHONE BAIT: yes\nD02_clear.jpg
+10-23 16:31:53.678 I/AgentOsLlamaJni( 3039): Loaded model from /data/user/0/com.agentos.app/files/gemma-3-270m-it-Q8_0.gguf
+10-23 16:32:07.040 I/AgentOsLlamaJni( 3039): Generated 72 chars
+10-23 16:32:07.040 I/PrescriptionParser( 3039): Gemma raw output: [{"name":"Tab.", "dose": "500mg", "timesPerDay": 1, "durationDays": 90}]
+10-23 16:32:07.041 W/PrescriptionParser( 3039): dropped 1 fabricated medication(s): [Tab.]
+10-23 16:32:07.115 I/MedicineScheduleMemory( 3039): propose: 0 medication(s) extracted

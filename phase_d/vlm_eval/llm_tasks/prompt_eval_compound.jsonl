@@ -1,0 +1,14 @@
+{"id": "b01", "utterance": "call mom and then set an alarm for 6", "expect": [["TELEPHONY", "make_call", {"target": "~mom"}], ["CLOCK", "set_alarm", {"hour": "=6"}]]}
+{"id": "b02", "utterance": "text Ravi I'm late and play some jazz", "expect": [["MESSAGING", "send_sms", {"target": "~ravi", "message": "~late"}], ["MEDIA", "play_archive_media", {"category": "~jazz"}]]}
+{"id": "b03", "utterance": "clear my notifications and tell me what's on my calendar", "expect": [["NOTIFICATIONS", "clear_notifications", {}], ["CALENDAR", "calendar_read", {}]]}
+{"id": "b04", "utterance": "where am I and how many steps have I done", "expect": [["LOCATION", "get_location", {}], ["FITNESS", "fitness_insights", {}]]}
+{"id": "b05", "utterance": "cancel my alarm and set a new one for 7:30", "expect": [["CLOCK", "cancel_alarm", {}], ["CLOCK", "set_alarm", {"hour": "=7", "minute": "=30"}]]}
+{"id": "b06", "utterance": "message Priya that I'm on my way, then call Arjun", "expect": [["MESSAGING", "send_sms", {"target": "~priya", "message": "~way"}], ["TELEPHONY", "make_call", {"target": "~arjun"}]]}
+{"id": "b07", "utterance": "read my notifications and then clear them", "expect": [["NOTIFICATIONS", "read_notifications", {}], ["NOTIFICATIONS", "clear_notifications", {}]]}
+{"id": "b08", "utterance": "add a meeting called budget review to my calendar and set an alarm at 9", "expect": [["CALENDAR", "calendar_write", {"title": "~budget"}], ["CLOCK", "set_alarm", {"hour": "=9"}]]}
+{"id": "b09", "utterance": "look up Meena's number and text her happy birthday", "expect": [["CONTACTS", "read_contacts", {"query": "~meena"}], ["MESSAGING", "send_sms", {"target": "~meena", "message": "~birthday"}]]}
+{"id": "b10", "utterance": "play tamil songs and wake me up at 5", "expect": [["MEDIA", "play_archive_media", {"language": "~tamil"}], ["CLOCK", "set_alarm", {"hour": "=5"}]]}
+{"id": "b11", "utterance": "call dad", "expect": [["TELEPHONY", "make_call", {"target": "~dad"}]]}
+{"id": "b12", "utterance": "what's on my calendar", "expect": [["CALENDAR", "calendar_read", {}]]}
+{"id": "b13", "utterance": "tell me a joke and order a pizza", "expect": []}
+{"id": "b14", "utterance": "call mom and order a pizza", "expect": [["TELEPHONY", "make_call", {"target": "~mom"}]]}

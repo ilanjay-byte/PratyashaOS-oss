@@ -1,0 +1,120 @@
+# AGENTOS_NUTRITION_PLAN.md Phase 3 — what people say → which food. Recipe aliases live in
+# indian_recipes.tsv. Lowercase, singular. Longer aliases win ("masala dosa" before "dosa").
+# HUMAN CHECKPOINT (Ilan): first draft.
+alias	id
+roti	fndds:2707713
+chapati	fndds:2707713
+chapathi	fndds:2707713
+chappati	fndds:2707713
+chappathi	fndds:2707713
+phulka	fndds:2707713
+fulka	fndds:2707713
+paratha	fndds:2707715
+parantha	fndds:2707715
+puri	fndds:2707714
+poori	fndds:2707714
+naan	fndds:2707613
+rice	fndds:2708408
+plain rice	fndds:2708408
+white rice	fndds:2708408
+steamed rice	fndds:2708408
+chawal	fndds:2708408
+annam	fndds:2708408
+dal	fndds:2707427
+daal	fndds:2707427
+dhal	fndds:2707427
+dhaal	fndds:2707427
+dal tadka	fndds:2707427
+dal fry	fndds:2707427
+moong dal	fndds:2707427
+toor dal	fndds:2707427
+paruppu	fndds:2707427
+lentil	fndds:2707427
+sambar	fndds:2707430
+sambhar	fndds:2707430
+idli	fndds:2708346
+idly	fndds:2708346
+dosa	fndds:2708347
+dosai	fndds:2708347
+plain dosa	fndds:2708347
+masala dosa	fndds:2709129
+vada	fndds:2709130
+vadai	fndds:2709130
+medu vada	fndds:2709130
+upma	fndds:2709128
+uppittu	fndds:2709128
+samosa	fndds:2708730
+pakora	fndds:2710066
+pakoda	fndds:2710066
+bajji	fndds:2710066
+bhajji	fndds:2710066
+papad	fndds:2707429
+papadum	fndds:2707429
+appalam	fndds:2707429
+chutney	fndds:2709309
+coconut chutney	fndds:2709309
+ghee	fndds:2710168
+biryani	fndds:2708985
+veg biryani	fndds:2708985
+vegetable biryani	fndds:2708985
+chicken biryani	fndds:2706538
+mutton biryani	fndds:2706490
+pulao	fndds:2709077
+pilaf	fndds:2709077
+chicken curry	fndds:2706437
+fish curry	fndds:2706460
+vegetable curry	fndds:2710067
+veg curry	fndds:2710067
+sabzi	fndds:2710067
+subzi	fndds:2710067
+sabji	fndds:2710067
+palya	fndds:2710067
+poriyal	fndds:2710067
+palak paneer	fndds:2709631
+paneer	fndds:2705740
+curd	fndds:2705418
+dahi	fndds:2705418
+yogurt	fndds:2705418
+yoghurt	fndds:2705418
+thayir	fndds:2705418
+mosaru	fndds:2705418
+milk	fndds:2705385
+black tea	fndds:2710488
+tea without milk	fndds:2710488
+lemon tea	fndds:2710488
+black coffee	fndds:2710375
+coffee without milk	fndds:2710375
+espresso	fndds:2710375
+americano	fndds:2710375
+green tea	fndds:2710490
+latte	fndds:2710386
+egg	fndds:2707154
+boiled egg	fndds:2707154
+anda	fndds:2707154
+fried egg	fndds:2707158
+omelette	fndds:2707200
+omelet	fndds:2707200
+scrambled egg	fndds:2707200
+banana	fndds:2709224
+apple	fndds:2709215
+orange	fndds:2709171
+mango	fndds:2709242
+grape	fndds:2709237
+bread	fndds:2707598
+white bread	fndds:2707598
+brown bread	fndds:2707720
+wheat bread	fndds:2707720
+biscuit	fndds:2707801
+sandwich	fndds:2706880
+orange juice	fndds:2709186
+noodle	fndds:2708352
+hakka noodle	fndds:2710069
+oats	fndds:2708380
+oatmeal	fndds:2708380
+peanut	fndds:2707512
+almond	fndds:2707485
+cucumber	fndds:2709784
+red rice	fndds:2708414
+matta rice	fndds:2708414
+kerala rice	fndds:2708414
+brown rice	fndds:2708414

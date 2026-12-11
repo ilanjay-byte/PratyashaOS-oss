@@ -1,0 +1,5 @@
+--------- beginning of main
+09-24 14:52:14.402 I/ReadPrescriptionExecutor( 2104): ocrConfidence=0.8564291 ocrText=□\nimage_17f9dc01.jpg\nQ①田\n0\n<\n口\n日\n主山\nQ Search\n元\nThu 24 Sep\n2:522\n*公n\n=□Aav四\nGREEN PARK CLiNIC, Bangalore\nDr. Suresh Kumar, MBBS, MD\nPatient: Anitha Reddy A\nAge/Sex:24/F Date: 2/09/2026\nDiagnosis: Common Cold\nVitals: Temp 99.0F\nR\n.Tab C\nDr. S.Kumar\nBin\nMaverick-Next spsnd.\nT\n23:02\n2\n24\nNA\n0\n8
+09-24 14:52:29.623 I/PrescriptionParser( 2104): Gemma raw output: [{"name": "ZolvaX", "dose": "10mg", "timesPerDay": 1, "durationDays": 90}]
+09-24 14:52:29.631 W/PrescriptionParser( 2104): dropped 1 fabricated medication(s): [ZolvaX]
+09-24 14:52:29.742 I/MedicineScheduleMemory( 2104): propose: 0 medication(s) extracted

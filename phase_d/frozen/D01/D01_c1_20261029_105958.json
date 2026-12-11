@@ -1,0 +1,20 @@
+{
+ "doc": "D01",
+ "capture": 1,
+ "build": "f1f56f0",
+ "time": "2026-10-29 10:59:58.684",
+ "condition": "cluttered_background",
+ "photo_device_file": "1793251798691_20957b33-f8ee-4628-86d8-578ad78feb82.jpg",
+ "doc_confidence": 0.88552463,
+ "gate_tau": 0.87,
+ "gate_passed": true,
+ "outcome": "extracted",
+ "gemma_raw": "[{\"name\":\"SunriseFammiLy Clinics\",\"dose\":\"10mg\",\"timesPerDay\":1,\"durationDays\":90}]",
+ "backstop_dropped": [
+  "SunriseFammiLy Clinics"
+ ],
+ "proposed_count": 0,
+ "final_cards": [],
+ "gemma_attribution": "sequential",
+ "notes": []
+}

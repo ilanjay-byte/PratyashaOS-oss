@@ -1,0 +1,4 @@
+{"id": "w4.5", "task": "workout", "model": "gemma", "output": "Enjoy a restful night and a day of relaxation!\n", "wall_s": 0.504913330078125, "prompt_n": 52, "prompt_ms": 182.566, "predicted_n": 12, "predicted_ms": 293.302}
+{"id": "w5.8", "task": "workout", "model": "gemma", "output": "Rest and enjoy your day!\n", "wall_s": 0.3933706283569336, "prompt_n": 52, "prompt_ms": 181.828, "predicted_n": 8, "predicted_ms": 189.908}
+{"id": "w7.5", "task": "workout", "model": "gemma", "output": "Aim for 30 minutes of moderate exercise each day.\n", "wall_s": 0.5868439674377441, "prompt_n": 47, "prompt_ms": 233.806, "predicted_n": 14, "predicted_ms": 335.206}
+{"id": "w8.2", "task": "workout", "model": "gemma", "output": "Aim for 30 minutes of moderate-intensity exercise most days of the week.\n", "wall_s": 0.64713454246521, "prompt_n": 47, "prompt_ms": 157.712, "predicted_n": 19, "predicted_ms": 474.32}

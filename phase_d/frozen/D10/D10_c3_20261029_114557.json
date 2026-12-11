@@ -1,0 +1,20 @@
+{
+ "doc": "D10",
+ "capture": 3,
+ "build": "f1f56f0",
+ "time": "2026-10-29 11:45:57.105",
+ "condition": "clean",
+ "photo_device_file": "1793254557106_fe2ef045-eadb-4f32-93e6-2d376dd5c353.jpg",
+ "doc_confidence": 0.89023626,
+ "gate_tau": 0.87,
+ "gate_passed": true,
+ "outcome": "extracted",
+ "gemma_raw": "[{\"name\":\"SunRsies Family Clinic\",\"dose\":\"10mg\",\"timesPerDay\":1,\"durationDays\":90}]",
+ "backstop_dropped": [
+  "SunRsies Family Clinic"
+ ],
+ "proposed_count": 0,
+ "final_cards": [],
+ "gemma_attribution": "sequential",
+ "notes": []
+}

@@ -1,0 +1,20 @@
+{
+ "doc": "D14",
+ "capture": 1,
+ "build": "f1f56f0",
+ "time": "2026-10-29 11:57:42.857",
+ "condition": "clean",
+ "photo_device_file": "1793255262858_09836abd-7f14-44fe-918e-86cd3cf497b0.jpg",
+ "doc_confidence": 0.87182635,
+ "gate_tau": 0.87,
+ "gate_passed": true,
+ "outcome": "extracted",
+ "gemma_raw": "[{\"name\":\"Green Park CliniC\",\"dose\":\"10mg\",\"timesPerDay\":1,\"durationDays\":90} ]",
+ "backstop_dropped": [
+  "Green Park CliniC"
+ ],
+ "proposed_count": 0,
+ "final_cards": [],
+ "gemma_attribution": "sequential",
+ "notes": []
+}

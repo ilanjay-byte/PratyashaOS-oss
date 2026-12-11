@@ -1,0 +1,3 @@
+09-24 14:07:29.173 I/ReadPrescriptionExecutor(24863): ocrConfidence=0.857042 ocrText=鸡\nPreview\nFile\nEdit\nView\nGo\nTools\nWindow\nHelp\n23m: Maverick -…\nbox\nM\nC\n0\n小\n一\nq\n8\nTnU\n清\n营\n□\nimage_17f9dc01.jpg\nQQ\n0\na\ni\nQv Search\n口*n\n日\n=√√ Aav \nGREEN PARK CLINIC, Bangalore\nDr. Suresh Kumar, MBBS, MD\nPatient: Anitha Reddy \nAge/Sex: 24/F Date:22/09/2026\nDiagnosis: Common Cold\nVitals: Temp 99.0 F\nR\n1. Tab.Ceiimg—-()×\nDr.S.Kumar\nC2OBNA\n88\n0
+09-24 14:07:42.520 I/PrescriptionParser(24863): Gemma raw output: [{"name": "Anitha Reddy", "dose": "10mg", "timesPerDay": 1, "durationDays": 90}]
+09-24 14:07:42.604 I/MedicineScheduleMemory(24863): propose: 1 medication(s) extracted

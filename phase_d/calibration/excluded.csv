@@ -1,0 +1,5 @@
+engine,confidence,reason,source
+paddleocr,0.956472,out-of-scope D16,final_run/combined.log
+paddleocr,0.94507,out-of-scope D17,final_run/combined.log
+paddleocr,0.95604235,out-of-scope D18,final_run/combined.log
+paddleocr,0.0,unidentified,paddleocr_spike/attempt2_success.log

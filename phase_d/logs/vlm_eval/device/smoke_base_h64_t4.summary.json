@@ -1,0 +1,18 @@
+{
+ "load_s": 6.439060926437378,
+ "mem_available_before_kb": 2599576,
+ "mem_available_after_load_kb": 2045876,
+ "pid": "17149",
+ "after_load_rss_kb": 1822976,
+ "after_load_hwm_kb": 1822976,
+ "mem_available_end_kb": 2013696,
+ "end_rss_kb": 1846824,
+ "end_hwm_kb": 1847464,
+ "run": "smoke_base_h64_t4",
+ "variant": "base",
+ "set": "h64",
+ "threads": 4,
+ "n": 3,
+ "wall_median_s": 7.912933588027954,
+ "wall_total_s": 26.295325756072998
+}

@@ -1,0 +1,220 @@
+// PARKED 2026-11-04 (Ilan): Panorama mode removed from the camera; see AGENTOS_FEATURE_BACKLOG.md
+// › Camera › Panorama. This was app/src/main/java/com/agentos/app/camera/PanoramaSession.kt.
+// To restore: move it back, and re-add to CameraController the pieces it calls —
+//   • `panoramaSink` + an RGBA_8888 analysis stream (Size(1600, 1200)) when mode == PANORAMA,
+//   • `focalPx(framePx, uprightAxisIsSensorHeight)` from LENS_INFO_AVAILABLE_FOCAL_LENGTHS /
+//     SENSOR_INFO_PHYSICAL_SIZE, and `lockExposureAndWhiteBalance(lock)` (AE+AWB lock options),
+// plus CameraMode.PANORAMA, the sweep tips/snapshot fields in CameraAssist, and the
+// PanoramaGuide overlay in CameraScreen. The stitching engine itself (PanoramaStitcher,
+// PhaseCorrelation, ImageOps) is still in :core with its tests.
+
+package com.agentos.app.camera
+
+import android.content.Context
+import android.graphics.Bitmap
+import android.hardware.Sensor
+import android.hardware.SensorEvent
+import android.hardware.SensorEventListener
+import android.hardware.SensorManager
+import android.util.Log
+import com.agentos.core.camera.ImageOps
+import com.agentos.core.camera.PanoramaStitcher
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import java.util.concurrent.Executors
+
+private const val TAG = "PanoramaSession"
+
+/**
+ * AGENTOS_CAMERA_PLAN.md phase 2 — one guided panorama sweep. The phone is held upright and turned
+ * left-to-right; yaw (and up/down drift) are integrated from the gyroscope, a frame is taken from
+ * the RGBA analysis stream every [STEP_DEG], and each is stitched on a worker thread by
+ * [PanoramaStitcher] as it arrives, so finishing is quick. AE/AWB are locked for the sweep so the
+ * frames match. Ends at [MAX_DEG], when the canvas is full, or when the user taps the shutter.
+ */
+class PanoramaSession(
+    private val context: Context,
+    private val controller: CameraController,
+    private val scope: CoroutineScope,
+) {
+    enum class Phase { IDLE, SWEEPING, STITCHING }
+
+    data class UiState(
+        val phase: Phase = Phase.IDLE,
+        val progress: Float = 0f,
+        val frames: Int = 0,
+        val driftDeg: Float = 0f,
+        val message: String? = null,
+    )
+
+    companion object {
+        const val STEP_DEG = 10f
+        const val MAX_DEG = 170f
+        /** Frames are taken only while turning slower than this, unless the step overshoots by 6°. */
+        private const val MAX_CAPTURE_RAD_S = 0.35f
+        /** Frames waiting to be stitched (~4 MB each): capture stays on its 10° grid while the
+         *  ~1 s/frame stitch catches up on the worker thread. */
+        private const val MAX_PENDING = 6
+        private const val STITCH_WIDTH = 900
+        private const val NS = 1_000_000_000L
+    }
+
+    private val _state = MutableStateFlow(UiState())
+    val state: StateFlow<UiState> = _state
+
+    private val worker = Executors.newSingleThreadExecutor()
+    private val sensors = context.getSystemService(Context.SENSOR_SERVICE) as SensorManager
+    @Volatile private var yawDeg = 0f
+    @Volatile private var driftDeg = 0f
+    @Volatile private var lastAcceptedYaw = 0f
+    @Volatile private var stitcherStarted = false
+    @Volatile private var finishing = false
+    @Volatile private var turnRate = 0f
+    private val pending = java.util.concurrent.atomic.AtomicInteger(0)
+    private var lastGyroNs = 0L
+    private var stitcher: PanoramaStitcher? = null
+
+    private val gyro = object : SensorEventListener {
+        override fun onSensorChanged(e: SensorEvent) {
+            if (lastGyroNs != 0L) {
+                val dt = (e.timestamp - lastGyroNs) / 1e9f
+                // Upright portrait hold: turning right is rotation about the device's −y axis;
+                // tilting the back camera up is rotation about +x.
+                yawDeg += Math.toDegrees((-e.values[1] * dt).toDouble()).toFloat()
+                driftDeg += Math.toDegrees((e.values[0] * dt).toDouble()).toFloat()
+                turnRate = kotlin.math.abs(e.values[1])
+            }
+            lastGyroNs = e.timestamp
+            val s = _state.value
+            if (s.phase == Phase.SWEEPING) {
+                val reversed = yawDeg < lastAcceptedYaw - 6f
+                val backlog = pending.get() >= 3
+                _state.update {
+                    it.copy(progress = (yawDeg / MAX_DEG).coerceIn(0f, 1f), driftDeg = driftDeg,
+                        message = when {
+                            reversed -> "Turn to the right, not the left"
+                            backlog -> "Slow down — letting the stitcher catch up"
+                            else -> null
+                        })
+                }
+            }
+        }
+
+        override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) = Unit
+    }
+
+    fun start() {
+        if (_state.value.phase != Phase.IDLE) return
+        yawDeg = 0f; driftDeg = 0f; lastAcceptedYaw = 0f; lastGyroNs = 0L; finishing = false; stitcherStarted = false; pending.set(0)
+        stitcher = null
+        lockSweepExposure()
+        sensors.getDefaultSensor(Sensor.TYPE_GYROSCOPE)?.let { sensors.registerListener(gyro, it, SensorManager.SENSOR_DELAY_GAME) }
+        _state.value = UiState(Phase.SWEEPING)
+        controller.panoramaSink = ::onFrame
+    }
+
+    /**
+     * One fixed exposure for the whole sweep (hardware setting, not processing): the exposure the
+     * camera metered at the start, re-expressed with a fast shutter (target 1/250 s, never slower
+     * than 1/60 s) and ISO raised to match, plus a white-balance lock. Frames then match each other
+     * and smear less while turning. Falls back to AE/AWB lock where manual exposure isn't offered.
+     */
+    private fun lockSweepExposure() {
+        val st = controller.state.value
+        val iso = st.liveIso; val t = st.liveExposureNs
+        if (st.manualExposureSupported && iso != null && t != null) {
+            val exposure = iso.toDouble() * t
+            val isoMax = st.isoRange?.last ?: 3200
+            val target = minOf(t, NS / 250)
+            var newT = target
+            var newIso = (exposure / newT).toInt()
+            if (newIso > isoMax) { newIso = isoMax; newT = (exposure / isoMax).toLong().coerceAtMost(NS / 60) }
+            controller.updateManual { it.copy(iso = newIso.coerceAtLeast(50), exposureNs = newT, awbLocked = true, longExposureAuto = false) }
+            Log.i(TAG, "sweep exposure ISO $newIso · ${com.agentos.core.camera.shutterLabel(newT)} (metered ISO $iso · ${com.agentos.core.camera.shutterLabel(t)})")
+        } else {
+            controller.lockExposureAndWhiteBalance(true)
+        }
+    }
+
+    private fun unlockSweepExposure() = controller.updateManual { it.copy(iso = null, exposureNs = null, aeLocked = false, awbLocked = false) }
+
+    private fun onFrame(argb: IntArray, w: Int, h: Int, rotation: Int, timestampNs: Long) {
+        if (_state.value.phase != Phase.SWEEPING || finishing) return
+        val yaw = yawDeg
+        val first = stitcher == null
+        if (!first && yaw - lastAcceptedYaw < STEP_DEG) return
+        // Wait for a slow moment (sharper frame), unless we've already overshot the step a lot.
+        if (!first && turnRate > MAX_CAPTURE_RAD_S && yaw - lastAcceptedYaw < STEP_DEG + 6f) return
+        if (first && stitcherStarted) return
+        if (pending.get() >= MAX_PENDING) return
+        // Claim this step now (not after stitching), so the next frame is taken 10° later.
+        lastAcceptedYaw = yaw
+        stitcherStarted = true
+        pending.incrementAndGet()
+        worker.execute {
+            try {
+                val (rotated, rw, rh) = ImageOps.rotate(argb, w, h, rotation)
+                // Stitch at ≤ STITCH_WIDTH wide (memory/time), focal length scaled to match.
+                val scale = minOf(1f, STITCH_WIDTH.toFloat() / rw)
+                val uw = (rw * scale).toInt(); val uh = (rh * scale).toInt()
+                val upright = if (scale < 1f) ImageOps.resize(rotated, rw, rh, uw, uh) else rotated
+                val st = stitcher ?: PanoramaStitcher(uw, uh, controller.focalPx(rw, uprightAxisIsSensorHeight = rotation % 180 != 0) * scale, maxCanvasW = uw * 5)
+                    .also { stitcher = it; Log.i(TAG, "frames ${uw}x$uh (from ${rw}x$rh) focalPx=${it.pxPerRad}") }
+                val t0 = android.os.SystemClock.elapsedRealtime()
+                val placed = st.add(upright, Math.toRadians(yaw.toDouble()).toFloat())
+                val stitchMs = android.os.SystemClock.elapsedRealtime() - t0
+                if (placed != null) {
+                    _state.update { it.copy(frames = st.frameCount) }
+                    Log.i(TAG, "frame ${st.frameCount} yaw=${"%.1f".format(yaw)} at x=${placed.x} y=${placed.y} score=${"%.1f".format(placed.score)} " +
+                        "via=${st.methods.lastOrNull()} roll=${st.rollCorrections.lastOrNull()} phaseConf=${"%.1f".format(st.lastPhaseConfidence)} pxPerRad=${"%.0f".format(st.pxPerRad)} pending=${pending.get() - 1} stitchMs=$stitchMs")
+                }
+                if (placed == null || st.canvasFull || yaw >= MAX_DEG) scope.launch { finish() }
+            } catch (e: Exception) {
+                Log.e(TAG, "stitch failed", e)
+            } finally {
+                pending.decrementAndGet()
+            }
+        }
+    }
+
+    /** Ends the sweep and saves the panorama (or explains why there isn't one). */
+    fun finish() {
+        if (_state.value.phase != Phase.SWEEPING || finishing) return
+        finishing = true
+        controller.panoramaSink = null
+        sensors.unregisterListener(gyro)
+        unlockSweepExposure()
+        _state.update { it.copy(phase = Phase.STITCHING, message = "Stitching panorama…") }
+        worker.execute {
+            val pano = runCatching { stitcher?.finish() }.onFailure { Log.e(TAG, "finish failed", it) }.getOrNull()
+            stitcher = null
+            if (pano == null) {
+                _state.value = UiState(message = "Turn further to the right to make a panorama")
+                return@execute
+            }
+            val bmp = Bitmap.createBitmap(pano.argb, pano.width, pano.height, Bitmap.Config.ARGB_8888)
+            scope.launch {
+                runCatching { controller.saveBitmap(bmp, "AgentOS_PANO") }
+                    .onSuccess { Log.i(TAG, "saved ${pano.width}x${pano.height} from ${pano.frames} frames: $it") }
+                    .onFailure { Log.e(TAG, "save failed", it) }
+                _state.value = UiState(message = "Panorama saved · ${pano.frames} frames")
+            }
+        }
+    }
+
+    fun cancel() {
+        controller.panoramaSink = null
+        sensors.unregisterListener(gyro)
+        if (_state.value.phase == Phase.SWEEPING) unlockSweepExposure()
+        _state.value = UiState()
+        stitcher = null
+    }
+
+    fun release() {
+        cancel()
+        worker.shutdown()
+    }
+}

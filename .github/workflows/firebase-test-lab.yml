@@ -1,0 +1,71 @@
+name: Firebase Test Lab
+
+# Runs the Android app on a real cloud device via Firebase Test Lab — generic
+# instrumented-test coverage independent of any specific hardware (see
+# docs/ARCHITECTURE.md §5). This does NOT replace or stand in for the real physical
+# F34 (SM-E346B, AGENTOS_F34_DEVICE_PLAN.md): Test Lab devices aren't Device-Owner
+# provisioned, so Phase4EndToEndValidationTest's kiosk-lock step is excluded below
+# (see --test-targets) rather than left to hang waiting for a "Start screen pinning?"
+# system dialog with no human to tap it. No-op until the two secrets below are
+# configured on this repo.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "agentos-android/**"
+      - ".github/workflows/firebase-test-lab.yml"
+
+jobs:
+  test-lab:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check required secrets
+        id: check
+        run: |
+          if [ -z "${{ secrets.GCP_SA_KEY }}" ] || [ -z "${{ secrets.FIREBASE_PROJECT_ID }}" ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "::warning::GCP_SA_KEY and/or FIREBASE_PROJECT_ID repo secrets are not set — skipping Firebase Test Lab run. See docs/ARCHITECTURE.md."
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.check.outputs.skip == 'false'
+
+      - uses: actions/setup-java@v4
+        if: steps.check.outputs.skip == 'false'
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Build debug + androidTest APKs
+        if: steps.check.outputs.skip == 'false'
+        run: ./gradlew :app:assembleDebug :app:assembleDebugAndroidTest
+        working-directory: agentos-android
+
+      - uses: google-github-actions/auth@v2
+        if: steps.check.outputs.skip == 'false'
+        with:
+          credentials_json: ${{ secrets.GCP_SA_KEY }}
+
+      - uses: google-github-actions/setup-gcloud@v2
+        if: steps.check.outputs.skip == 'false'
+        with:
+          project_id: ${{ secrets.FIREBASE_PROJECT_ID }}
+
+      - name: Run on Firebase Test Lab
+        if: steps.check.outputs.skip == 'false'
+        # Device model is any reasonably current, generic Test Lab device — not chosen to
+        # approximate F34 specifically, since nothing run here depends on F34's real
+        # chipset/sensors (those tests are excluded below). Run
+        # `gcloud firebase test android models list` against your own project to pick one.
+        run: |
+          gcloud firebase test android run \
+            --type instrumentation \
+            --app agentos-android/app/build/outputs/apk/debug/app-debug.apk \
+            --test agentos-android/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk \
+            --test-targets "notClass com.agentos.app.Phase4EndToEndValidationTest" \
+            --device model=redfin,version=30,locale=en,orientation=portrait \
+            --timeout 5m

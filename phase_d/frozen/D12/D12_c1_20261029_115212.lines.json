@@ -1,0 +1,68 @@
+[
+ {
+  "i": 1,
+  "n": 11,
+  "conf": 0.8825,
+  "text": "SUNRISE FAMiLY CLINiC, Bangalore"
+ },
+ {
+  "i": 2,
+  "n": 11,
+  "conf": 0.9492,
+  "text": "Dr. Arvind Rao"
+ },
+ {
+  "i": 3,
+  "n": 11,
+  "conf": 0.8795,
+  "text": "Patient: NEHA KAPOOR"
+ },
+ {
+  "i": 4,
+  "n": 11,
+  "conf": 0.8636,
+  "text": "Age/sex:31F"
+ },
+ {
+  "i": 5,
+  "n": 11,
+  "conf": 0.8945,
+  "text": "Date: 24109/2026"
+ },
+ {
+  "i": 6,
+  "n": 11,
+  "conf": 0.9284,
+  "text": "Diagnosis: MIGRAINE"
+ },
+ {
+  "i": 7,
+  "n": 11,
+  "conf": 0.925,
+  "text": "vitals: BP 11674"
+ },
+ {
+  "i": 8,
+  "n": 11,
+  "conf": 0.9696,
+  "text": "Rx"
+ },
+ {
+  "i": 9,
+  "n": 11,
+  "conf": 0.6075,
+  "text": "1. TAB NAPRXEN250-1-0-D)×d"
+ },
+ {
+  "i": 10,
+  "n": 11,
+  "conf": 0.7451,
+  "text": "ADVIE:AVOD TRIGERS,ADEUATE SEEP"
+ },
+ {
+  "i": 11,
+  "n": 11,
+  "conf": 0.8427,
+  "text": "A. Rao"
+ }
+]

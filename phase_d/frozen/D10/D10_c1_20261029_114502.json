@@ -1,0 +1,20 @@
+{
+ "doc": "D10",
+ "capture": 1,
+ "build": "f1f56f0",
+ "time": "2026-10-29 11:45:02.629",
+ "condition": "clean",
+ "photo_device_file": "1793254502633_c10ec2df-1b82-442c-9858-dc41d49a202a.jpg",
+ "doc_confidence": 0.8754369,
+ "gate_tau": 0.87,
+ "gate_passed": true,
+ "outcome": "extracted",
+ "gemma_raw": "[{\"name\":\"Sunrise Familiarly CliniC\",\"dose\":\"10mg\",\"timesPerDay\":1,\"durationDays\":90} ]",
+ "backstop_dropped": [
+  "Sunrise Familiarly CliniC"
+ ],
+ "proposed_count": 0,
+ "final_cards": [],
+ "gemma_attribution": "sequential",
+ "notes": []
+}

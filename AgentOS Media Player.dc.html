@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#060911;font-family:Calibri,'Segoe UI',system-ui,sans-serif;-webkit-font-smoothing:antialiased;display:flex;justify-content:center;padding:22px}
+  ::selection{background:rgba(0,194,203,0.3);color:#fff}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes micpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+</style>
+</helmet>
+
+<div style="display:flex;flex-direction:column;gap:16px;align-items:center">
+
+  <!-- phase tabs -->
+  <div style="display:flex;gap:6px;background:#0D1B2A;border:1px solid #1A2E4A;border-radius:11px;padding:5px">
+    <button onClick="{{ onPhase1 }}" style="border:none;cursor:pointer;font-family:Consolas,monospace;font-size:11px;letter-spacing:.5px;padding:7px 15px;border-radius:8px;background:{{ p1bg }};color:{{ p1color }};transition:all .18s ease">ARCHIVE.ORG · DEFAULT</button>
+    <button onClick="{{ onPhase2 }}" style="border:none;cursor:pointer;font-family:Consolas,monospace;font-size:11px;letter-spacing:.5px;padding:7px 15px;border-radius:8px;background:{{ p2bg }};color:{{ p2color }};transition:all .18s ease">IPTV · LIVE TV/RADIO</button>
+  </div>
+
+  <div style="display:flex;gap:34px;align-items:flex-start">
+
+    <!-- ============ MAIN PLAYER ============ -->
+    <div style="display:flex;flex-direction:column;align-items:center;gap:10px">
+      <div style="position:relative;width:390px;height:844px;background:#0A0E1A;border-radius:36px;overflow:hidden;box-shadow:0 24px 70px -20px rgba(0,0,0,0.8),0 0 0 1px #1A2E4A;display:flex;flex-direction:column">
+
+        <!-- intent bar (top, minimised) -->
+        <div style="flex-shrink:0;height:64px;background:#112240;box-shadow:0 6px 18px rgba(0,0,0,0.35);display:flex;align-items:center;gap:12px;padding:0 16px 0 20px;z-index:5">
+          <div style="flex:1"><div style="font-family:Consolas,monospace;font-size:10px;color:#8892B0;letter-spacing:.5px">Playing music</div><div style="font-size:13px;color:#CCD6F6;margin-top:2px">Tap or speak to control</div></div>
+          <button style="width:32px;height:32px;border-radius:50%;border:1px solid #1A2E4A;cursor:pointer;flex-shrink:0;background:transparent;color:#8892B0;font-size:14px;display:flex;align-items:center;justify-content:center" title="Close — only real teardown path, live or finished">✕</button>
+          <button onClick="{{ onMic }}" style="width:40px;height:40px;border-radius:50%;border:none;cursor:pointer;flex-shrink:0;background:{{ micBg }};display:flex;align-items:center;justify-content:center;animation:{{ micAnim }}">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><rect x="9" y="3" width="6" height="11" rx="3" fill="{{ micIcon }}"/><path d="M6 11a6 6 0 0012 0M12 17v3" stroke="{{ micIcon }}" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+
+        <!-- body -->
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 26px">
+
+          <!-- album art -->
+          <div style="position:relative;width:200px;height:200px;border-radius:14px;background:linear-gradient(145deg,#112240,#0D1B2A);display:flex;align-items:center;justify-content:center;box-shadow:0 16px 40px -12px rgba(0,0,0,0.6)">
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="none"><path d="M9 18V6l10-2v12" stroke="#00C2CB" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.6" stroke="#00C2CB" stroke-width="1.6"/><circle cx="16.5" cy="16" r="2.6" stroke="#00C2CB" stroke-width="1.6"/></svg>
+            <sc-if value="{{ isP2 }}" hint-placeholder-val="{{ false }}">
+              <span style="position:absolute;top:10px;right:10px;font-family:Consolas,monospace;font-size:9px;color:#FF6B6B;background:rgba(255,107,107,0.12);border:1px solid rgba(255,107,107,0.35);border-radius:20px;padding:3px 9px;letter-spacing:1px">● LIVE</span>
+              <span style="position:absolute;inset:-6px;border-radius:18px;border:2px solid rgba(0,194,203,0.18);border-top-color:#00C2CB;animation:spin 900ms linear infinite"></span>
+            </sc-if>
+          </div>
+
+          <!-- track info -->
+          <sc-if value="{{ isP1 }}" hint-placeholder-val="{{ true }}">
+            <div style="font-family:Georgia,serif;font-size:20px;color:#E6F1FF;margin-top:26px">Dil Chahta Hai</div>
+            <div style="font-size:14px;color:#8892B0;margin-top:4px">Shankar–Ehsaan–Loy</div>
+          </sc-if>
+          <sc-if value="{{ isP2 }}" hint-placeholder-val="{{ false }}">
+            <div style="font-family:Georgia,serif;font-size:20px;color:#E6F1FF;margin-top:26px">2GB Sydney</div>
+            <div style="font-size:14px;color:#8892B0;margin-top:4px">News · iptv-org public catalog</div>
+            <div style="display:flex;align-items:center;gap:6px;margin-top:8px"><span style="width:7px;height:7px;border-radius:50%;background:#00C2CB"></span><span style="font-family:Consolas,monospace;font-size:10px;color:#8892B0">only when you say "iptv" / "live tv"</span></div>
+          </sc-if>
+
+          <!-- progress -->
+          <div style="width:100%;margin-top:30px">
+            <div style="position:relative;height:3px;background:#1A2E4A;border-radius:2px">
+              <sc-if value="{{ isP2 }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;left:0;top:0;height:100%;width:48%;background:#00C2CB;opacity:0.25;border-radius:2px"></div></sc-if>
+              <div style="position:absolute;left:0;top:0;height:100%;width:29%;background:#00C2CB;border-radius:2px"></div>
+              <div style="position:absolute;left:29%;top:50%;width:11px;height:11px;border-radius:50%;background:#00C2CB;transform:translate(-50%,-50%);box-shadow:0 0 8px rgba(0,194,203,0.6)"></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;margin-top:9px"><span style="font-family:Consolas,monospace;font-size:11px;color:#8892B0">1:23</span><span style="font-family:Consolas,monospace;font-size:11px;color:#8892B0">4:47</span></div>
+          </div>
+
+          <!-- controls -->
+          <div style="display:flex;align-items:center;gap:32px;margin-top:26px">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M18 6L9 12l9 6V6z" fill="#CCD6F6"/><rect x="5" y="6" width="2.4" height="12" rx="1" fill="#CCD6F6"/></svg>
+            <button onClick="{{ onPlay }}" style="width:60px;height:60px;border-radius:50%;border:none;background:#00C2CB;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px -6px rgba(0,194,203,0.7)">{{ playIcon }}</button>
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M6 6l9 6-9 6V6z" fill="#CCD6F6"/><rect x="16.6" y="6" width="2.4" height="12" rx="1" fill="#CCD6F6"/></svg>
+          </div>
+        </div>
+
+        <!-- bottom -->
+        <div style="flex-shrink:0;height:56px;display:flex;align-items:center;justify-content:center;gap:28px;border-top:1px solid #1A2E4A">
+          <sc-if value="{{ isP1 }}" hint-placeholder-val="{{ true }}"><span style="font-size:11px;color:#8892B0">From archive.org — free, no API key</span></sc-if>
+          <sc-if value="{{ isP2 }}" hint-placeholder-val="{{ false }}">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h16M4 18h9" stroke="#8892B0" stroke-width="1.8" stroke-linecap="round"/><circle cx="18" cy="18" r="2.4" stroke="#8892B0" stroke-width="1.8"/></svg>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M3 6a15 15 0 0115 15M3 11a10 10 0 0110 10M3 16a5 5 0 015 5" stroke="#8892B0" stroke-width="1.8" stroke-linecap="round"/><rect x="3" y="4" width="18" height="14" rx="2" stroke="#8892B0" stroke-width="1.6"/></svg>
+          </sc-if>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ MINI PLAYER ============ -->
+    <div style="display:flex;flex-direction:column;align-items:center;gap:12px;padding-top:44px">
+      <span style="font-family:Consolas,monospace;font-size:10px;letter-spacing:3px;color:#8892B0;text-transform:uppercase">Mini player · background</span>
+      <div style="width:390px;background:#0A0E1A;border-radius:14px;overflow:hidden;box-shadow:0 20px 50px -18px rgba(0,0,0,0.7),0 0 0 1px #1A2E4A;padding:14px 0 0">
+        <div style="opacity:0.4;padding:0 20px 12px;font-family:Consolas,monospace;font-size:9px;color:#8892B0;letter-spacing:2px">… ANY OTHER SCREEN …</div>
+        <!-- mini -->
+        <div style="position:relative;height:64px;background:#112240;border-top:1px solid #1A2E4A;display:flex;align-items:center;gap:12px;padding:0 14px">
+          <span style="position:absolute;top:5px;left:50%;transform:translateX(-50%);width:32px;height:3px;border-radius:2px;background:#374151"></span>
+          <div style="width:40px;height:40px;border-radius:8px;background:linear-gradient(145deg,#0D2137,#0D1B2A);display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 18V6l10-2v12" stroke="#00C2CB" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.6" stroke="#00C2CB" stroke-width="1.6"/><circle cx="16.5" cy="16" r="2.6" stroke="#00C2CB" stroke-width="1.6"/></svg></div>
+          <div style="flex:1;min-width:0"><div style="font-size:13px;color:#E6F1FF;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Dil Chahta Hai</div><div style="font-size:11px;color:#8892B0">Shankar–Ehsaan–Loy</div></div>
+          <button onClick="{{ onPlay }}" style="width:36px;height:36px;border-radius:50%;border:none;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center">{{ miniPlayIcon }}</button>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M6 6l9 6-9 6V6z" fill="#00C2CB"/><rect x="16.6" y="6" width="2.2" height="12" rx="1" fill="#00C2CB"/></svg>
+        </div>
+      </div>
+      <span style="font-family:Consolas,monospace;font-size:10px;color:#8892B0;letter-spacing:.5px">↓ swipe handle to dismiss</span>
+
+      <!-- honest terminal states: error vs finished, deliberately distinct wording/color -->
+      <span style="font-family:Consolas,monospace;font-size:10px;letter-spacing:3px;color:#8892B0;text-transform:uppercase;margin-top:18px">Terminal states — not just paused</span>
+      <div style="width:390px;background:#112240;border:1px solid rgba(255,107,107,0.35);border-radius:14px;height:64px;display:flex;align-items:center;gap:12px;padding:0 14px">
+        <div style="width:40px;height:40px;border-radius:8px;background:#0D1B2A;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 8v5M12 16h.01" stroke="#FF6B6B" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="9" stroke="#FF6B6B" stroke-width="1.6"/></svg></div>
+        <div style="flex:1"><div style="font-size:13px;color:#FF6B6B">Couldn't play — stream error</div><div style="font-size:11px;color:#8892B0;margin-top:2px">Dead link, geo-block, or a live manifest expiring mid-play. Transport hidden — Close is the only action.</div></div>
+      </div>
+      <div style="width:390px;background:#112240;border:1px solid #1A2E4A;border-radius:14px;height:64px;display:flex;align-items:center;gap:12px;padding:0 14px">
+        <div style="width:40px;height:40px;border-radius:8px;background:#0D1B2A;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#8892B0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div style="flex:1"><div style="font-size:13px;color:#8892B0">Finished</div><div style="font-size:11px;color:#8892B0;margin-top:2px">Ended naturally — a different, honest outcome from an error. Stays up until you tap Close, so there's a way back.</div></div>
+      </div>
+    </div>
+
+  </div>
+  <div style="font-family:Consolas,monospace;font-size:10px;color:#8892B0;letter-spacing:.5px">Toggle source · tap play/pause · tap mic to interrupt with voice</div>
+  <div style="font-family:Consolas,monospace;font-size:10px;color:#8892B0;letter-spacing:.5px;max-width:780px;text-align:center;line-height:1.6">Persistent across every app state — playback keeps running in the background regardless of what screen is showing. Only Close fully tears it down, live or ended.</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:880,&quot;height&quot;:940}}">
+class Component extends DCLogic {
+  state = { phase:1, playing:true, mic:false };
+  setPhase(p){ this.setState({ phase:p }); }
+  togglePlay(){ this.setState(s => ({ playing:!s.playing })); }
+  toggleMic(){ this.setState(s => ({ mic:!s.mic })); }
+
+  playPause(size, fill){
+    const h = React.createElement;
+    if(this.state.playing){
+      return h('svg', { width:size, height:size, viewBox:'0 0 24 24', fill:'none' },
+        h('rect',{ x:6, y:5, width:4, height:14, rx:1.4, fill:fill }),
+        h('rect',{ x:14, y:5, width:4, height:14, rx:1.4, fill:fill }));
+    }
+    return h('svg', { width:size, height:size, viewBox:'0 0 24 24', fill:'none' },
+      h('path',{ d:'M7 5l12 7-12 7V5z', fill:fill }));
+  }
+
+  renderVals(){
+    const p = this.state.phase, mic = this.state.mic;
+    const on = p===1;
+    return {
+      onPhase1:()=>this.setPhase(1), onPhase2:()=>this.setPhase(2),
+      p1bg: on?'rgba(0,194,203,0.16)':'transparent', p1color: on?'#00C2CB':'#8892B0',
+      p2bg: !on?'rgba(0,194,203,0.16)':'transparent', p2color: !on?'#00C2CB':'#8892B0',
+      isP1: on, isP2: !on,
+      onPlay:()=>this.togglePlay(),
+      playIcon: this.playPause(30, '#0A0E1A'),
+      miniPlayIcon: this.playPause(22, '#00C2CB'),
+      onMic:()=>this.toggleMic(),
+      micBg: mic?'#00C2CB':'#1A2E4A',
+      micIcon: mic?'#0A0E1A':'#E6F1FF',
+      micAnim: mic?'micpulse 600ms ease-in-out infinite':'none'
+    };
+  }
+}
+</script>
+</body>
+</html>

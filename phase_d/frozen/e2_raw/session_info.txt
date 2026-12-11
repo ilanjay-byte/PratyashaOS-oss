@@ -1,0 +1,4 @@
+build=f1f56f0
+apk_sha256=2da2417159ef5c9d164c67a744e569fa8bec193943c304454884038dc3e2c0d9
+installed=2026-10-29 10:50:05 +0530
+device=SM_E346B <serial> (usb)

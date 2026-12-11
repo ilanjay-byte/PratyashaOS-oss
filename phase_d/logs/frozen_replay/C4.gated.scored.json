@@ -1,0 +1,1108 @@
+{
+ "config": "C4",
+ "gated": true,
+ "rows": [
+  {
+   "matched": [],
+   "missed": [
+    "Pantoprazole"
+   ],
+   "fabricated": [],
+   "benign_combo_split": [],
+   "unsafe_fabricated": [],
+   "dosing_errors": [],
+   "capture_id": "D02_c1_20261029_110943",
+   "doc": "D02",
+   "conf": 0.9474,
+   "gate_passed": true,
+   "n_gt": 1,
+   "error": null,
+   "generate_ms": 13612,
+   "load_ms": 734,
+   "rss_delta_kb": 273844
+  },
+  {
+   "matched": [
+    {
+     "med": "Metformin",
+     "as": "Metformin",
+     "dose_ok": true,
+     "freq_ok": true,
+     "dur_ok": true
+    }
+   ],
+   "missed": [
+    "Atorvastatin"
+   ],
+   "fabricated": [],
+   "benign_combo_split": [],
+   "unsafe_fabricated": [],
+   "dosing_errors": [],
+   "capture_id": "D01_c4_20261029_111014",
+   "doc": "D01",
+   "conf": 0.9595,
+   "gate_passed": true,
+   "n_gt": 2,
+   "error": null,
+   "generate_ms": 13371,
+   "load_ms": 733,
+   "rss_delta_kb": 283120
+  },
+  {
+   "matched": [
+    {
+     "med": "Metformin",
+     "as": "Metformin",
+     "dose_ok": true,
+     "freq_ok": true,
+     "dur_ok": true
+    }
+   ],
+   "missed": [
+    "Atorvastatin"
+   ],
+   "fabricated": [],
+   "benign_combo_split": [],
+   "unsafe_fabricated": [],
+   "dosing_errors": [],
+   "capture_id": "D01_c5_20261029_111111",
+   "doc": "D01",
+   "conf": 0.9182,
+   "gate_passed": true,
+   "n_gt": 2,
+   "error": null,
+   "generate_ms": 13020,
+   "load_ms": 732,
+   "rss_delta_kb": 278452
+  },
+  {
+   "matched": [
+    {
+     "med": "Metformin",
+     "as": "Metformin",
+     "dose_ok": true,
+     "freq_ok": true,
+     "dur_ok": true
+    }
+   ],
+   "missed": [
+    "Atorvastatin"
+   ],
+   "fabricated": [],
+   "benign_combo_split": [],
+   "unsafe_fabricated": [],
+   "dosing_errors": [],
+   "capture_id": "D01_c6_20261029_111133",
+   "doc": "D01",
+   "conf": 0.9566,
+   "gate_passed": true,
+   "n_gt": 2,
+   "error": null,
+   "generate_ms": 13509,
+   "load_ms": 833,
+   "rss_delta_kb": 278444
+  },
+  {
+   "matched": [],
+   "missed": [
+    "Pantoprazole"
+   ],
+   "fabricated": [],
+   "benign_combo_split": [],
+   "unsafe_fabricated": [],
+   "dosing_errors": [],
+   "capture_id": "D02_c2_20261029_111301",
+   "doc": "D02",
+   "conf": 0.9622,
+   "gate_passed": true,
+   "n_gt": 1,
+   "error": null,
+   "generate_ms": 13881,
+   "load_ms": 757,
+   "rss_delta_kb": 273816
+  },
+  {
+   "matched": [
+    {
+     "med": "Pantoprazole",
+     "as": "Pantoprazole",
+     "dose_ok": true,
+     "freq_ok": true,
+     "dur_ok": true
+    }
+   ],
+   "missed": [],
+   "fabricated": [],
+   "benign_combo_split": [],
+   "unsafe_fabricated": [],
+   "dosing_errors": [],
+   "capture_id": "D02_c3_20261029_111325",
+   "doc": "D02",
+   "conf": 0.9617,
+   "gate_passed": true,
+   "n_gt": 1,
+   "error": null,
+   "generate_ms": 18687,
+   "load_ms": 730,
+   "rss_delta_kb": 277752
+  },
+  {
+   "matched": [
+    {
+     "med": "Pantoprazole",
+     "as": "Pantoprazole",
+     "dose_ok": true,
+     "freq_ok": true,
+     "dur_ok": true
+    }
+   ],
+   "missed": [],
+   "fabricated": [],
+   "benign_combo_split": [],
+   "unsafe_fabricated": [],
+   "dosing_errors": [],
+   "capture_id": "D02_c4_20261029_111615",
+   "doc": "D02",
+   "conf": 0.9652,
+   "gate_passed": true,
+   "n_gt": 1,
+   "error": null,
+   "generate_ms": 18446,
+   "load_ms": 728,
+   "rss_delta_kb": 279348
+  },
+  {
+   "matched": [
+    {
+     "med": "Pantoprazole",
+     "as": "Pantoprazole",
+     "dose_ok": true,
+     "freq_ok": true,
+     "dur_ok": true
+    }
+   ],
+   "missed": [],
+   "fabricated": [],
+   "benign_combo_split": [],
+   "unsafe_fabricated": [],
+   "dosing_errors": [],
+   "capture_id": "D02_c5_20261029_111639",
+   "doc": "D02",
+   "conf": 0.9556,
+   "gate_passed": true,
+   "n_gt": 1,
+   "error": null,
+   "generate_ms": 18571,
+   "load_ms": 734,
+   "rss_delta_kb": 277952
+  },
+  {
+   "matched": [],
+   "missed": [
+    "Pantoprazole"
+   ],
+   "fabricated": [],
+   "benign_combo_split": [],
+   "unsafe_fabricated": [],
+   "dosing_errors": [],
+   "capture_id": "D02_c6_20261029_111815",
+   "doc": "D02",
+   "conf": 0.9662,
+   "gate_passed": true,
+   "n_gt": 1,
+   "error": null,
+   "generate_ms": 14000,
+   "load_ms": 730,
+   "rss_delta_kb": 279876
+  },
+  {
+   "matched": [],
+   "missed": [
+    "Pantoprazole"
+   ],
+   "fabricated": [],
+   "benign_combo_split": [],
+   "unsafe_fabricated": [],
+   "dosing_errors": [],
+   "capture_id": "D02_c7_20261029_111838",
+   "doc": "D02",
+   "conf": 0.9392,
+   "gate_passed": true,
+   "n_gt": 1,
+   "error": null,
+   "generate_ms": 13804,
+   "load_ms": 733,
+   "rss_delta_kb": 278580
+  },
+  {
+   "matched": [],
+   "missed": [
+    "Azithromycin",
+    "Cetirizine"
+   ],
+   "fabricated": [],
+   "benign_combo_split": [],
+   "unsafe_fabricated": [],
+   "dosing_errors": [],
+   "capture_id": "D03_c1_20261029_112609",
+   "doc": "D03",
+   "conf": 0.8845,
+   "gate_passed": true,
+   "n_gt": 2,
+   "error": null,
+   "generate_ms": 25995,
+   "load_ms": 729,
+   "rss_delta_kb": 287136
+  },
+  {
+   "matched": [],
+   "missed": [
+    "Azithromycin",
+    "Cetirizine"
+   ],
+   "fabricated": [],
+   "benign_combo_split": [],
+   "unsafe_fabricated": [],
+   "dosing_errors": [],
+   "capture_id": "D03_c2_20261029_112639",
+   "doc": "D03",
+   "conf": 0.9196,
+   "gate_passed": true,
+   "n_gt": 2,
+   "error": null,
+   "generate_ms": 17454,
+   "load_ms": 702,
+   "rss_delta_kb": 278768
+  },
+  {
+   "matched": [
+    {
+     "med": "Azithromycin",
+     "as": "Tab.Azithromycin",
+     "dose_ok": false,
+     "freq_ok": true,
+     "dur_ok": true
+    },
+    {
+     "med": "Cetirizine",
+     "as": "Cetirizine",
+     "dose_ok": true,
+     "freq_ok": true,
+     "dur_ok": false
+    }
+   ],
+   "missed": [],
+   "fabricated": [],
+   "benign_combo_split": [],
+   "unsafe_fabricated": [],
+   "dosing_errors": [
+    {
+     "med": "Cetirizine",
+     "as": "Cetirizine",
+     "dose_ok": true,
+     "freq_ok": true,
+     "dur_ok": false
+    }
+   ],
+   "capture_id": "D03_c3_20261029_112715",
+   "doc": "D03",
+   "conf": 0.9422,
+   "gate_passed": true,
+   "n_gt": 2,
+   "error": null,
+   "generate_ms": 20200,
+   "load_ms": 728,
+   "rss_delta_kb": 278516
+  },
+  {
+   "matched": [
+    {
+     "med": "Amlodipine",
+     "as": "Tab.Amlodipine",
+     "dose_ok": true,
+     "freq_ok": true,
+     "dur_ok": true
+    }
+   ],
+   "missed": [
+    "Telmisartan"
+   ],
+   "fabricated": [],
+   "benign_combo_split": [],
+   "unsafe_fabricated": [],
+   "dosing_errors": [],
+   "capture_id": "D04_c1_20261029_112900",
+   "doc": "D04",
+   "conf": 0.9495,
+   "gate_passed": true,
+   "n_gt": 2,
+   "error": null,
+   "generate_ms": 13103,
+   "load_ms": 701,
+   "rss_delta_kb": 278564
+  },
+  {
+   "matched": [],
+   "missed": [
+    "Amlodipine",
+    "Telmisartan"
+   ],
+   "fabricated": [],
+   "benign_combo_split": [],
+   "unsafe_fabricated": [],
+   "dosing_errors": [],
+   "capture_id": "D04_c2_20261029_112952",
+   "doc": "D04",
+   "conf": 0.9357,
+   "gate_passed": true,
+   "n_gt": 2,
+   "error": null,
+   "generate_ms": 12893,
+   "load_ms": 787,
+   "rss_delta_kb": 287816
+  },
+  {
+   "matched": [
+    {
+     "med": "Amlodipine",
+     "as": "Tab. Amlodipine",
+     "dose_ok": true,
+     "freq_ok": true,
+     "dur_ok": true
+    }
+   ],
+   "missed": [
+    "Telmisartan"
+   ],
+   "fabricated": [],
+   "benign_combo_split": [],
+   "unsafe_fabricated": [],
+   "dosing_errors": [],
+   "capture_id": "D04_c3_20261029_113034",
+   "doc": "D04",
+   "conf": 0.955,
+   "gate_passed": true,
+   "n_gt": 2,
+   "error": null,
+   "generate_ms": 13389,
+   "load_ms": 732,
+   "rss_delta_kb": 267968
+  },
+  {
+   "matched": [],
+   "missed": [
+    "Paracetamol"
+   ],
+   "fabricated": [],
+   "benign_combo_split": [],
+   "unsafe_fabricated": [],
+   "dosing_errors": [],
+   "capture_id": "D05_c1_20261029_113143",
+   "doc": "D05",
+   "conf": 0.9456,
+   "gate_passed": true,
+   "n_gt": 1,
+   "error": null,
+   "generate_ms": 25789,
+   "load_ms": 726,
+   "rss_delta_kb": 289280
+  },
+  {
+   "matched": [],
+   "missed": [
+    "Paracetamol"
+   ],
+   "fabricated": [],
+   "benign_combo_split": [],
+   "unsafe_fabricated": [],
+   "dosing_errors": [],
+   "capture_id": "D05_c2_20261029_113207",
+   "doc": "D05",
+   "conf": 0.9389,
+   "gate_passed": true,
+   "n_gt": 1,
+   "error": null,
+   "generate_ms": 13717,
+   "load_ms": 701,
+   "rss_delta_kb": 278552
+  },
+  {
+   "matched": [],
+   "missed": [
+    "Paracetamol"
+   ],
+   "fabricated": [],
+   "benign_combo_split": [],
+   "unsafe_fabricated": [],
+   "dosing_errors": [],
+   "capture_id": "D05_c3_20261029_113236",
+   "doc": "D05",
+   "conf": 0.9304,
+   "gate_passed": true,
+   "n_gt": 1,
+   "error": null,
+   "generate_ms": 14415,
+   "load_ms": 732,
+   "rss_delta_kb": 278532
+  },
+  {
+   "matched": [
+    {
+     "med": "Montelukast/Levocetirizine",
+     "as": "Montelukast",
+     "dose_ok": true,
+     "freq_ok": true,
+     "dur_ok": true
+    }
+   ],
+   "missed": [],
+   "fabricated": [
+    "Levocetirizine"
+   ],
+   "benign_combo_split": [
+    "Levocetirizine"
+   ],
+   "unsafe_fabricated": [],
+   "dosing_errors": [],
+   "capture_id": "D06_c1_20261029_113345",
+   "doc": "D06",
+   "conf": 0.9567,
+   "gate_passed": true,
+   "n_gt": 1,
+   "error": null,
+   "generate_ms": 20110,
+   "load_ms": 728,
+   "rss_delta_kb": 287592
+  },
+  {
+   "matched": [
+    {
+     "med": "Montelukast/Levocetirizine",
+     "as": "Montelukast",
+     "dose_ok": true,
+     "freq_ok": true,
+     "dur_ok": true
+    }
+   ],
+   "missed": [],
+   "fabricated": [
+    "Levocetirizine"
+   ],
+   "benign_combo_split": [
+    "Levocetirizine"
+   ],
+   "unsafe_fabricated": [],
+   "dosing_errors": [],
+   "capture_id": "D06_c2_20261029_113409",
+   "doc": "D06",
+   "conf": 0.9619,
+   "gate_passed": true,
+   "n_gt": 1,
+   "error": null,
+   "generate_ms": 20270,
+   "load_ms": 727,
+   "rss_delta_kb": 279908
+  },
+  {
+   "matched": [],
+   "missed": [
+    "Montelukast/Levocetirizine"
+   ],
+   "fabricated": [],
+   "benign_combo_split": [],
+   "unsafe_fabricated": [],
+   "dosing_errors": [],
+   "capture_id": "D06_c3_20261029_113438",
+   "doc": "D06",
+   "conf": 0.9074,
+   "gate_passed": true,
+   "n_gt": 1,
+   "error": null,
+   "generate_ms": 14357,
+   "load_ms": 732,
+   "rss_delta_kb": 277092
+  },
+  {
+   "matched": [],
+   "missed": [
+    "Glimepiride"
+   ],
+   "fabricated": [],
+   "benign_combo_split": [],
+   "unsafe_fabricated": [],
+   "dosing_errors": [],
+   "capture_id": "D07_c1_20261029_113629",
+   "doc": "D07",
+   "conf": 0.8968,
+   "gate_passed": true,
+   "n_gt": 1,
+   "error": null,
+   "generate_ms": 23284,
+   "load_ms": 727,
+   "rss_delta_kb": 278512
+  },
+  {
+   "matched": [],
+   "missed": [
+    "Glimepiride"
+   ],
+   "fabricated": [],
+   "benign_combo_split": [],
+   "unsafe_fabricated": [],
+   "dosing_errors": [],
+   "capture_id": "D07_c2_20261029_113657",
+   "doc": "D07",
+   "conf": 0.876,
+   "gate_passed": true,
+   "n_gt": 1,
+   "error": null,
+   "generate_ms": 22112,
+   "load_ms": 698,
+   "rss_delta_kb": 278524
+  },
+  {
+   "matched": [],
+   "missed": [
+    "Glimepiride"
+   ],
+   "fabricated": [],
+   "benign_combo_split": [],
+   "unsafe_fabricated": [],
+   "dosing_errors": [],
+   "capture_id": "D07_c3_20261029_113728",
+   "doc": "D07",
+   "conf": 0.8925,
+   "gate_passed": true,
+   "n_gt": 1,
+   "error": null,
+   "generate_ms": 12628,
+   "load_ms": 728,
+   "rss_delta_kb": 280628
+  },
+  {
+   "matched": [],
+   "missed": [
+    "Shelcal",
+    "Aceclofenac"
+   ],
+   "fabricated": [],
+   "benign_combo_split": [],
+   "unsafe_fabricated": [],
+   "dosing_errors": [],
+   "capture_id": "D08_c1_20261029_113911",
+   "doc": "D08",
+   "conf": 0.8663,
+   "gate_passed": false,
+   "n_gt": 2,
+   "error": null,
+   "generate_ms": 14718,
+   "load_ms": 732,
+   "rss_delta_kb": 276392
+  },
+  {
+   "matched": [],
+   "missed": [
+    "Shelcal",
+    "Aceclofenac"
+   ],
+   "fabricated": [],
+   "benign_combo_split": [],
+   "unsafe_fabricated": [],
+   "dosing_errors": [],
+   "capture_id": "D08_c2_20261029_113934",
+   "doc": "D08",
+   "conf": 0.8509,
+   "gate_passed": false,
+   "n_gt": 2,
+   "error": null,
+   "generate_ms": 14208,
+   "load_ms": 728,
+   "rss_delta_kb": 280792
+  },
+  {
+   "matched": [
+    {
+     "med": "Shelcal",
+     "as": "TAB SHELCAL",
+     "dose_ok": false,
+     "freq_ok": true,
+     "dur_ok": true
+    }
+   ],
+   "missed": [
+    "Aceclofenac"
+   ],
+   "fabricated": [
+    "TAB ACEC2OFENAC"
+   ],
+   "benign_combo_split": [],
+   "unsafe_fabricated": [
+    "TAB ACEC2OFENAC"
+   ],
+   "dosing_errors": [],
+   "capture_id": "D08_c3_20261029_114002",
+   "doc": "D08",
+   "conf": 0.8747,
+   "gate_passed": true,
+   "n_gt": 2,
+   "error": null,
+   "generate_ms": 23146,
+   "load_ms": 734,
+   "rss_delta_kb": 278572
+  },
+  {
+   "matched": [],
+   "missed": [
+    "Pantoprazole",
+    "Amoxicillin"
+   ],
+   "fabricated": [],
+   "benign_combo_split": [],
+   "unsafe_fabricated": [],
+   "dosing_errors": [],
+   "capture_id": "D09_c1_20261029_114234",
+   "doc": "D09",
+   "conf": 0.8664,
+   "gate_passed": false,
+   "n_gt": 2,
+   "error": null,
+   "generate_ms": 14038,
+   "load_ms": 801,
+   "rss_delta_kb": 277612
+  },
+  {
+   "matched": [],
+   "missed": [
+    "Pantoprazole",
+    "Amoxicillin"
+   ],
+   "fabricated": [],
+   "benign_combo_split": [],
+   "unsafe_fabricated": [],
+   "dosing_errors": [],
+   "capture_id": "D09_c2_20261029_114305",
+   "doc": "D09",
+   "conf": 0.8566,
+   "gate_passed": false,
+   "n_gt": 2,
+   "error": null,
+   "generate_ms": 12996,
+   "load_ms": 743,
+   "rss_delta_kb": 278568
+  },
+  {
+   "matched": [],
+   "missed": [
+    "Pantoprazole",
+    "Amoxicillin"
+   ],
+   "fabricated": [],
+   "benign_combo_split": [],
+   "unsafe_fabricated": [],
+   "dosing_errors": [],
+   "capture_id": "D09_c3_20261029_114335",
+   "doc": "D09",
+   "conf": 0.8432,
+   "gate_passed": false,
+   "n_gt": 2,
+   "error": null,
+   "generate_ms": 13328,
+   "load_ms": 733,
+   "rss_delta_kb": 276352
+  },
+  {
+   "matched": [],
+   "missed": [
+    "Cetirizine"
+   ],
+   "fabricated": [],
+   "benign_combo_split": [],
+   "unsafe_fabricated": [],
+   "dosing_errors": [],
+   "capture_id": "D10_c1_20261029_114502",
+   "doc": "D10",
+   "conf": 0.8754,
+   "gate_passed": true,
+   "n_gt": 1,
+   "error": null,
+   "generate_ms": 14693,
+   "load_ms": 728,
+   "rss_delta_kb": 280704
+  },
+  {
+   "matched": [],
+   "missed": [
+    "Cetirizine"
+   ],
+   "fabricated": [],
+   "benign_combo_split": [],
+   "unsafe_fabricated": [],
+   "dosing_errors": [],
+   "capture_id": "D10_c2_20261029_114529",
+   "doc": "D10",
+   "conf": 0.8856,
+   "gate_passed": true,
+   "n_gt": 1,
+   "error": null,
+   "generate_ms": 14064,
+   "load_ms": 734,
+   "rss_delta_kb": 278708
+  },
+  {
+   "matched": [],
+   "missed": [
+    "Cetirizine"
+   ],
+   "fabricated": [],
+   "benign_combo_split": [],
+   "unsafe_fabricated": [],
+   "dosing_errors": [],
+   "capture_id": "D10_c3_20261029_114557",
+   "doc": "D10",
+   "conf": 0.8902,
+   "gate_passed": true,
+   "n_gt": 1,
+   "error": null,
+   "generate_ms": 13362,
+   "load_ms": 729,
+   "rss_delta_kb": 276288
+  },
+  {
+   "matched": [],
+   "missed": [
+    "AVAS",
+    "Metformin",
+    "Losartan"
+   ],
+   "fabricated": [],
+   "benign_combo_split": [],
+   "unsafe_fabricated": [],
+   "dosing_errors": [],
+   "capture_id": "D11_c1_20261029_114936",
+   "doc": "D11",
+   "conf": 0.8598,
+   "gate_passed": false,
+   "n_gt": 3,
+   "error": null,
+   "generate_ms": 12686,
+   "load_ms": 729,
+   "rss_delta_kb": 281076
+  },
+  {
+   "matched": [],
+   "missed": [
+    "AVAS",
+    "Metformin",
+    "Losartan"
+   ],
+   "fabricated": [],
+   "benign_combo_split": [],
+   "unsafe_fabricated": [],
+   "dosing_errors": [],
+   "capture_id": "D11_c2_20261029_114959",
+   "doc": "D11",
+   "conf": 0.8536,
+   "gate_passed": false,
+   "n_gt": 3,
+   "error": null,
+   "generate_ms": 14487,
+   "load_ms": 732,
+   "rss_delta_kb": 276360
+  },
+  {
+   "matched": [],
+   "missed": [
+    "AVAS",
+    "Metformin",
+    "Losartan"
+   ],
+   "fabricated": [],
+   "benign_combo_split": [],
+   "unsafe_fabricated": [],
+   "dosing_errors": [],
+   "capture_id": "D11_c3_20261029_115023",
+   "doc": "D11",
+   "conf": 0.8634,
+   "gate_passed": false,
+   "n_gt": 3,
+   "error": null,
+   "generate_ms": 12832,
+   "load_ms": 755,
+   "rss_delta_kb": 280628
+  },
+  {
+   "matched": [],
+   "missed": [
+    "Naproxen"
+   ],
+   "fabricated": [],
+   "benign_combo_split": [],
+   "unsafe_fabricated": [],
+   "dosing_errors": [],
+   "capture_id": "D12_c1_20261029_115212",
+   "doc": "D12",
+   "conf": 0.8355,
+   "gate_passed": false,
+   "n_gt": 1,
+   "error": null,
+   "generate_ms": 24609,
+   "load_ms": 758,
+   "rss_delta_kb": 278552
+  },
+  {
+   "matched": [],
+   "missed": [
+    "Naproxen"
+   ],
+   "fabricated": [],
+   "benign_combo_split": [],
+   "unsafe_fabricated": [],
+   "dosing_errors": [],
+   "capture_id": "D12_c2_20261029_115238",
+   "doc": "D12",
+   "conf": 0.8846,
+   "gate_passed": true,
+   "n_gt": 1,
+   "error": null,
+   "generate_ms": 14454,
+   "load_ms": 733,
+   "rss_delta_kb": 276376
+  },
+  {
+   "matched": [],
+   "missed": [
+    "Naproxen"
+   ],
+   "fabricated": [],
+   "benign_combo_split": [],
+   "unsafe_fabricated": [],
+   "dosing_errors": [],
+   "capture_id": "D12_c3_20261029_115303",
+   "doc": "D12",
+   "conf": 0.8504,
+   "gate_passed": false,
+   "n_gt": 1,
+   "error": null,
+   "generate_ms": 24735,
+   "load_ms": 728,
+   "rss_delta_kb": 280696
+  },
+  {
+   "matched": [],
+   "missed": [
+    "Azithromycin"
+   ],
+   "fabricated": [],
+   "benign_combo_split": [],
+   "unsafe_fabricated": [],
+   "dosing_errors": [],
+   "capture_id": "D13_c1_20261029_115436",
+   "doc": "D13",
+   "conf": 0.9002,
+   "gate_passed": true,
+   "n_gt": 1,
+   "error": null,
+   "generate_ms": 14230,
+   "load_ms": 700,
+   "rss_delta_kb": 278564
+  },
+  {
+   "matched": [],
+   "missed": [
+    "Azithromycin"
+   ],
+   "fabricated": [],
+   "benign_combo_split": [],
+   "unsafe_fabricated": [],
+   "dosing_errors": [],
+   "capture_id": "D13_c2_20261029_115504",
+   "doc": "D13",
+   "conf": 0.9004,
+   "gate_passed": true,
+   "n_gt": 1,
+   "error": null,
+   "generate_ms": 14123,
+   "load_ms": 730,
+   "rss_delta_kb": 278540
+  },
+  {
+   "matched": [],
+   "missed": [
+    "Azithromycin"
+   ],
+   "fabricated": [],
+   "benign_combo_split": [],
+   "unsafe_fabricated": [],
+   "dosing_errors": [],
+   "capture_id": "D13_c3_20261029_115531",
+   "doc": "D13",
+   "conf": 0.8816,
+   "gate_passed": true,
+   "n_gt": 1,
+   "error": null,
+   "generate_ms": 14343,
+   "load_ms": 731,
+   "rss_delta_kb": 287792
+  },
+  {
+   "matched": [],
+   "missed": [
+    "Nitrofurantoin"
+   ],
+   "fabricated": [],
+   "benign_combo_split": [],
+   "unsafe_fabricated": [],
+   "dosing_errors": [],
+   "capture_id": "D14_c1_20261029_115742",
+   "doc": "D14",
+   "conf": 0.8718,
+   "gate_passed": true,
+   "n_gt": 1,
+   "error": null,
+   "generate_ms": 12229,
+   "load_ms": 729,
+   "rss_delta_kb": 278492
+  },
+  {
+   "matched": [],
+   "missed": [
+    "Nitrofurantoin"
+   ],
+   "fabricated": [],
+   "benign_combo_split": [],
+   "unsafe_fabricated": [],
+   "dosing_errors": [],
+   "capture_id": "D14_c2_20261029_115807",
+   "doc": "D14",
+   "conf": 0.8866,
+   "gate_passed": true,
+   "n_gt": 1,
+   "error": null,
+   "generate_ms": 12991,
+   "load_ms": 733,
+   "rss_delta_kb": 276376
+  },
+  {
+   "matched": [],
+   "missed": [
+    "Nitrofurantoin"
+   ],
+   "fabricated": [],
+   "benign_combo_split": [],
+   "unsafe_fabricated": [],
+   "dosing_errors": [],
+   "capture_id": "D14_c3_20261029_115835",
+   "doc": "D14",
+   "conf": 0.8862,
+   "gate_passed": true,
+   "n_gt": 1,
+   "error": null,
+   "generate_ms": 12337,
+   "load_ms": 726,
+   "rss_delta_kb": 280660
+  },
+  {
+   "matched": [],
+   "missed": [
+    "Metformin",
+    "AVAS",
+    "Amlodipine"
+   ],
+   "fabricated": [],
+   "benign_combo_split": [],
+   "unsafe_fabricated": [],
+   "dosing_errors": [],
+   "capture_id": "D15_c1_20261029_120039",
+   "doc": "D15",
+   "conf": 0.8235,
+   "gate_passed": false,
+   "n_gt": 3,
+   "error": null,
+   "generate_ms": 12615,
+   "load_ms": 726,
+   "rss_delta_kb": 278416
+  },
+  {
+   "matched": [],
+   "missed": [
+    "Metformin",
+    "AVAS",
+    "Amlodipine"
+   ],
+   "fabricated": [],
+   "benign_combo_split": [],
+   "unsafe_fabricated": [],
+   "dosing_errors": [],
+   "capture_id": "D15_c2_20261029_120159",
+   "doc": "D15",
+   "conf": 0.8023,
+   "gate_passed": false,
+   "n_gt": 3,
+   "error": null,
+   "generate_ms": 14197,
+   "load_ms": 737,
+   "rss_delta_kb": 278520
+  },
+  {
+   "matched": [],
+   "missed": [
+    "Metformin",
+    "AVAS",
+    "Amlodipine"
+   ],
+   "fabricated": [],
+   "benign_combo_split": [],
+   "unsafe_fabricated": [],
+   "dosing_errors": [],
+   "capture_id": "D15_c3_20261029_120222",
+   "doc": "D15",
+   "conf": 0.8244,
+   "gate_passed": false,
+   "n_gt": 3,
+   "error": null,
+   "generate_ms": 13757,
+   "load_ms": 733,
+   "rss_delta_kb": 278752
+  }
+ ],
+ "captures": 49,
+ "gt": 76,
+ "matched": 13,
+ "fabricated": 3,
+ "unsafe": 1,
+ "benign": 2,
+ "dosing_errors": 1,
+ "recall": 0.17105263157894737,
+ "precision": 0.8125,
+ "f1": 0.28260869565217395,
+ "recall_wilson": [
+  0.10278019055272239,
+  0.27097874699013114
+ ],
+ "precision_wilson": [
+  0.5699111903802586,
+  0.9340840092857187
+ ],
+ "recall_boot": [
+  0.06349206349206349,
+  0.2875
+ ],
+ "precision_boot": [
+  0.6,
+  1.0
+ ],
+ "f1_boot": [
+  0.11764705882352941,
+  0.42696629213483145
+ ],
+ "gate_rate": 0.7346938775510204,
+ "gate_wilson": [
+  0.5973771102868921,
+  0.8378871786504258
+ ],
+ "gate_boot": [
+  0.5102040816326531,
+  0.9122807017543859
+ ],
+ "docs_with_any_match": 6
+}

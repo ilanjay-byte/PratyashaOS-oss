@@ -1,0 +1,20 @@
+{
+ "doc": "D03",
+ "capture": 2,
+ "build": "f1f56f0",
+ "time": "2026-10-29 11:26:39.707",
+ "condition": "clean",
+ "photo_device_file": "1793253399710_5886f124-b1b1-4cc7-b4a0-43745c3a9f77.jpg",
+ "doc_confidence": 0.91957736,
+ "gate_tau": 0.87,
+ "gate_passed": true,
+ "outcome": "extracted",
+ "gemma_raw": "[{\"name\": \"Sunrise FamiliC\", \"dose\": \"FAMiLy CLINCiC\", \"timesPerDay\": 1, \"durationDays\": 90}]",
+ "backstop_dropped": [
+  "Sunrise FamiliC"
+ ],
+ "proposed_count": 0,
+ "final_cards": [],
+ "gemma_attribution": "sequential",
+ "notes": []
+}

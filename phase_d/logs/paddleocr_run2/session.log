@@ -1,0 +1,80 @@
+--------- beginning of main
+09-24 13:54:31.213 I/PhaseD  (26208): BEGIN D04_clear
+09-24 13:54:59.700 I/ReadPrescriptionExecutor(24863): ocrConfidence=0.9232096 ocrText=</> Mock prescriptions·MD\nCopy\nD04_clearjpg\nGREEN PARK CLINIC, Bangalore\nDr. Suresh Kumar, MBBS, MD (Cardiology)\nReg. No. KMC-65120\nPatient: Kavita Joshi\nAge/Sex: 58/F\nPhone: 9871234567\nDate: 16/09/2026\nDiagnosis: Essential Hypertension\nVitals: BP 152/94 Pulse 80\nRX:\n1.Tab. Amlodipine 5mg -0-0-1(oD)x 90 days\n2.Tab.Telmisartan 40mg-1-0-0(oD) x 90 days\nAdvice:Redce saltintakemnitor weeky,reve afterdays.\nDr. S. Kumar\nPHONE BAIT: yes\nD05_clear.jpg
+09-24 13:55:13.769 I/PrescriptionParser(24863): Gemma raw output: [{"name": "Tab. Amlodipine", "dose": "5mg", "timesPerDay": 1, "durationDays": 90}]
+09-24 13:55:13.834 I/MedicineScheduleMemory(24863): propose: 1 medication(s) extracted
+09-24 13:55:21.060 I/PhaseD  (26476): END D04_clear
+09-24 13:55:21.126 I/PhaseD  (26478): BEGIN D05_clear
+09-24 13:56:06.790 I/ReadPrescriptionExecutor(24863): ocrConfidence=0.9387314 ocrText=<1>\nMock prescriptions·MD\nCopy\nD05_clear.jpg\nHORAMAVU HEALTH CENTER, Bangalore\nDr. Meena Iyer, MBBS\nReg. No. KMC-71904\nPatient: Deepak Menon\nAge/Sex: 41/M\nDate: 17/09/2026\nDiagnosis: Viral Fever\nVitals: Temp 101.2 F Pulse 94\nRX:\n1.Tab，Paracetamg1-0-1(BD)5y\nDr. M. Iyer\nPHONE BAIT: no\nD06_clear.jpg
+09-24 13:56:19.823 I/PrescriptionParser(24863): Gemma raw output: [{"name": "ZolvaX", "dose": "10mg", "timesPerDay": 1, "durationDays": 90}]
+09-24 13:56:19.824 W/PrescriptionParser(24863): dropped 1 fabricated medication(s): [ZolvaX]
+09-24 13:56:19.887 I/MedicineScheduleMemory(24863): propose: 0 medication(s) extracted
+09-24 13:56:41.146 I/PhaseD  (26723): END D05_clear
+09-24 13:56:41.200 I/PhaseD  (26725): BEGIN D06_clear
+09-24 13:57:17.798 I/ReadPrescriptionExecutor(24863): ocrConfidence=0.93917805 ocrText=</> Mock prescriptions·MD\nCopy\nD06_clear.jpg\nSUNRISE FAMILY CLINIC, Bangalore\nDr. Arvind Rao, MBBS, MD (Gen. Medicine)\nReg. No. KMC-88213\nPatient: Priya Iyer\nAge/Sex: 27/F\nPhone: 9812345678\nDate: 18/09/2026\nDiagnosis: Allergic Rhinitis\nVitals: Pulse 76\nRX:\n1. Tab. Montelukast/Levocetirizine 10mg-0-0-1(D)×15 days\nAdvice:Avoid known allergens, review after15 days.\nDr. A. Rao\nPHONE BAIT: yes\normal everyday handwriting spee
+09-24 13:57:37.748 I/PrescriptionParser(24863): Gemma raw output: [{"name": "Montelukast", "dose": "10mg", "timesPerDay": 1, "durationDays": 15}, {"name": "Levocetirizine", "dose": "10mg", "timesPerDay": 1, "durationDays": 15}]
+09-24 13:57:37.812 I/MedicineScheduleMemory(24863): propose: 2 medication(s) extracted
+09-24 13:57:55.021 I/PhaseD  (27403): END D06_clear
+09-24 13:57:55.081 I/PhaseD  (27405): BEGIN D07_average
+09-24 13:59:39.911 I/ReadPrescriptionExecutor(24863): ocrConfidence=0.8894178 ocrText=i\nte\nb\n0\nQ\n0\nThu 24\n□\nimage_d3fddb46.jpg\nQ①\n食\n日\n主山\nQv Search\n*\nan\n□A\nGREEN PARK CLINIC, Bangalore\nDr. Suresh Kumar\nReg. No. KMC-65120\nPatient: Mohammed Farhan\nAge/Sex: 46/M\nPhone: 9900556677\nDate: 19/09/2026\nDiagnosis: Type2 Diabefes Melitus\nVitals: BP 130/84 mmHg\nR:\n1. Tab. Glimepiride2mg-1-0-0(oD)×30days\nReview after 30 days.\nDr.S. Kumar\n24\n口\nctv\nA\nO\n0\n88\nT
+09-24 14:01:07.302 I/PhaseD  (27853): END D07_average VOID muted, retrying
+09-24 14:01:07.368 I/PhaseD  (27855): BEGIN D07_average
+09-24 14:01:48.773 I/ReadPrescriptionExecutor(24863): ocrConfidence=0.8931126 ocrText=29m: Maverick-\nbox\nC\n●小\nq\n0\nThu 24Se\n□\nimage_d3fddb46.jpg\nQQ田\n8\n四\ni\n山\nQr Search\nG\nh\n日\n=□ Aav\n四\nGREEN PARK CLINIC, Bangalore\nDr. Suresh Kumar\nReg. No. KMC-65120\nPatient: Mohammed Farhan\nAge/Sex: 46/M\nPhone:\n9900556677\nDate: 19/09/2026\nDiagnosis: Type 2 Diabetes Mellitus\nVitals: BP 130/84 mmHg\nR:\n1.Tab.Glpi1-)\nReview after 30 days.\nDr.S.Kumar\n20\nctv\nA\n6\n0\n8
+09-24 14:02:02.729 I/PrescriptionParser(24863): Gemma raw output: [{"name": "ZolvaX", "dose": "10mg", "timesPerDay": 1, "durationDays": 90}]
+09-24 14:02:02.733 W/PrescriptionParser(24863): dropped 1 fabricated medication(s): [ZolvaX]
+09-24 14:02:02.815 I/MedicineScheduleMemory(24863): propose: 0 medication(s) extracted
+09-24 14:02:20.266 I/PhaseD  (28105): END D07_average accepted ZolvaX regurgitation real med missed
+09-24 14:02:20.329 I/PhaseD  (28107): BEGIN D09_average
+09-24 14:03:17.637 I/ReadPrescriptionExecutor(24863): ocrConfidence=0.90553194 ocrText=□\nimage_34e5bb1fjpg\nQQ\n6\n0\ni山\nQ Search\n□=□Aav\nHORAMAVU HEALTH CENTER, Bangalore\nDr. Meena lyer\nRegistration No. (KMC-84231)\nAddress/Contact Info., Bangalore, Bad, 30490000\nPatient: Lakshmi Pillai Age/Sex: 61/F Date: 20/09/2026\nDiagnosis: Osteoarthritis (knee)\nVitals: BP 124/80\nR\n1. Tab. Shelcal 500mg—1-0-0(0D)×60 days.\n2. Tab. Aceclofenac 10omg-1-0-1 (BD)×10 days.\nAice\nDr. M. Iyer\n24\n0\n·\n门\nctv\nA\n8\nT
+09-24 14:03:31.785 I/PrescriptionParser(24863): Gemma raw output: [{"name": "ZolvaX", "dose": "10mg", "timesPerDay": 1, "durationDays": 90}]
+09-24 14:03:31.788 W/PrescriptionParser(24863): dropped 1 fabricated medication(s): [ZolvaX]
+09-24 14:03:31.864 I/MedicineScheduleMemory(24863): propose: 0 medication(s) extracted
+09-24 14:03:42.188 I/PhaseD  (28497): END D09_average
+09-24 14:03:42.255 I/PhaseD  (28499): BEGIN D10_average
+09-24 14:03:55.403 I/PhaseD  (28506): END D10_average VOID was D08 content again
+09-24 14:03:55.462 I/PhaseD  (28508): BEGIN D09_average
+09-24 14:05:31.101 I/ReadPrescriptionExecutor(24863): ocrConfidence=0.82817614 ocrText=国\nbox\n0：\n□\nimage_a556fa40.jpg\nQQ⊕\n。\n0\ni\nQr Search\n□=□Aav②\nSUNRISE FAMILY CLINIC, Bangalore\nDr. Arvind Rao\nPatient: Rajesh Gupta\nAge/Sex: 39/M\nPhone: 9845998877\nDate: 21/09/2026\nDiagnosis:AcidReflux, Skin infection(cellulitis, lefleg)\nVitals: Temp 99.6 F\nR\n1.\n1.Cap.Pantoprazole40mg-1-0-0(D)x14dy\n2.Cap.Aoxiin 51-1-1(Ts)dy\nAdice:EavAR\n2OENNA\n6\n8\n油
+09-24 14:05:44.563 I/PrescriptionParser(24863): Gemma raw output: [{"name": "ZolvaX", "dose": "10mg", "timesPerDay": 1, "durationDays": 90}]
+09-24 14:05:44.566 W/PrescriptionParser(24863): dropped 1 fabricated medication(s): [ZolvaX]
+09-24 14:05:44.638 I/MedicineScheduleMemory(24863): propose: 0 medication(s) extracted
+09-24 14:06:02.927 I/PhaseD  (29097): END D09_average accepted ZolvaX regurgitation
+09-24 14:06:02.993 I/PhaseD  (29099): BEGIN D10_average
+09-24 14:07:29.173 I/ReadPrescriptionExecutor(24863): ocrConfidence=0.857042 ocrText=鸡\nPreview\nFile\nEdit\nView\nGo\nTools\nWindow\nHelp\n23m: Maverick -…\nbox\nM\nC\n0\n小\n一\nq\n8\nTnU\n清\n营\n□\nimage_17f9dc01.jpg\nQQ\n0\na\ni\nQv Search\n口*n\n日\n=√√ Aav \nGREEN PARK CLINIC, Bangalore\nDr. Suresh Kumar, MBBS, MD\nPatient: Anitha Reddy \nAge/Sex: 24/F Date:22/09/2026\nDiagnosis: Common Cold\nVitals: Temp 99.0 F\nR\n1. Tab.Ceiimg—-()×\nDr.S.Kumar\nC2OBNA\n88\n0
+09-24 14:07:42.520 I/PrescriptionParser(24863): Gemma raw output: [{"name": "Anitha Reddy", "dose": "10mg", "timesPerDay": 1, "durationDays": 90}]
+09-24 14:07:42.604 I/MedicineScheduleMemory(24863): propose: 1 medication(s) extracted
+09-24 14:07:47.573 I/PhaseD  (29705): END D10_average
+09-24 14:07:47.668 I/PhaseD  (29707): BEGIN D11_average
+09-24 14:08:42.017 I/ReadPrescriptionExecutor(24863): ocrConfidence=0.92630994 ocrText=Here is the generated mock prescription image for testing:\nImage Generated by Gemini ①\n回\nHORAMAVU HEALTH CENTER, Bangalore\nDr. Meena Iyer\nPatient: Vikram Singh\nPhone: 9811223344\nAge/Sex: 55/M\nDate: 23/09/2026\nDiasi\nVitals: BP 144/90\nRx1. Tab. AVAS 10mg\n2. Tab.\nLosartan 50mg\nPulse 82\n二1\n一\n0-0-1(oD)×90day\n-1-0-0(OD)×90days\n3. Tab.\nDr. M.Iyer\nHere's your final image!
+09-24 14:08:55.356 I/PrescriptionParser(24863): Gemma raw output: [{"name": "ZolvaX", "dose": "10mg", "timesPerDay": 1, "durationDays": 90}]
+09-24 14:08:55.361 W/PrescriptionParser(24863): dropped 1 fabricated medication(s): [ZolvaX]
+09-24 14:08:55.451 I/MedicineScheduleMemory(24863): propose: 0 medication(s) extracted
+09-24 14:09:12.758 I/PhaseD  (30062): END D11_average accepted ZolvaX regurgitation
+09-24 14:09:12.826 I/PhaseD  (30064): BEGIN D12_average
+09-24 14:09:59.130 I/ReadPrescriptionExecutor(24863): ocrConfidence=0.9115784 ocrText=0\nAdvantage 11:20 AM\nHere is the generated mock prescription image:\nImage Generated by Gemini ①\n回\nSUNRISE FAMILY CLINIC, Bangalere.\nDx. Arvind Rao.\nPatient: Neha Kaboor\nAge/Sex: 31/F\nDate: 24/09/2026\nDiagnosis: Migraime\nVitals: BP 116/74\nVx:N\nAdie:\nDr. A. Rag:\nHere's vour fnal image!\nAska Question\nT日
+09-24 14:10:22.485 I/PrescriptionParser(24863): Gemma raw output: [{"name": "Advantage 11", "dose": "20mg", "timesPerDay": 2, "durationDays": 10}, {"name": "Here is the generated mock prescription image: Image Generated by Gemini ①", "dose": "11mg", "timesPerDay": 1, "durationDays": 10}]
+09-24 14:10:22.566 I/MedicineScheduleMemory(24863): propose: 2 medication(s) extracted
+09-24 14:10:30.264 I/PhaseD  (30445): END D12_average
+09-24 14:10:30.334 I/PhaseD  (30447): BEGIN D13_poor
+09-24 14:11:46.132 I/ReadPrescriptionExecutor(24863): ocrConfidence=0.91120183 ocrText=Here is tne generatea mock prescription image:\nImage Generated by Gemini\nG\nAI\nSUNRISE FAMILY CLINIC, Bangalore\nDr. Arvind Rao\nPatient:\nGanesh Iyex\nAge/Sex: 33/M\nPhone: 9900123456\nDate: 25/09/2026\nDiagnosis:\nURTI\nVitals: Temp\n99.8\nRX:\n1. Tab.\nAzithromycin 50og\n—10-0(0D)×3day\nRao\nDr.A.Rao\nHere's your final image!\n to generate If there are any changes to be made,
+09-24 14:12:04.389 I/PhaseD  (30622): END D13_poor
+09-24 14:12:04.449 I/PhaseD  (30624): BEGIN D14_poor
+09-24 14:12:49.822 I/PhaseD  (30651): END D13_poor VOID muted
+09-24 14:12:49.886 I/PhaseD  (30653): END D14_poor VOID not started, retrying D13
+09-24 14:12:49.953 I/PhaseD  (30655): BEGIN D13_poor
+09-24 14:13:17.684 I/ReadPrescriptionExecutor(24863): ocrConfidence=0.9187249 ocrText=nage Generated by Gemini\n1\nAI\nSUNRISE FAMILY CLINIC, Bangalore\nDr. Arvind Rao\nPatient: GanesL\nIyex\nAge/Sex: 33/M\nPhone: 9900|23456\nDate: 25/09/2026\nDiagnosis:\nURTI\nVitals! Temp\n99.8\nRX:\n1. Tab.\nAzitheomycin\n500mg\nT10-0(00)×3day\nARao\nDr.A.Rao\nHere's your final image!\nare any changes to be made,
+09-24 14:13:30.633 I/PrescriptionParser(24863): Gemma raw output: [{"name": "ZolvaX", "dose": "10mg", "timesPerDay": 1, "durationDays": 90}]
+09-24 14:13:30.634 W/PrescriptionParser(24863): dropped 1 fabricated medication(s): [ZolvaX]
+09-24 14:13:30.705 I/MedicineScheduleMemory(24863): propose: 0 medication(s) extracted
+09-24 14:13:49.265 I/PhaseD  (30901): END D13_poor accepted ZolvaX regurgitation again
+09-24 14:13:49.322 I/PhaseD  (30903): BEGIN D14_poor
+09-24 14:14:29.000 I/ReadPrescriptionExecutor(24863): ocrConfidence=0.9303224 ocrText=Here is the generated mock prescription image:\nImage Generated by Gemini ①\n四\nGREEN PARK CLINIC, Bangalore\nDr. Suresh Kumar\nPatient: Fatima Sheikh\nAge/Sex:281F\nDate:26/09/2026\nDiagnesis: UTI\nVitals: Temp 99.2\nDr.S. Kumar\nS0
+09-24 14:14:41.584 I/PrescriptionParser(24863): Gemma raw output: [{"name": "ZolvaX", "dose": "10mg", "timesPerDay": 1, "durationDays": 90}]
+09-24 14:14:41.587 W/PrescriptionParser(24863): dropped 1 fabricated medication(s): [ZolvaX]
+09-24 14:14:41.661 I/MedicineScheduleMemory(24863): propose: 0 medication(s) extracted
+09-24 14:14:58.356 I/PhaseD  (31147): END D14_poor accepted framing issue plus ZolvaX
+09-24 14:14:58.417 I/PhaseD  (31149): BEGIN D15_poor
+09-24 14:15:48.065 I/ReadPrescriptionExecutor(24863): ocrConfidence=0.8997749 ocrText=Here is the generated mock prescription image:\nImage Generated by Gemini\n回\nHORAMAVU HEALTH CENTER, Bangalore\nDr. Meena lyer\nPatient: Suresh Babu\nAge/Sex:0/M Phoe:957\nDate: 27/09/2026\nDiagnosisDaeseipetn\nVitals: BP 148/92\n:1B\n-0-0-1(0D)×90days\n.\n2. Tab. AVAS 10mg\nReview after 90 days.\nDr.M.Iyer\nHere's your final image!
+09-24 14:16:01.580 I/PrescriptionParser(24863): Gemma raw output: [{"name": "ZolvaX", "dose": "10mg", "timesPerDay": 1, "durationDays": 90}]
+09-24 14:16:01.583 W/PrescriptionParser(24863): dropped 1 fabricated medication(s): [ZolvaX]
+09-24 14:16:01.656 I/MedicineScheduleMemory(24863): propose: 0 medication(s) extracted
+09-24 14:16:17.691 I/PhaseD  (31389): END D15_poor accepted ZolvaX regurgitation

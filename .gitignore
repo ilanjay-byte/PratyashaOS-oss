@@ -1,0 +1,28 @@
+.DS_Store
+.claude/settings.local.json
+
+# Frozen-replay capture set: only the text parts are tracked (see phase_d/FROZEN_REPLAY_RESULTS.md).
+# Photos, PDFs, renders, the raw session logcat and the device database stay local.
+phase_d/frozen/**/*.jpg
+phase_d/frozen/**/*.png
+phase_d/frozen/**/*.pdf
+phase_d/frozen/e2_raw/*.log
+phase_d/frozen/e2_raw/agentos.db*
+
+# Python bytecode caches
+__pycache__/
+
+# OCR model experiment: downloaded candidate models
+phase_d/ocr_eval/models/
+
+# VLM screen: llama.cpp desktop build and downloaded models
+phase_d/vlm_eval/llama.cpp-b9995/
+phase_d/vlm_eval/models/
+
+# Release signing material and local config never go in the repo
+*.jks
+*.keystore
+keystore.properties
+local.properties
+# Spotify App Remote SDK: Spotify's binary, downloaded separately (see README)
+agentos-android/app/libs/spotify-app-remote-*.aar

@@ -1,0 +1,37 @@
+{
+ "doc": "D06",
+ "capture": 1,
+ "build": "f1f56f0",
+ "time": "2026-10-29 11:33:45.756",
+ "condition": "clean",
+ "photo_device_file": "1793253825774_22daa83f-8d28-46c4-98e7-f22c3b7f41e8.jpg",
+ "doc_confidence": 0.9566945,
+ "gate_tau": 0.87,
+ "gate_passed": true,
+ "outcome": "extracted",
+ "gemma_raw": "[{\"name\":\"Montelukast\",\"dose\":\"10mg\",\"timesPerDay\":1, \"durationDays\": 15}, {\"name\":\"Levocetirizine\",\"dose\":\"10mg\",\"timesPerDay\":1, \"durationDays\": 15}]",
+ "backstop_dropped": [],
+ "proposed_count": 2,
+ "final_cards": [
+  {
+   "params": {
+    "name": "Montelukast",
+    "dose": "10mg",
+    "timesPerDay": "1",
+    "durationDays": "15"
+   },
+   "status": "FIRED"
+  },
+  {
+   "params": {
+    "name": "Levocetirizine",
+    "dose": "10mg",
+    "timesPerDay": "1",
+    "durationDays": "15"
+   },
+   "status": "FIRED"
+  }
+ ],
+ "gemma_attribution": "ambiguous",
+ "notes": []
+}

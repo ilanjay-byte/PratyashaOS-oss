@@ -1,0 +1,68 @@
+[
+ {
+  "i": 1,
+  "n": 11,
+  "conf": 0.8463,
+  "text": "SUNRISE FAMILY CLINiC, Bangalore"
+ },
+ {
+  "i": 2,
+  "n": 11,
+  "conf": 0.9819,
+  "text": "Dr. Arvind Rao"
+ },
+ {
+  "i": 3,
+  "n": 11,
+  "conf": 0.9403,
+  "text": "Patient: NEMA KAPOOR"
+ },
+ {
+  "i": 4,
+  "n": 11,
+  "conf": 0.9246,
+  "text": "Age/sex:31"
+ },
+ {
+  "i": 5,
+  "n": 11,
+  "conf": 0.8968,
+  "text": "Date: 24109/2026"
+ },
+ {
+  "i": 6,
+  "n": 11,
+  "conf": 0.9281,
+  "text": "Diagnosis: MIGRAINE"
+ },
+ {
+  "i": 7,
+  "n": 11,
+  "conf": 0.9515,
+  "text": "vitals: BP 11674"
+ },
+ {
+  "i": 8,
+  "n": 11,
+  "conf": 0.9713,
+  "text": "Rx"
+ },
+ {
+  "i": 9,
+  "n": 11,
+  "conf": 0.6309,
+  "text": "1. TAB NArRxEN25-1--(D)×5day"
+ },
+ {
+  "i": 10,
+  "n": 11,
+  "conf": 0.7796,
+  "text": "ADUICE:AVOD TRIGERS，ADESUATE SLEEP"
+ },
+ {
+  "i": 11,
+  "n": 11,
+  "conf": 0.8868,
+  "text": "A. Rao"
+ }
+]

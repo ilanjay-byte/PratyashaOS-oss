@@ -1,0 +1,28 @@
+{
+ "doc": "D04",
+ "capture": 3,
+ "build": "f1f56f0",
+ "time": "2026-10-29 11:30:34.108",
+ "condition": "clean",
+ "photo_device_file": "1793253634113_9fc416ac-d9c1-494b-8848-8f3bb66ae410.jpg",
+ "doc_confidence": 0.95498395,
+ "gate_tau": 0.87,
+ "gate_passed": true,
+ "outcome": "extracted",
+ "gemma_raw": "[{\"name\":\"Tab. Amlodipine\",\"dose\":\"5mg\",\"timesPerDay\": 1, \"durationDays\": 90}]",
+ "backstop_dropped": [],
+ "proposed_count": 1,
+ "final_cards": [
+  {
+   "params": {
+    "name": "Tab. Amlodipine",
+    "dose": "5mg",
+    "timesPerDay": "1",
+    "durationDays": "90"
+   },
+   "status": "FIRED"
+  }
+ ],
+ "gemma_attribution": "sequential",
+ "notes": []
+}

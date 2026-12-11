@@ -1,0 +1,18 @@
+{
+ "load_s": 7.784528732299805,
+ "mem_available_before_kb": 3106424,
+ "mem_available_after_load_kb": 1464376,
+ "pid": "19015",
+ "after_load_rss_kb": 2137084,
+ "after_load_hwm_kb": 2425040,
+ "mem_available_end_kb": 974188,
+ "end_rss_kb": 1985980,
+ "end_hwm_kb": 2425040,
+ "run": "f34_dotprod_t4_h64",
+ "variant": "dotprod",
+ "set": "h64",
+ "threads": 4,
+ "n": 106,
+ "wall_median_s": 7.511117935180664,
+ "wall_total_s": 882.7296886444092
+}

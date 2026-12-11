@@ -1,0 +1,31 @@
+--------- beginning of main
+09-24 13:15:07.850 I/ReadPrescriptionExecutor(21701): ocrConfidence=0.0 ocrText=
+09-24 13:15:12.590 I/PiperSpeaker(21701): Generated 90368 samples @ 16000Hz for: "Couldn't read that clearly enough to find any medications — try a well-lit, in-focus photo"
+09-24 13:15:33.121 I/ReadPrescriptionExecutor(21701): ocrConfidence=0.78575224 ocrText=Patient none:ILAN\nPone :9811223344\nDiaguosis :Hypertensio,Type2\nDialles\nVitals° BP 144/90\nPULSE:82\n1. Tab AvAS 10mg-O-0-1(oD)x90d\n2. Talb metbomin Boomg-1-0-1 (BD)\n× 90 days\n3.Tal- 2osantan 50mg-1-o-1(o0)\n× 90 days\nDn. m.tye
+09-24 13:15:41.801 I/PiperSpeaker(21701): Generated 569572 samples @ 16000Hz for: "Scanned prescription — check Suggestions for reminders to set up. Patient none:ILAN
+09-24 13:15:41.801 I/PiperSpeaker(21701): Pone :9811223344
+09-24 13:15:41.801 I/PiperSpeaker(21701): Diaguosis :Hypertensio,Type2
+09-24 13:15:41.801 I/PiperSpeaker(21701): Dialles
+09-24 13:15:41.801 I/PiperSpeaker(21701): Vitals° BP 144/90
+09-24 13:15:41.801 I/PiperSpeaker(21701): PULSE:82
+09-24 13:15:41.801 I/PiperSpeaker(21701): 1. Tab AvAS 10mg-O-0-1(oD)x90d
+09-24 13:15:41.801 I/PiperSpeaker(21701): 2. Talb metbomin Boomg-1-0-1 (BD)
+09-24 13:15:41.801 I/PiperSpeaker(21701): × 90 days
+09-24 13:15:41.801 I/PiperSpeaker(21701): 3.Tal- 2osantan 50mg-1-o-1(o0)
+09-24 13:15:41.801 I/PiperSpeaker(21701): × 90 days
+09-24 13:15:41.801 I/PiperSpeaker(21701): Dn. m.tye"
+09-24 13:17:54.312 I/ReadPrescriptionExecutor(21701): ocrConfidence=0.7704473 ocrText=Patient nane:SLAN\nPAon :9811223344\nDiagosis:Hypertensio,Type2\nDiaLoele\nVitals° BP 144/90. PuSE:82\n1。 Tab AvAS 10mg-O-0-1(oD)×90d\n2. Tal- metfomin Boomg-1-0-1(BD)\nx 90 days\n3.Tab- 2osantan 50mg-1-0-1(o)\n×90 days\nDn. m.yen
+09-24 13:18:17.437 I/PrescriptionParser(21701): Gemma raw output: [{"name": "SLAN", "dose": "9811223344", "timesPerDay": 1, "durationDays": 90}, {"name": "PAon", "dose": "9811223344", "timesPerDay": 1, "durationDays": 90}]
+09-24 13:18:17.441 W/PrescriptionParser(21701): dropped 2 fabricated medication(s): [SLAN, PAon]
+09-24 13:18:17.506 I/MedicineScheduleMemory(21701): propose: 0 medication(s) extracted
+09-24 13:18:26.426 I/PiperSpeaker(21701): Generated 591292 samples @ 16000Hz for: "Scanned prescription — check Suggestions for reminders to set up. Patient nane:SLAN
+09-24 13:18:26.426 I/PiperSpeaker(21701): PAon :9811223344
+09-24 13:18:26.426 I/PiperSpeaker(21701): Diagosis:Hypertensio,Type2
+09-24 13:18:26.426 I/PiperSpeaker(21701): DiaLoele
+09-24 13:18:26.426 I/PiperSpeaker(21701): Vitals° BP 144/90. PuSE:82
+09-24 13:18:26.426 I/PiperSpeaker(21701): 1。 Tab AvAS 10mg-O-0-1(oD)×90d
+09-24 13:18:26.426 I/PiperSpeaker(21701): 2. Tal- metfomin Boomg-1-0-1(BD)
+09-24 13:18:26.426 I/PiperSpeaker(21701): x 90 days
+09-24 13:18:26.426 I/PiperSpeaker(21701): 3.Tab- 2osantan 50mg-1-0-1(o)
+09-24 13:18:26.426 I/PiperSpeaker(21701): ×90 days
+09-24 13:18:26.426 I/PiperSpeaker(21701): Dn. m.yen"

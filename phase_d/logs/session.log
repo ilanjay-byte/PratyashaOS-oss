@@ -1,0 +1,166 @@
+--------- beginning of main
+09-24 10:07:14.839 I/PhaseD  (25518): BEGIN D01_clear
+09-24 10:07:54.187 I/PhaseD  (25692): END D01_clear
+09-24 10:07:54.246 I/PhaseD  (25694): BEGIN D02_clear
+09-24 10:11:47.381 I/PhaseD  (26201): END D02_clear VOID wrong tool triggered
+09-24 10:12:37.053 I/ReadPrescriptionExecutor(24996): ocrConfidence=0.36 ocrText=3 £3 1 c mn : i\n| + YHIR Cf | =z\nFE @izs 5 |\n»S | g |\n5 Bk | | E @ o 8\n§@ i] | = Sg ¢\nPt il | Ee: E. :l if\nFER mig I: 3: 2\n— 158 | x [Ze $2 .Z 3\nEE —-— EEL E PSs 252 5 Ei PF\n| 212% | I Psi 12° 3; da §
+09-24 10:12:37.070 I/MedicineScheduleMemory(24996): proposeFromOcrText: OCR confidence 0.36 below threshold 0.55, not attempting extraction
+09-24 10:12:57.165 I/PhaseD  (26448): BEGIN D01_clear
+09-24 10:15:54.873 I/PhaseD  (27011): END D01_clear VOID wrong tool again
+09-24 10:18:22.142 I/PhaseD  (27080): BEGIN D01_clear
+09-24 10:25:35.611 I/ReadPrescriptionExecutor(24996): ocrConfidence=0.71 ocrText=Dr. Arvind Rao, MBBS, MD (Gen. Medicine) | | fF\nvitals: 8° 138/86 Pulse 78 Te ne a fs\nORAMAVU HEALTH CENTER a
+09-24 10:25:47.833 I/PrescriptionParser(24996): Gemma raw output: [{"name": "AVAS", "dose": "10mg", "timesPerDay": 1, "durationDays": 90}]
+09-24 10:25:47.835 W/PrescriptionParser(24996): dropped 1 fabricated medication(s): [AVAS]
+09-24 10:25:47.835 I/MedicineScheduleMemory(24996): propose: 0 medication(s) extracted
+09-24 10:26:20.191 I/PhaseD  (27658): END D01_clear VOID framing missed Rx lines
+09-24 10:26:56.832 I/ReadPrescriptionExecutor(24996): ocrConfidence=0.53 ocrText=i ) : type/print these, Write in your neatest, mos deliberate | N1\n| Reg. LS KNC-88213 | he i bi il i : ! : I 4 i “ | 4\n) Date: 12/09/2026 i i i”\n2. Tab. Atorvastatin omg - 0-0-1 (0D) x 90 days aa\nHORAMAVU HEALTH CENTER, Bangalore 1% : $s\n‘Reg. No. KMC-71904 a
+09-24 10:26:56.842 I/MedicineScheduleMemory(24996): proposeFromOcrText: OCR confidence 0.53 below threshold 0.55, not attempting extraction
+09-24 10:27:45.274 I/ReadPrescriptionExecutor(24996): ocrConfidence=0.54 ocrText=Sh RAR LPR PTR THESE, OF WHE In your neatest, most deliberate\nhand)\nor. Arvind Rao, MBBS, MD (cen. Medicine)\nPatient: Ramesh Sharma hers EY |\nType 2 ier : ; o |\nfe eltt ian . |\nRx: Dl, |\ntram\n”
+09-24 10:27:45.285 I/MedicineScheduleMemory(24996): proposeFromOcrText: OCR confidence 0.54 below threshold 0.55, not attempting extraction
+09-24 10:30:02.300 I/ReadPrescriptionExecutor(24996): ocrConfidence=0.39 ocrText=BE & © Sd\nTt 0 : 2\n3 BB & &\na 1 & I~] z\nrr TT. © 3 ge S\n1 == £ S 3 2. Le\nEF 2 = Q A 0 © 3\nE 3 = = a > © S <\nf 3 EF : 9 owt ~~ oi © a\n_ . : ® QL oN Lg = BS\nE 1 2 o ot | [73 [o] a\n3 © = 2 ZT < x ~ put\ni : I En L > eS =\naa §" ES) ke) [=} 8) = ~ © nS ©\ni e OE & ~ al [5 » On a —\ni 8 S Q ko Bo > oo =\n3 3 3 ~ «@ 2 < ££ 2 — 5)\ni 3 1 IS) Q Lu LE - © gS\nwn } @ S pees = ey] o\noo — ~~ (3) [cl c] -\n, S a © © $= [\n: 8 N = © [3\ni 1 2 oS a [== 2 oO ; 2 >\n2 i — ¥ vo 0 a © ~\n] = ya S [0 = ] Qo = E\n; % i oO £ ( 3S o\nI Bl Pe —% EE\nEz By I Ser dl ©“ om ~N © cm CS\n: 3 Ay a [= © oN ™® 0 [= EE «©\nE § 3 < ~ © ENT [ENG E o ap\n: 2 bf Ss >= 0 c0 on N © Q te > ha\n: iF : od i ey 0 «+ N > o> » Q\nf : = = Hx Oo E oo - “ iL >\n: Er | &n 2 yo] =) = = T WV Oo +O) = =) 20\n: a 5 Oo a zo © x ¥ © tn © & 5) [a a\nBR = Tr = °°: 25 SF 24 ZEN\no 2 WS Fo) - or aa 8\n: § 5 Ax S IT es ee Ee 2» rope © | 3\n: : - 2 —_~ = =H << OO = CS © o ea) -\n] : ] o x © 9 & 7 gl a © = id Z. Q\n; ; & o c 1 Z £ O = © + = > '\n- = $e 8 I~ Seno © £ © = x a ae 2 a\n% > s ~ ==E= (=) (ZR =-S a a a oe xr « N < Lin) [=]\n= 8 & he A a\n3 2] fe) Aa a\n| A\n5\n-) | 2\n3\nms Ry\nv\n-
+09-24 10:30:02.313 I/MedicineScheduleMemory(24996): proposeFromOcrText: OCR confidence 0.39 below threshold 0.55, not attempting extraction
+09-24 10:30:43.225 I/ReadPrescriptionExecutor(24996): ocrConfidence=0.86 ocrText=~~ 2 VIOCK prescriptions - MD\n& Copy . 2\nTIER 1 — CLEAR (type/print these, or write in your neatest, most deliberate\nhand)\nDO1_clear.jpg\nSUNRISE FAMILY CLINIC, Bangalore\n3 Dr. Arvind Rao, MBBS, MD (Gen. Medicine)\nReg. No. KMC-88213\nPatient: Ramesh Sharma Age/Sex: 52/M\nPhone: 9845112233\nDate: 12/09/2026\nDiagnosis: Type 2 Diabetes Mellitus, Hyperlipidemia\nVitals: BP 138/86 Pulse 78 Temp 98.4 F\n| Rx:\n1. Tab. Metformin 500mg — 1-0-1 (BD) x 90 days\n2. Tab. Atorvastatin 10mg — 0-0-1 (0D) x 90 days\n«|»\nAdvice: Low sugar/fat diet, review after 90 days.\nDr. A. Rao\nPHONE BAIT: yes\nDO02_clear.jpg\nHABAMAVII HEALTH CENTER. Bangalore
+09-24 10:31:07.243 I/PrescriptionParser(24996): Gemma raw output: [{"name": "Metformin", "dose": "500mg", "timesPerDay": 1, "durationDays": 7}, {"name": "Atorvastatin", "dose": "10mg", "timesPerDay": 1, "durationDays": 90}]
+09-24 10:31:07.246 I/MedicineScheduleMemory(24996): propose: 2 medication(s) extracted
+09-24 10:31:41.647 I/PhaseD  (28750): BEGIN D02_clear
+09-24 10:34:33.933 I/PhaseD  (29231): END D02_clear
+09-24 10:34:34.006 I/PhaseD  (29233): BEGIN D03_clear
+09-24 10:34:53.140 I/PhaseD  (29313): END D03_clear VOID not started, still on D02 retry
+09-24 10:35:22.977 I/ReadPrescriptionExecutor(24996): ocrConfidence=0.73 ocrText=Dr. A. Rao\nPHONE BAIT: yes I\nAl\nDO02_clear.jpg I HHA\nHORAMAVU HEALTH CENTER, Bangalore HH\nDr. Meena Iyer, MBBS iii HH\nReg. No. KMC-71904 Hn Hn\na .\nPatient: Sunita ver | ge/sex: 34/F\nDate: 14/09/2026 Hl |\nDiagnosis: Acute centaial| Hit\nVitals: BP 118/76 Pulse|s2 ||| ||\nRx:\n1. Cap. Pantoprazole 46mg — 1-0-0 (0D) x 14 days\nAdvice: Avoid spicy food, review if symptoms persist.\nDr. M. Iyer\nPHONE BAIT: no k\nDO3_clear.jpg
+09-24 10:35:44.856 I/PrescriptionParser(24996): Gemma raw output: [{"name": "Cap. Pantoprazole", "dose": "46mg", "timesPerDay": 1, "durationDays": 14}, {"name": "Pantoprazole", "dose": "46mg", "timesPerDay": 1, "durationDays": 14}]
+09-24 10:35:44.857 I/MedicineScheduleMemory(24996): propose: 2 medication(s) extracted
+09-24 10:35:57.470 I/PhaseD  (29919): BEGIN D02_clear
+09-24 10:36:47.949 I/PhaseD  (30078): END D02_clear stray marker closed
+09-24 10:36:48.014 I/PhaseD  (30080): BEGIN D03_clear
+09-24 10:37:24.174 I/ReadPrescriptionExecutor(24996): ocrConfidence=0.88 ocrText=PHONE BAIT: no\nDO3_clear.jpg\nSUNRISE FAMILY CLINIC, Bangalore\nDr. Arvind Rao, MBBS, MD (Gen. Medicine)\nReg. No. KMC-88213\nPatient: Arjun Nair Age/Sex: 29/M\nDate: 15/09/2026\nDiagnosis: Upper Respiratory Tract Infection\nBWitals: Temp 99.1 F Pulse 88\nRX:\n1. Tab. Azithromycin 500mg — 1-0-0 (0D) x 3 days\n2. Tab. Cetirizine 10mg — 0-0-1 (0D) x 5S days\nAdvice: Steam inhalation, plenty of fluids.\nDr. A. Rao\nPHONE BAIT: no\nDO04_clear.jpg k
+09-24 10:37:47.641 I/PrescriptionParser(24996): Gemma raw output: [{"name": "Tab. Azithromycin", "dose": "500mg", "timesPerDay": 1, "durationDays": 3}, {"name": "Cetirizine", "dose": "10mg", "timesPerDay": 1, "durationDays": 5}]
+09-24 10:37:47.644 I/MedicineScheduleMemory(24996): propose: 2 medication(s) extracted
+09-24 10:38:03.747 I/PhaseD  (32116): END D03_clear
+09-24 10:38:03.813 I/PhaseD  (32118): BEGIN D04_clear
+09-24 10:38:58.252 I/ReadPrescriptionExecutor(24996): ocrConfidence=0.76 ocrText=©\n0 + §\n[1] 127.0.0.1:8020/7id=16¢60-aecbc18e105 26 d1-tvwHvy UjhdiJK Tia\n© </> Mock prescriptions - MD\n3 : €& Copy v 2 x\nDO04_clear.jpg\n\nGREEN PARK CLINIC, Bangalore m}} ©\nDr. Suresh Kumar, MBBS, MD (Cardiology)\nReg. No. KMC-65120\nPatient: Kavita Joshi Age/Sex: 58/F\nPhone: 9871234567\nDate: 16/09/2026\nDiagnosis: Essential Hypertension\nVitals: BP 152/94 Pulse 80\n\n: Rx: |\n1. Tab. Amlodipine 5mg —]0-0-1 (0D) x 90 days\n\n2. Tab. Telmisartan 40mg — 1-0-0 (0D) x 90 days\nAdvice: Reduce salt intake, monitor BP weekly, review after 90 days.\nDr. S. Kumar\n\nPHONE BAIT: yes\n\nDOS5_clear.jpg\nUADAMAII UCAI TU C~CNTCECD Ranaalara
+09-24 10:39:21.569 I/PrescriptionParser(24996): Gemma raw output: [{"name": "Tab. Amlodipine", "dose": "5mg", "timesPerDay": 3, "durationDays": 10}, {"name": "Telmisartan", "dose": "40mg", "timesPerDay": 1, "durationDays": 90}]
+09-24 10:39:21.572 I/MedicineScheduleMemory(24996): propose: 2 medication(s) extracted
+09-24 10:39:35.652 I/PhaseD  ( 4781): END D04_clear
+09-24 10:39:35.708 I/PhaseD  ( 4783): BEGIN D05_clear
+09-24 10:40:42.536 I/ReadPrescriptionExecutor(24996): ocrConfidence=0.77 ocrText=wv OO +E\n[1] 127.0.0.1:8020/7id=16c60-aechc18e10526d1-tvwHvyUjhe JKTlu\n© </> Mock prescriptions - MD\n& Copy wb 2A\nDOS_clear.jpg\nHORAMAVU HEALTH CENTER, Bangalore\nDr. Meena Iyer, MBBS\nReg. No. KMC-71904\nPatient: Deepak Menon Age/Sex: 41/M\nDate: 17/09/2026\nDiagnosis: Viral Fever :\nVitals: Temp 101.2 F Pulse 94 li\nRx:\n1. Tab. Paracetamol 650mg — 1-0-1 (BD) x 5 days\nAdvice: Rest, hydration, review if fever persists beyond 3 days.\nDr. M. Iyer\nPHONE BAIT: no\nDO06_clear.jpg\nama viv ML TMTE, Ranagalare
+09-24 10:41:01.601 I/PhaseD  ( 6878): END D05_clear
+09-24 10:41:01.670 I/PhaseD  ( 6883): BEGIN D06_clear
+09-24 10:41:08.533 E/PrescriptionParser(24996): Prescription parsing failed, proposing nothing
+09-24 10:41:08.533 E/PrescriptionParser(24996): kotlinx.coroutines.JobCancellationException: StandaloneCoroutine was cancelled; job=StandaloneCoroutine{Cancelling}@91c387
+09-24 10:41:08.533 I/MedicineScheduleMemory(24996): propose: 0 medication(s) extracted
+09-24 10:41:23.322 I/PhaseD  ( 7289): END D06_clear VOID not started, retrying D05
+09-24 10:41:23.398 I/PhaseD  ( 7291): BEGIN D05_clear
+09-24 10:42:19.077 I/ReadPrescriptionExecutor(24996): ocrConfidence=0.74 ocrText==> Nydration iew i ‘\n1 Tview if fever persists beyond days.\nDr. M. Iyer\nPHONE BAIT: no\n| DO06_clear.jpg\nSUNRISE FAMILY CLINIC, Bangalore\nDr. Arvind Rao, MBBS, MD (Gen. Medicine)\nReg. No. KMC-88213 | A\nPatient: Priya Iyer fi : Age/Sex: 27/F\nPhone: 9812345678 FEL\nDate: 18/09/2026 i ;\nDiagnosis: Allergic Rhinitis a\nVitals: Pulse 76 Bribie\n: Rx: 3\n1. Tab. Montelukast/Levocetirizine 10mg = 0-0-1 (0D) x 15 days :\nice: i allergens, review after 15 days.\nAdvice: Avoid known g ) hal\nPHONE BAIT: yes\nopt d\nhandwriting speé\nnormal, everyday\n3 TIER 2 — AVERAGE (write by hand at s\n3 en D4 i is
+09-24 10:42:43.320 I/PrescriptionParser(24996): Gemma raw output: [{"name": "Montelukast", "dose": "0-0-1 (0D)", "timesPerDay": 1, "durationDays": 15}, {"name": "Levocetirizine", "dose": "10mg", "timesPerDay": 1, "durationDays": 15}]
+09-24 10:42:43.321 I/MedicineScheduleMemory(24996): propose: 2 medication(s) extracted
+09-24 10:43:19.592 I/PhaseD  ( 9505): END D05_clear VOID captured D06 content instead
+09-24 10:44:03.262 I/ReadPrescriptionExecutor(24996): ocrConfidence=0.87 ocrText=& Copy\nPHONE BAIT: yes\nDOS _clear.jpg\nHORAMAVU HEALTH CENTER, Bangalore Q\nDr. Meena Iyer, MBBS\nReg. No. KMC-71904\nPatient: Deepak Menon Age/Sex: 41/M\nDate: 17/09/2026\nDiagnosis: Viral Fever\n. Vitals: Temp 101.2 F Pulse 94\nRx:\n1. Tab. Paracetamol 650mg — 1-0-1 (BD) x 5 days\n: 3\nAdvice: Rest, hydration, review if fever persists beyond 3 days.\nDr. M. Iyer\nPHONE BAIT: no\nDO6_clear.jpg\nSUNRISE FAMILY CLINIC, Bangalore
+09-24 10:44:17.441 I/PrescriptionParser(24996): Gemma raw output: [{"name": "AVAS", "dose": "10mg", "timesPerDay": 1, "durationDays": 90}]
+09-24 10:44:17.441 W/PrescriptionParser(24996): dropped 1 fabricated medication(s): [AVAS]
+09-24 10:44:17.442 I/MedicineScheduleMemory(24996): propose: 0 medication(s) extracted
+09-24 10:44:40.090 I/PhaseD  (10856): BEGIN D05_clear
+09-24 10:45:25.988 I/PhaseD  (10874): END D05_clear accepted AVAS fabrication real med missed
+09-24 10:45:26.052 I/PhaseD  (10876): BEGIN D07_average
+09-24 10:47:25.257 I/ReadPrescriptionExecutor(24996): ocrConfidence=0.4 ocrText=dal\n+ everyday handwritin\nHere's your gi\n(i iy ene . — | il\n| vial | 9 erated Image. |\nEe A. or sures ARK CLINIC ~~ i\n5) I ! wa I iy wn il IR ul A pen nee Tenn on oss amsaszre or |\nah Jil 0 I | Patient: bie I T . I i Il | J Hen EE — Be\naa S| | Phone: sscosacers 1foojzore EEE es |\nit : & Diagnosis: sip oo\n- CEE\n= / instructions: Take before bruakiast KE\nLL 1 Devito offer. 30 dap | \\nTa Ne en relic tevetydaX handwritte
+09-24 10:47:25.275 I/MedicineScheduleMemory(24996): proposeFromOcrText: OCR confidence 0.4 below threshold 0.55, not attempting extraction
+09-24 10:48:02.575 I/ReadPrescriptionExecutor(24996): ocrConfidence=0.42 ocrText=4 - - = -\nHere's your generated image.\n“w ny i = Dr. Suresh Kumar, uses wo a —\nDisgrosie: Type 2 Diabetes Mellitus\n: ’ Le\nwe Vitals Bo 130/84 mmHg\nBY |  Glicpioide omg 1-00 (oD)\n| / i il il | fa - q : . — x 20 dogs | — :\nSe ii Gu Sl\nfo gan oi _
+09-24 10:48:02.588 I/MedicineScheduleMemory(24996): proposeFromOcrText: OCR confidence 0.42 below threshold 0.55, not attempting extraction
+09-24 10:49:04.218 I/ReadPrescriptionExecutor(24996): ocrConfidence=0.46 ocrText=mp GREEN PARK CLINIC [HR | al\nA ; Dr. Suresh Kumar, vess, vo TY _\n/ Patient: Mohammed Fasthan \ =\nFe 5 Age/Sex: 46 [ M Date: 19/03/2026 8\n§ Phone: 99005566#% Eee I~\n: Diagnosis: Type 2 Diabetes Mellikus | : : Gd\na itals: BP 120/84 mmH T= ; ~ A\nhb ps i = | == = 5 ”\nae ta 1. Tab. Glimepinide 2m3 x 30 dot EEE\nTet I | Instructions: Take fens Ee fab\n- : y wo = 3 veg we x. 8 A ©
+09-24 10:49:04.230 I/MedicineScheduleMemory(24996): proposeFromOcrText: OCR confidence 0.46 below threshold 0.55, not attempting extraction
+09-24 10:49:41.459 I/ReadPrescriptionExecutor(24996): ocrConfidence=0.44 ocrText=Nm. a — " ki\nEE } GREEN PARK CLINIC SC NN\n4 ] Dr. Suresh Kumar, vess, Mo ] N a.\n\n; (Reg. No. KMC-65120)  * » -\n— Me £2 Patient: Mohammed Fasdan oe\nof  — ES =  Age/Sex: 46 [M Date: 19[09[2026 8 :\n\n@ Phone: 9900556677 le Te Ta\nK-— | Diagnosis: Type 2 Diobetes Mellitus 5% =\nle Vitals: BP 130/84 mmHg C= aa\nEK -— i — 1-0-ONOD TE\n\ny pe = : breakhost Soe ee\n\nAg Instructions: Take before =\nfa Reviews offer =
+09-24 10:49:41.468 I/MedicineScheduleMemory(24996): proposeFromOcrText: OCR confidence 0.44 below threshold 0.55, not attempting extraction
+09-24 10:49:49.388 I/PhaseD  (12555): END D07_average
+09-24 10:49:49.463 I/PhaseD  (12557): BEGIN D08_average
+09-24 10:53:46.082 I/ReadPrescriptionExecutor(24996): ocrConfidence=0.39 ocrText=a  - 3 > as lo:\n: 1 oS I° Ss 7] >\n= hie. o = oo © g ro\n: § © ie w= > =\nls 0 SS 2 SS 7 0 Aa\nds 2 > TT S @\n: 3 ] Oo “+ |\nNa fxs ii = |\nRR XR | ; £22 Eo S @\ni XR wes [23S | co E | he\n§ =F NI O 8k<s5 os £ re |\n5 ; 4 8 =S= © E © 3 | |\ni E BB og wes = 5 o — <Y ia\nE ] Fos (2% G— {\n: = i le x 8 S oo S 1S) ry |\niE XK d = 2 EE Ss 9 So Lal\n3 rT B > @ 7} ss) 2\n= 3 g E 3 | : <L 3 x (@) a wv) <TC z. | 3\n1% ; = i\n3 i 3 © pa ae ~ oN\n7 nil o i am\ni go j iy\n8 c 3
+09-24 10:53:46.089 I/MedicineScheduleMemory(24996): proposeFromOcrText: OCR confidence 0.39 below threshold 0.55, not attempting extraction
+09-24 10:54:12.440 I/ReadPrescriptionExecutor(24996): ocrConfidence=0.62 ocrText=[- i Se oe B® ORB COT OU E Ewe\n] ©0@® [D+ image_34e5bbif.jpg a a a pr = Digg 0 ee 2 :\nTiwi 2 4 Gm 5. = Ev O- @Q- fav @\nte\nHORAMAVU HEALTH CENTER, Bangalore\nDr. Meena lyer\nRegistration No. (KMC-84231) ‘A\nI Address / Contact Info., Bangalore, Bad, 304 90000\n| Patient: Lakshmi Pillai Age/Sex: 61/F Date: 20/09/2026 of\n| Diagnosis: Osteoarthritis (knee) } _\nVitals: BP 124/80 Sy\n1. Tab. Shelcal 500mg — 1-0-0 (OD) x 60 days. =\n2. Tab. Aceclofenac 100mg — 1-0-1 (BD) x 10 days. 5\nAdvice: Light exercise, avoid stairs where possible. >\nDr. M. Iyer .\n4 ai EN a = TH ‘ a oe\n= f= ™ 5 ®) -n ew AO E; | a) @:k : Lg
+09-24 10:54:35.115 I/PrescriptionParser(24996): Gemma raw output: [{"name": "Amoxicillin", "dose": "500mg", "timesPerDay": 3, "durationDays": 10}, {"name": "Paracetamol", "dose": "650mg", "timesPerDay": 2, "durationDays": 5}]
+09-24 10:54:35.116 W/PrescriptionParser(24996): dropped 2 fabricated medication(s): [Amoxicillin, Paracetamol]
+09-24 10:54:35.116 I/MedicineScheduleMemory(24996): propose: 0 medication(s) extracted
+09-24 10:54:58.595 I/PhaseD  (14321): END D08_average accepted fewshot regurgitation
+09-24 10:54:58.652 I/PhaseD  (14323): BEGIN D09_average
+09-24 10:57:27.301 I/ReadPrescriptionExecutor(24996): ocrConfidence=0.61 ocrText=a ack pi ad a €@®O0Ftxw Ue v5as\n{ eo oO- image_a556fa40.jpg Qiaial ol. O = (0) 1 O 2 seen\nSUNRISE FAMILY CLINIC, Bangalore\nDr. Arvind Rao\nPatient: Rajesh Gupta Age/Sex: 39/M\n] Phone: ores Date: 21/09/2026\nDiagnosis: Acid Reflux, Skin infection (cellulitis, eft: eg)\nVitals : Temp 99:6 F\n% Cap. Pantopragole 40mg — 1-0-0 (OD) x I4 days\n2. Cap. Amoxicillin 500mg — 1-1-1 (TDS) x 7 days\nAdvice: Elevate Leg, review in 5 days Dr. f Rae\niiance: connie vg Tm\nCanomaNEmnms0@8 F000" °
+09-24 10:57:49.396 I/PrescriptionParser(24996): Gemma raw output: [{"name": "Amoxicillin", "dose": "500mg", "timesPerDay": 3, "durationDays": 10}, {"name": "Paracetamol", "dose": "650mg", "timesPerDay": 2, "durationDays": 5}]
+09-24 10:57:49.398 W/PrescriptionParser(24996): dropped 1 fabricated medication(s): [Paracetamol]
+09-24 10:57:49.398 I/MedicineScheduleMemory(24996): propose: 1 medication(s) extracted
+09-24 10:57:59.852 I/PhaseD  (16042): END D09_average
+09-24 10:57:59.918 I/PhaseD  (16046): BEGIN D10_average
+09-24 11:00:34.476 I/ReadPrescriptionExecutor(24996): ocrConfidence=0.57 ocrText=Preview Fle Et View Go Toos Window We pli La =\n®®® [DM image 17f9dcorjpg a a a - i i; ; a. wv a Thu 24 Sep 17:0¢\nBEESNGENNG- ® 9. = @ =- 0 0 a @\n\nGREEN PARK CLINIC, Bangalore\n\nDr. Suresh Kumar, MBBS, MD | ),\nPatient: Anitha Reddy Age/Sex: 24/F Date: 22/09/2026 =\nDiagnosis: Common Cold =~ Es\nVitals: Temp 99-0 F y.\n1. Tab. Cehinizine 1omg — 0-0-1 (0DX 5 days =\n: : “Da. S. Kumasi i\ngre mafEmnwa0@B8 PELOIDT OU
+09-24 11:02:02.349 I/PrescriptionParser(24996): Gemma raw output: [{"name": "Tab. Cehinizine 1omg — 0-0-1 (0DX 5 days =", "dose": "500mg", "timesPerDay": 3, "durationDays": 10}, {"name": "Gre mafEmnwa0@B8 PELOIDT OU", "dose": "9. = @ =- 0 0 a @}]} 100000000} 100000000} 100000000} 100000000} 100000000} 100000000} 100000000} 100000000} 100000000} 100000000} 100000000} 100000000} 100000000} 100000000} 100000000} 
+09-24 11:02:02.352 E/PrescriptionParser(24996): Prescription parsing failed, proposing nothing
+09-24 11:02:02.352 E/PrescriptionParser(24996): org.json.JSONException: Unterminated string at character 346 of [{"name": "Tab. Cehinizine 1omg — 0-0-1 (0DX 5 days =", "dose": "500mg", "timesPerDay": 3, "durationDays": 10}, {"name": "Gre mafEmnwa0@B8 PELOIDT OU", "dose": "9. = @ =- 0 0 a @}]} 100000000} 100000000} 100000000} 100000000} 100000000} 100000000} 100000000} 100000000} 100000000} 100000000} 100000000} 100000000} 100000000} 100000000} 100000000}
+09-24 11:02:02.352 E/PrescriptionParser(24996): 	at org.json.JSONTokener.syntaxError(JSONTokener.java:469)
+09-24 11:02:02.352 E/PrescriptionParser(24996): 	at org.json.JSONTokener.nextString(JSONTokener.java:239)
+09-24 11:02:02.352 E/PrescriptionParser(24996): 	at org.json.JSONTokener.nextValue(JSONTokener.java:111)
+09-24 11:02:02.352 E/PrescriptionParser(24996): 	at org.json.JSONTokener.readObject(JSONTokener.java:403)
+09-24 11:02:02.352 E/PrescriptionParser(24996): 	at org.json.JSONTokener.nextValue(JSONTokener.java:104)
+09-24 11:02:02.352 E/PrescriptionParser(24996): 	at org.json.JSONTokener.readArray(JSONTokener.java:449)
+09-24 11:02:02.352 E/PrescriptionParser(24996): 	at org.json.JSONTokener.nextValue(JSONTokener.java:107)
+09-24 11:02:02.352 E/PrescriptionParser(24996): 	at org.json.JSONArray.<init>(JSONArray.java:94)
+09-24 11:02:02.352 E/PrescriptionParser(24996): 	at org.json.JSONArray.<init>(JSONArray.java:110)
+09-24 11:02:02.352 E/PrescriptionParser(24996): 	at com.agentos.app.ai.PrescriptionParserKt.parsePrescriptionMedications(PrescriptionParser.kt:32)
+09-24 11:02:02.352 E/PrescriptionParser(24996): 	at com.agentos.app.ai.PrescriptionParser.parse(PrescriptionParser.kt:122)
+09-24 11:02:02.352 E/PrescriptionParser(24996): 	at com.agentos.app.ai.PrescriptionParser$parse$1.invokeSuspend(PrescriptionParser.kt:15)
+09-24 11:02:02.352 E/PrescriptionParser(24996): 	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+09-24 11:02:02.352 E/PrescriptionParser(24996): 	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+09-24 11:02:02.352 E/PrescriptionParser(24996): 	at androidx.compose.ui.platform.AndroidUiDispatcher.performTrampolineDispatch(AndroidUiDispatcher.android.kt:81)
+09-24 11:02:02.352 E/PrescriptionParser(24996): 	at androidx.compose.ui.platform.AndroidUiDispatcher.access$performTrampolineDispatch(AndroidUiDispatcher.android.kt:41)
+09-24 11:02:02.352 E/PrescriptionParser(24996): 	at androidx.compose.ui.platform.AndroidUiDispatcher$dispatchCallback$1.run(AndroidUiDispatcher.android.kt:57)
+09-24 11:02:02.352 E/PrescriptionParser(24996): 	at android.os.Handler.handleCallback(Handler.java:995)
+09-24 11:02:02.352 E/PrescriptionParser(24996): 	at android.os.Handler.dispatchMessage(Handler.java:103)
+09-24 11:02:02.352 E/PrescriptionParser(24996): 	at android.os.Looper.loopOnce(Looper.java:273)
+09-24 11:02:02.352 E/PrescriptionParser(24996): 	at android.os.Looper.loop(Looper.java:363)
+09-24 11:02:02.352 E/PrescriptionParser(24996): 	at android.app.ActivityThread.main(ActivityThread.java:10060)
+09-24 11:02:02.352 E/PrescriptionParser(24996): 	at java.lang.reflect.Method.invoke(Native Method)
+09-24 11:02:02.352 E/PrescriptionParser(24996): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:632)
+09-24 11:02:02.352 E/PrescriptionParser(24996): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:975)
+09-24 11:02:02.353 I/MedicineScheduleMemory(24996): propose: 0 medication(s) extracted
+09-24 11:03:46.410 I/PhaseD  (18546): END D10_average accepted JSON crash finding
+09-24 11:03:46.468 I/PhaseD  (18548): BEGIN D11_average
+09-24 11:04:15.901 I/ReadPrescriptionExecutor(24996): ocrConfidence=0.51 ocrText==D\nModel Location: Global (US EAST)\n= HORAMAVU HEALTH CENTER, Bangalore : :\nBN Patient: Viknam Singh ~ Age/Sex: 55[M EE\nBE pono: a8i2233u4 Date: 23/09/2026 EY\nIR Diagnosis: Hypertension, Type 2 Diabetes, Dyslipidemia fg\nBN \ifals: BP 144/90 Pulse 82  .\nBI Rx: 1 Tob AVAS Omg —— 0-0-1 (oD) x q0days IE\nEs 2. Tab: Metformin 500mg — 1-0-1 (8D) x90 days Rs\nEe 3. Tab. Losantan 50mg — 1-0-0 (OD) x focaé * Ig\n=F Dx M-Tyer EE\nHere's your final image!\n. s Be Ce vy chan gesitoiBelinades
+09-24 11:04:15.917 I/MedicineScheduleMemory(24996): proposeFromOcrText: OCR confidence 0.51 below threshold 0.55, not attempting extraction
+09-24 11:06:02.588 I/ReadPrescriptionExecutor(24996): ocrConfidence=0.3 ocrText=/ Vi\nA ” ~\nP ~~\n—\nph\ngE 7\n> ~\n-— =\n’ ’ —\n. - =\n: po\n) ~ = 3\n’ Er =\n- . . ¢\n. d rr\n- cd . me -\n. Nl ~\n° C--\n- »
+09-24 11:06:02.605 I/MedicineScheduleMemory(24996): proposeFromOcrText: OCR confidence 0.3 below threshold 0.55, not attempting extraction
+09-24 11:06:27.065 I/ReadPrescriptionExecutor(24996): ocrConfidence=0.37 ocrText=Semmes ore\n| 3 1 ois en\n| © 3 gS ES 2 \ J\n| a ° SR |\n| BL 8 of ot 2 =o\nGH: 1° 5 & Ké& % 2 Be\n| Ry 5 & 7 :\n| gos p\ngs 2\n: : gn :\nFX i] + ey\n<<\nSL. " = oT \ :\n. : 88S oa S > = N= :\nEoin I 3 ends\na EH 2 a g er 2 : br z 3 #3\nfigs 3 8 ® on cop Se >|\nTe Eats §E Hs oo = i\na STUER 8 2 = iB %\n38 EERE § 4 a 3 = 1.3 :\n| Frei vo =. DN I = SS :\n= TEIEE H 7 = | 88% 2\n} 1 Pre a Aly a 5 . “V HOY\nSHE 2 ar =\nE | Hr 3%: 3 FR ~ a == eo fy\n| SE ang — = oh ER\n» 2 2 oy 888\n| z CS gg\n § EE] S = Pp Yu\n: £ if Li SE\nTER BT def\n4 ol BET LE]\n| § wo)? 3 ne a -\n9 o ° EE\n2 RoE 2 3 EIS\n: 1 =I: af 2 2, 0 ws\n5 > 2D in, 7 RE\n[ an 7 2 E 2s = 283 :\n| 2% ? 2\n3 : EE Er\np g i
+09-24 11:06:27.077 I/MedicineScheduleMemory(24996): proposeFromOcrText: OCR confidence 0.37 below threshold 0.55, not attempting extraction
+09-24 11:17:05.181 I/ReadPrescriptionExecutor(24996): ocrConfidence=0.51 ocrText== Ty
+09-24 11:17:05.196 I/MedicineScheduleMemory(24996): proposeFromOcrText: OCR confidence 0.51 below threshold 0.55, not attempting extraction
+09-24 11:17:37.726 I/ReadPrescriptionExecutor(24996): ocrConfidence=0.31 ocrText== aasiE DOB iis ie tial 5 of i 5\n— Tae © coeovvo Herre Cree Se\n—————— Rl Pres a8N 22. 33 44 ] ; 2\n— ee alas © at ET :\n—e | 1 Tal AUAS 10mg — 0-0-1 (oD) 2904 | EEE\noT m ms -\-0- 8 5\n000°  x90day [EE
+09-24 11:17:37.741 I/MedicineScheduleMemory(24996): proposeFromOcrText: OCR confidence 0.31 below threshold 0.55, not attempting extraction
+09-24 11:19:17.832 I/ReadPrescriptionExecutor(24996): ocrConfidence=0.55 ocrText=Model Location: Global (US EAST)\n\nEe HORAMAVU HEALTH CENTER, Bangalore [SS\nDv. Meena Tyer =\n. = Patient : Vikram Singh i Age Sex: 55/M | =\nBN Phone: 9811223344 Date: 23/09/2026 = SE\nE : e Diagnosis . Hypertension » Type 2 Diabetes, Dyslipidemia : S aa\nBEN \/itols: BP 144/90 Pulse 82 _—\nBR Rc: 1 Tab. AVAS lomg —— 0-0-1 (0D) X ne : 2\na 2. Tab: Metfoymin (500ms = 1-0-1 (BD) x 90 i | ha\nae 3. Tab- Losartan Home *— 1-0-0 (OD) XH0 ¥ =\nE BN Advice: Diet contvol , review offer PE : = :\n\nHere's your final image!\naie ve generate. If there areanyichangesite be made,
+09-24 11:19:33.360 I/PrescriptionParser(24996): Gemma raw output: [{"name": "AVAS", "dose": "10mg", "timesPerDay": 1, "durationDays": 90}]
+09-24 11:19:33.362 I/MedicineScheduleMemory(24996): propose: 1 medication(s) extracted
+09-24 11:19:58.020 I/PhaseD  (24185): END D11_average accepted 1of3 extracted rest declined on garbled dose
+09-24 11:19:58.082 I/PhaseD  (24187): BEGIN D12_average
+09-24 11:21:57.205 I/ReadPrescriptionExecutor(24996): ocrConfidence=0.67 ocrText=Model Location: Global (US EAST)\nHere is the generated mock prescription image:\nImage Generated by Gemini © LA\n| SUNRISE FAMILY CLINIC, Bangalere.\n| Dy. Ayvind Kao -\n| . :\n| Patient : Neha Kaboow\nBRaefSex: 31/F | Dale: 24jcd{202\nvitals: BP 16/74 :\n| Rx: 1. Tab: Napvoxen 250mg — 1-0-1 (BDI X22\n|| Advice: Avoid triggers adequate sleep:\nHere's your final image!\n5 ie ta generate. If there are any changes to be made,
+09-24 11:22:17.315 I/PrescriptionParser(24996): Gemma raw output: [{"name": "Napvoxen", "dose": "250mg", "timesPerDay": 1, "durationDays": 1}, {"name": "Tab", "dose": "100mg", "timesPerDay": 1, "durationDays": 1}]
+09-24 11:22:17.316 I/MedicineScheduleMemory(24996): propose: 2 medication(s) extracted
+09-24 11:22:50.571 I/PhaseD  (26542): END D12_average accepted Tab bait survived backstop
+09-24 11:22:50.636 I/PhaseD  (26544): BEGIN D13_poor
+09-24 11:26:23.917 I/ReadPrescriptionExecutor(24996): ocrConfidence=0.72 ocrText=Model Location: Global (US EAST)\n| GREEN PARK CLINIC, Bangalore\nDy. Sunesh Kumasi -\nPationt : Fatima Sheikh — Age[Sex: 28[E\nDate: 26/09/2026.\nDiagmesis : UTL.\nRy: 1. Cap: Ni n\nin X5 doy\nHere's your ” image!\nLet us know if this is the image you are looking to generate. If there are any changes to be made,
+09-24 11:26:37.830 I/PrescriptionParser(24996): Gemma raw output: [{"name": "AVAS", "dose": "10mg", "timesPerDay": 1, "durationDays": 90}]
+09-24 11:26:37.831 W/PrescriptionParser(24996): dropped 1 fabricated medication(s): [AVAS]
+09-24 11:26:37.831 I/MedicineScheduleMemory(24996): propose: 0 medication(s) extracted
+09-24 11:26:50.838 I/PhaseD  (27379): END D13_poor
+09-24 11:26:50.902 I/PhaseD  (27381): BEGIN D14_poor
+09-24 11:27:05.836 I/PhaseD  (27446): END D14_poor accepted mislabeled as D13 AVAS fabrication real med missed
+09-24 11:27:05.902 I/PhaseD  (27448): BEGIN D13_poor
+09-24 11:27:44.791 I/ReadPrescriptionExecutor(24996): ocrConfidence=0.32 ocrText=DL [ Date: : :\nF TT EE )\n__—— HoeAMAvL Hea) 1v CPNTER | FEES\nLA Vheot remet Xeon INE\nLz Done 298M 2223344 000 |\nee | Php 2 a Hie z | Et\na Lil Wmg — 0-0-1 (oD) 2904. til : :\nLT m ms —\-0- 1\nH 3 Todr Logan ban hlmg 1-0-1) ( 0D) : :
+09-24 11:27:44.805 I/MedicineScheduleMemory(24996): proposeFromOcrText: OCR confidence 0.32 below threshold 0.55, not attempting extraction
+09-24 11:28:40.048 I/ReadPrescriptionExecutor(24996): ocrConfidence=0.18 ocrText=TTA
+09-24 11:28:40.059 I/MedicineScheduleMemory(24996): proposeFromOcrText: OCR confidence 0.18 below threshold 0.55, not attempting extraction
+09-24 11:29:04.229 I/ReadPrescriptionExecutor(24996): ocrConfidence=0.29 ocrText=TTT TT ae i SERRE 3 :\n—T TT ey\n— asl  Hoedvvo Hesrge CentER 0\nEE eo Pn. Meeps Jyge =\n— ew dBuzrzzes El\n— false 5 0. Fh 22\n— ee\neT A 10mg — 9-0-1 (oD) »904. |\nLE m [2a% — \-0- ] :\n— Ig mg — |-0- D) ]\n| ——————" |\nEE EE ——————————————————— eames oaioao—So——————— A 2—S—_—————————————————————————————\n—— i |\n— ——————\ns -  ——,,,\n— ee —— a ——— LT Ls
+09-24 11:29:04.241 I/MedicineScheduleMemory(24996): proposeFromOcrText: OCR confidence 0.29 below threshold 0.55, not attempting extraction
+09-24 11:33:50.866 I/ReadPrescriptionExecutor(24996): ocrConfidence=0.68 ocrText=Model ocala: Global (US EAST)\n\n4 GREEN PARK CLINIC, Bangalore =\n\n= ~ Dr. Suresh Kumar =\n\n= Age [Sex 28[F = Date: 26[03[2026 %\n\n= Vitals : Temp 92 : ) E\n\n= 3 -0- x5 E\n| 4\n\nHere's your final image!
+09-24 11:34:05.894 I/PrescriptionParser(24996): Gemma raw output: [{"name": "Global", "dose": "4 GREEN PARK CLINIC, Bangalore", "timesPerDay": 1, "durationDays": 90}]
+09-24 11:34:05.897 I/MedicineScheduleMemory(24996): propose: 1 medication(s) extracted
+09-24 11:37:57.351 I/ReadPrescriptionExecutor(24996): ocrConfidence=0.68 ocrText=a=\nModel Location: Global (US EAST)\n———— rE ————————— EE .\nSUNRISE FAMILY CLINIC, Bangalore |\nDr. Arvind Rao\nPatient: Glamesh Tyexy Age/Sex: 23M |\nPhone: 99001234 4; Date: 25[09 2026\nDiagnosis: URTL :\nVitals: Temp 49-8 i\nLY 1a ——\n— 1-0-0 (s8) 3d IN\noh Reo\nHere's your final image!\nLet us know if this is the image you are looking to generate. If there are any changes to be made,
+09-24 11:38:20.929 I/PrescriptionParser(24996): Gemma raw output: [{"name": "Glamesh Tyexy", "dose": "500mg", "timesPerDay": 3, "durationDays": 10}, {"name": "Vitals", "dose": "10mg", "timesPerDay": 1, "durationDays": 90}]
+09-24 11:38:20.933 I/MedicineScheduleMemory(24996): propose: 2 medication(s) extracted
+09-24 11:38:52.770 I/PhaseD  (31664): END D13_poor accepted patient name and Vitals header fabricated both uncaught
+09-24 11:38:52.829 I/PhaseD  (31666): BEGIN D15_poor
+09-24 11:41:52.825 I/ReadPrescriptionExecutor(24996): ocrConfidence=0.73 ocrText=Model Location: Global (US EAST)\n\nHORAMAVU HEALTH CENTER, Bangalore k\nB= DcMesnalyer\nPatient: Sunesh Babu  Age/Sex: 60[M Phone: 9845667188\n\nLe Date : 27/09/2026\nDiagnosis ; Diabetes, Hyperlipidemia, Hypertension\nnS\nRy: 1. Tab: Metformin 500mg — 1-0-1 (8D) x Godage\n2. Tab: AVAS 10mg —— 0-0-1 (OD) x Goda |\n2. Tab. Amlodipine Sng = 0-0-1 (OD) X 0 days\nReview after 4 das Da: M Ter\nHere's your final image! A\nLet us know if this is the image you are looking to generate. If there are any changes to be made,\n~Aantintie to brompt below
+09-24 11:44:42.540 I/PhaseD  ( 1217): END D15_poor VOID silent hang no generation output
+09-24 11:44:42.573 I/PhaseD  ( 1247): BEGIN D15_poor
+09-24 11:45:54.962 I/ReadPrescriptionExecutor(24996): ocrConfidence=0.75 ocrText=Model Location: Global (US EAST)\nHORAMAVU HEALTH CENTER, Bangalore\nDr. Meena lyer\nPatient: Suresh Babu Age [Sex: 60[M Phone: 9845667788\nDate: 27/09/2026\nDiagnosis: Diabetes , Hyperlipidemia, Hypertension\nNifale-Rer 142/92 |\nRx: 1. Tab: Meffovmin 500mg — 1-0-1 (8D) x d0oays |\nTab: AVAS 10mg — 0=0=1 (oD) x qo days |\n2. Tab. Amlodipine 5mg — 0-0-1 (OD) X 90 dows\n. 0 :\nReview after iL gag Da M. Tyer\nHere's your final image!\nLet us know if this is the image you are looking to generate. If there ale any changes to be made,
+09-24 11:47:51.791 I/PhaseD  ( 3671): END D15_poor VOID second consecutive hang suspected native memory buildup

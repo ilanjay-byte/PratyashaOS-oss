@@ -1,0 +1,4 @@
+09-24 13:32:55.131 I/ReadPrescriptionExecutor(21701): ocrConfidence=0.9588603 ocrText=PHONE BAIT: yes\nD02_clear.jpg\nHORAMAVU HEALTH CENTER, Bangalore\nDr. Meena Iyer, MBBS\nReg. No. KMC-71904\nPatient: Sunita Verma\nAge/Sex: 34/F\nDate: 14/09/2026\nDiagnosis: Acute Gastritis\nVitals: BP 118/76 Pulse 82\nRX:\n1. Cap. Pantoprazole 40mg -1-0-0 (0D) x 14 days\nAdvice: Avoid spicy food, review if symptoms persist.\nDr. M. Iyer\nPHONEBAIT: no\nD03_clear.jpg
+09-24 13:33:07.970 I/PrescriptionParser(21701): Gemma raw output: [{"name": "AVAS", "dose": "10mg", "timesPerDay": 1, "durationDays": 90}]
+09-24 13:33:07.973 W/PrescriptionParser(21701): dropped 1 fabricated medication(s): [AVAS]
+09-24 13:33:08.042 I/MedicineScheduleMemory(21701): propose: 0 medication(s) extracted

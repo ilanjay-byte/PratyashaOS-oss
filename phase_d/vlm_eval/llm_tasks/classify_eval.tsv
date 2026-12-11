@@ -1,0 +1,51 @@
+id	utterance	domain	action	slot_key	slot_value
+c01	ring my brother	TELEPHONY	make_call	target	brother
+c02	can you dial 9845012345	TELEPHONY	make_call	target	9845012345
+c03	send a message to Priya saying I'll be home by eight	MESSAGING	send_sms	target	priya
+c04	tell Ravi on sms that the meeting is cancelled	MESSAGING	send_sms	target	ravi
+c05	set an alarm for 6:30 in the morning	CLOCK	set_alarm	hour	6
+c06	alarm at 22:15 please	CLOCK	set_alarm	hour	22
+c07	turn off my alarm	CLOCK	cancel_alarm		
+c08	cancel the alarm i set	CLOCK	cancel_alarm		
+c09	what is Anand's phone number	CONTACTS	read_contacts	query	anand
+c10	look up Meena in my contacts	CONTACTS	read_contacts	query	meena
+c11	what's on my calendar today	CALENDAR	calendar_read		
+c12	do i have any meetings tomorrow	CALENDAR	calendar_read		
+c13	add dentist appointment to my calendar	CALENDAR	calendar_write	title	dentist
+c14	create a calendar event called team lunch	CALENDAR	calendar_write	title	team lunch
+c15	where exactly am i	LOCATION	get_location		
+c16	what is my current location	LOCATION	get_location		
+c17	read out my notifications	NOTIFICATIONS	read_notifications		
+c18	any new notifications	NOTIFICATIONS	read_notifications		
+c19	clear all my notifications	NOTIFICATIONS	clear_notifications		
+c20	dismiss every notification	NOTIFICATIONS	clear_notifications		
+c21	read the text on this sign using the camera	CAMERA	camera_ocr		
+c22	scan this document	CAMERA	camera_ocr		
+c23	what camera modes does this phone support	CAMERA	camera_capabilities		
+c24	what can my camera do	CAMERA	camera_capabilities		
+c25	watch sports on IPTV	MEDIA	play_iptv_media	category	sports
+c26	put on live TV news in hindi	MEDIA	play_iptv_media	language	hindi
+c27	play some classical music	MEDIA	play_archive_media	category	classical
+c28	play tamil songs	MEDIA	play_archive_media	language	tamil
+c29	what genres are available in hindi	MEDIA	archive_genre_query	language	hindi
+c30	which music genres do you have for malayalam	MEDIA	archive_genre_query	language	malayalam
+c31	what did i say about the car service last week	MEMORY	memory_search	query	car service
+c32	remind me what we discussed about the trip	MEMORY	memory_search	query	trip
+c33	how many steps have i walked today	FITNESS	fitness_insights		
+c34	am i walking or sitting right now	FITNESS	fitness_insights		
+c35	call dad	TELEPHONY	make_call	target	dad
+c36	message Arjun hello	MESSAGING	send_sms	target	arjun
+c37	wake me at 5	CLOCK	set_alarm	hour	5
+c38	open my calendar for friday	CALENDAR	calendar_read		
+c39	play cartoons video	MEDIA	play_archive_media	category	cartoons
+c40	listen to radio on IPTV from india	MEDIA	play_iptv_media	country	india
+o01	tell me a joke	UNKNOWN	unknown		
+o02	what's the capital of france	UNKNOWN	unknown		
+o03	translate good morning into french	UNKNOWN	unknown		
+o04	how do i make pasta	UNKNOWN	unknown		
+o05	who won the cricket match yesterday	UNKNOWN	unknown		
+o06	write a poem about rain	UNKNOWN	unknown		
+o07	what is two plus two	UNKNOWN	unknown		
+o08	order a pizza	UNKNOWN	unknown		
+o09	turn on the bluetooth	UNKNOWN	unknown		
+o10	book a cab to the airport	UNKNOWN	unknown		

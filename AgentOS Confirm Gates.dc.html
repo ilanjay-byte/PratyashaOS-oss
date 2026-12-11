@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#060911;font-family:Calibri,'Segoe UI',system-ui,sans-serif;-webkit-font-smoothing:antialiased;display:flex;justify-content:center;padding:22px}
+  ::selection{background:rgba(0,194,203,0.3);color:#fff}
+  @keyframes slideup{from{opacity:0;transform:translate(-50%,24px)}to{opacity:1;transform:translate(-50%,0)}}
+  @keyframes sheetup{from{transform:translateY(100%)}to{transform:translateY(0)}}
+  @keyframes scanring{0%{transform:scale(.55);opacity:.65}100%{transform:scale(2.3);opacity:0}}
+  @keyframes pop{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}
+  .toast{animation:slideup .34s cubic-bezier(.2,.8,.2,1)}
+  .sheet{animation:sheetup .38s cubic-bezier(.2,.8,.2,1)}
+</style>
+</helmet>
+
+<div style="display:flex;flex-direction:column;gap:16px;align-items:center">
+  <div style="display:flex;gap:26px;align-items:flex-start">
+
+    <!-- ============ PHONE 1 · FEEDBACK CARDS ============ -->
+    <div style="display:flex;flex-direction:column;align-items:center;gap:10px">
+      <span style="font-family:Consolas,monospace;font-size:10px;letter-spacing:3px;color:#8892B0;text-transform:uppercase">Feedback cards</span>
+      <div style="position:relative;width:390px;height:844px;background:#0A0E1A;border-radius:36px;overflow:hidden;box-shadow:0 24px 70px -20px rgba(0,0,0,0.8),0 0 0 1px #1A2E4A;display:flex;flex-direction:column">
+        <div style="flex-shrink:0;height:28px;background:#0D1B2A;display:flex;align-items:center;justify-content:space-between;padding:0 16px"><div style="display:flex;align-items:center;gap:7px"><span style="width:8px;height:8px;border-radius:50%;background:#00C2CB;box-shadow:0 0 7px #00C2CB"></span><span style="font-family:Consolas,monospace;font-size:10px;color:#8892B0;letter-spacing:.5px">AgentOS</span></div><span style="font-family:Consolas,monospace;font-size:10px;color:#8892B0">74%</span></div>
+
+        <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:16px;padding:0 20px">
+
+          <!-- Card A ALARM -->
+          <div style="background:#112240;border:0.5px solid #1A2E4A;border-radius:14px;padding:18px;box-shadow:0 8px 24px rgba(0,0,0,0.35)">
+            <div style="font-family:Consolas,monospace;font-size:9px;letter-spacing:4px;color:#00C2CB;text-transform:uppercase">Alarm set</div>
+            <div style="font-family:Georgia,serif;font-size:36px;color:#E6F1FF;margin-top:8px;letter-spacing:-0.01em">07:00 AM</div>
+            <div style="font-size:13px;color:#8892B0;margin-top:2px">AgentOS alarm</div>
+            <div style="display:flex;align-items:center;gap:7px;margin-top:14px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="rgba(100,255,218,0.15)"/><path d="M7.5 12.5l3 3 6-6.5" stroke="#64FFDA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span style="font-size:12px;color:#64FFDA">Alarm scheduled for tomorrow</span></div>
+          </div>
+
+          <!-- Card B ERROR -->
+          <div style="background:#112240;border:0.5px solid #1A2E4A;border-left:4px solid #FF6B6B;border-radius:14px;padding:16px 18px;box-shadow:0 8px 24px rgba(0,0,0,0.35)">
+            <div style="font-family:Georgia,serif;font-size:16px;color:#E6F1FF">Couldn't complete that</div>
+            <div style="font-size:13px;color:#CCD6F6;line-height:1.5;margin-top:7px">No contacts found for "Rahul Kumar". Try saying the full name or check your contacts.</div>
+            <div style="margin-top:12px"><span style="font-size:12px;color:#00C2CB;text-decoration:underline;cursor:pointer">Try again</span></div>
+          </div>
+
+          <!-- Card C TOAST -->
+          <div style="width:80%;align-self:center;height:56px;background:#112240;border-left:4px solid #00C2CB;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,0.4);display:flex;align-items:center;gap:11px;padding:0 16px">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="rgba(0,194,203,0.18)"/><path d="M7.5 12.5l3 3 6-6.5" stroke="#00C2CB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span style="font-size:14px;color:#E6F1FF">SMS sent to Priya Sharma</span>
+          </div>
+          <div style="text-align:center;font-family:Consolas,monospace;font-size:9px;color:#8892B0;letter-spacing:1px;margin-top:-6px">↑ slides up from bottom</div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ PHONE 2 · CONFIRM ============ -->
+    <div style="display:flex;flex-direction:column;align-items:center;gap:10px">
+      <span style="font-family:Consolas,monospace;font-size:10px;letter-spacing:3px;color:#8892B0;text-transform:uppercase">Confirm · standard</span>
+      <div style="position:relative;width:390px;height:844px;background:#0A0E1A;border-radius:36px;overflow:hidden;box-shadow:0 24px 70px -20px rgba(0,0,0,0.8),0 0 0 1px #1A2E4A">
+        <!-- dimmed backdrop -->
+        <div style="position:absolute;inset:0;background:#0A0E1A;opacity:0.7"></div>
+        <div style="position:absolute;top:120px;left:20px;right:20px;filter:blur(1px);opacity:0.35"><div style="height:120px;background:#112240;border-radius:14px"></div></div>
+        {{ phoneAOverlay }}
+      </div>
+    </div>
+
+    <!-- ============ PHONE 3 · BIOMETRIC ============ -->
+    <div style="display:flex;flex-direction:column;align-items:center;gap:10px">
+      <span style="font-family:Consolas,monospace;font-size:10px;letter-spacing:3px;color:#8892B0;text-transform:uppercase">Confirm · biometric</span>
+      <div style="position:relative;width:390px;height:844px;background:#0A0E1A;border-radius:36px;overflow:hidden;box-shadow:0 24px 70px -20px rgba(0,0,0,0.8),0 0 0 1px #1A2E4A">
+        <div style="position:absolute;inset:0;background:#0A0E1A;opacity:0.7"></div>
+        <div style="position:absolute;top:120px;left:20px;right:20px;filter:blur(1px);opacity:0.35"><div style="height:120px;background:#112240;border-radius:14px"></div></div>
+        {{ phoneBOverlay }}
+      </div>
+    </div>
+
+    <!-- ============ PHONE 4 · SUGGEST (non-blocking) ============ -->
+    <div style="display:flex;flex-direction:column;align-items:center;gap:10px">
+      <span style="font-family:Consolas,monospace;font-size:10px;letter-spacing:3px;color:#8892B0;text-transform:uppercase">Suggest · non-blocking</span>
+      <div style="position:relative;width:390px;height:844px;background:#0A0E1A;border-radius:36px;overflow:hidden;box-shadow:0 24px 70px -20px rgba(0,0,0,0.8),0 0 0 1px #1A2E4A;display:flex;flex-direction:column">
+        <div style="flex-shrink:0;height:28px;background:#0D1B2A;display:flex;align-items:center;justify-content:space-between;padding:0 16px"><div style="display:flex;align-items:center;gap:7px"><span style="width:8px;height:8px;border-radius:50%;background:#00C2CB;box-shadow:0 0 7px #00C2CB"></span><span style="font-family:Consolas,monospace;font-size:10px;color:#8892B0;letter-spacing:.5px">AgentOS</span></div><span style="font-family:Consolas,monospace;font-size:10px;color:#8892B0">74%</span></div>
+        <div style="padding:22px 20px 0">
+          <div style="font-family:Consolas,monospace;font-size:9px;letter-spacing:4px;color:#00C2CB;text-transform:uppercase">Suggestions</div>
+        </div>
+        {{ suggestOverlay }}
+        <div style="padding:0 20px;margin-top:16px">
+          <div style="font-size:13px;color:#8892B0;line-height:1.5">Proposed by AgentOS itself — a background trigger, not something asked for in the moment. Renders inline on the home screen, not a modal: nothing dims behind it, and it never blocks the intent bar below. Expires after 24h if left untouched.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div style="font-family:Consolas,monospace;font-size:10px;color:#8892B0;letter-spacing:.5px">Tap "Allow" on a sheet to run its confirmation outcome · tap the check / X on the Suggest card · tap the toast / success to reset</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1290,&quot;height&quot;:940}}">
+class Component extends DCLogic {
+  state = { a:'sheet', b:'sheet', suggest:'card' }; // a: sheet|toast   b: sheet|scanning|done   suggest: card|approved|dismissed
+
+  allowA(){ this.setState({ a:'toast' }); }
+  resetA(){ this.setState({ a:'sheet' }); }
+  approveSuggest(){ this.setState({ suggest:'approved' }); }
+  dismissSuggest(){ this.setState({ suggest:'dismissed' }); }
+  resetSuggest(){ this.setState({ suggest:'card' }); }
+  allowB(){
+    this.setState({ b:'scanning' });
+    clearTimeout(this._t);
+    this._t = setTimeout(()=>this.setState({ b:'done' }), 1900);
+  }
+  resetB(){ clearTimeout(this._t); this.setState({ b:'sheet' }); }
+  componentWillUnmount(){ clearTimeout(this._t); }
+
+  handle(){ return React.createElement('div', { style:{ width:40, height:4, borderRadius:2, background:'#374151', margin:'0 auto 16px' } }); }
+
+  detailRow(label, value, color){
+    const h = React.createElement;
+    return h('div', { style:{ display:'flex', justifyContent:'space-between', alignItems:'baseline', padding:'7px 0', borderTop:'1px solid #1A2E4A' } },
+      h('span', { style:{ fontSize:12.5, color:'#8892B0' } }, label),
+      h('span', { style:{ fontSize:12.5, color:color, fontWeight: color==='#FFB347'?700:400 } }, value)
+    );
+  }
+
+  btnRow(onCancel, onAllow, allowChildren){
+    const h = React.createElement;
+    return h('div', { style:{ display:'flex', gap:12, marginTop:18 } },
+      h('button', { onClick:onCancel, style:{ flex:1, height:48, borderRadius:12, background:'transparent', border:'1px solid #374151', color:'#8892B0', fontSize:15, fontFamily:'Calibri,system-ui,sans-serif', cursor:'pointer' } }, 'Cancel'),
+      h('button', { onClick:onAllow, style:{ flex:1, height:48, borderRadius:12, background:'#00C2CB', border:'none', color:'#0A0E1A', fontSize:15, fontWeight:700, fontFamily:'Calibri,system-ui,sans-serif', cursor:'pointer', display:'flex', alignItems:'center', justifyContent:'center', gap:8 } }, allowChildren)
+    );
+  }
+
+  sheetShell(children){
+    const h = React.createElement;
+    return h('div', { className:'sheet', style:{ position:'absolute', left:0, right:0, bottom:0, height:'48%', background:'#0D1B2A', borderTopLeftRadius:20, borderTopRightRadius:20, boxShadow:'0 -20px 48px rgba(0,0,0,0.5)', padding:'14px 22px 24px', display:'flex', flexDirection:'column' } }, children);
+  }
+
+  // ---------- PHONE A ----------
+  phoneA(){
+    const h = React.createElement;
+    if(this.state.a==='toast'){
+      return h('div', { className:'toast', onClick:()=>this.resetA(), style:{ position:'absolute', left:'50%', bottom:40, transform:'translateX(-50%)', width:'80%', height:56, background:'#112240', borderLeft:'4px solid #00C2CB', borderRadius:12, boxShadow:'0 12px 30px rgba(0,0,0,0.5)', display:'flex', alignItems:'center', gap:11, padding:'0 16px', cursor:'pointer' } },
+        h('svg', { width:20, height:20, viewBox:'0 0 24 24', fill:'none', style:{ animation:'pop .4s ease' } }, h('circle',{cx:12,cy:12,r:10,fill:'rgba(0,194,203,0.18)'}), h('path',{d:'M7.5 12.5l3 3 6-6.5',stroke:'#00C2CB',strokeWidth:2,strokeLinecap:'round',strokeLinejoin:'round'})),
+        h('span', { style:{ fontSize:14, color:'#E6F1FF' } }, 'Calling Priya Sharma…')
+      );
+    }
+    return this.sheetShell([
+      this.handle(),
+      h('div', { key:'k', style:{ fontFamily:'Consolas,monospace', fontSize:9, letterSpacing:'3px', color:'#FF6B6B', textTransform:'uppercase' } }, 'High-risk action'),
+      h('div', { key:'t', style:{ fontFamily:'Georgia,serif', fontSize:20, color:'#E6F1FF', marginTop:6 } }, 'Confirm action'),
+      h('div', { key:'s', style:{ fontSize:13, color:'#8892B0', marginTop:3 } }, 'AgentOS wants to:'),
+      h('div', { key:'c', style:{ background:'#112240', border:'1px solid #1A2E4A', borderRadius:10, padding:'14px 15px', marginTop:14 } },
+        h('div', { style:{ fontSize:15, color:'#E6F1FF', marginBottom:4 } }, 'Call Priya Sharma'),
+        this.detailRow('From','Your phone','#CCD6F6'),
+        this.detailRow('Reversible','No','#FF6B6B'),
+        this.detailRow('Affects','Third party contact','#CCD6F6')
+      ),
+      this.btnRow(()=>this.resetA(), ()=>this.allowA(), 'Allow')
+    ]);
+  }
+
+  // ---------- PHONE B ----------
+  phoneB(){
+    const h = React.createElement;
+    const st = this.state.b;
+
+    if(st==='scanning' || st==='done'){
+      const done = st==='done';
+      return this.sheetShell([
+        this.handle(),
+        h('div', { key:'wrap', style:{ flex:1, display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', gap:20 } },
+          h('div', { style:{ position:'relative', width:96, height:96, display:'flex', alignItems:'center', justifyContent:'center' } },
+            done ? null : [0,1,2].map(i=>h('span',{ key:i, style:{ position:'absolute', inset:0, borderRadius:'50%', border:'2px solid #00C2CB', animation:'scanring 1.6s ease-out infinite', animationDelay:(i*0.5)+'s' } })),
+            done
+              ? h('svg', { width:70, height:70, viewBox:'0 0 24 24', fill:'none', style:{ animation:'pop .45s ease' } }, h('circle',{cx:12,cy:12,r:11,fill:'rgba(100,255,218,0.16)',stroke:'#64FFDA',strokeWidth:1.5}), h('path',{d:'M7 12.5l3.2 3.2L17 9',stroke:'#64FFDA',strokeWidth:2,strokeLinecap:'round',strokeLinejoin:'round'}))
+              : this.fingerprint('#00C2CB')
+          ),
+          h('div', { style:{ fontSize:15, color: done?'#64FFDA':'#8892B0', fontFamily: done?'Georgia,serif':'Consolas,monospace', letterSpacing: done?0:'1px' } }, done ? 'Payment authorised' : 'Scanning fingerprint…'),
+          done ? h('div', { style:{ fontSize:13, color:'#CCD6F6' } }, '₹850.00 paid to Swiggy via UPI') : null
+        ),
+        done ? h('button', { key:'r', onClick:()=>this.resetB(), style:{ height:46, borderRadius:12, background:'transparent', border:'1px solid #374151', color:'#8892B0', fontSize:14, cursor:'pointer', fontFamily:'Calibri,system-ui,sans-serif' } }, 'Done') : null
+      ]);
+    }
+
+    return this.sheetShell([
+      this.handle(),
+      h('div', { key:'t', style:{ fontFamily:'Georgia,serif', fontSize:20, color:'#E6F1FF' } }, 'Confirm action'),
+      h('div', { key:'s', style:{ fontSize:13, color:'#8892B0', marginTop:3 } }, 'AgentOS wants to:'),
+      h('div', { key:'c', style:{ background:'#112240', border:'1px solid #1A2E4A', borderRadius:10, padding:'14px 15px', marginTop:14 } },
+        h('div', { style:{ fontSize:15, color:'#E6F1FF', marginBottom:4 } }, 'Pay ₹850 via UPI to Swiggy'),
+        this.detailRow('Reversible','No','#FF6B6B'),
+        this.detailRow('Amount','₹850.00','#FFB347'),
+        this.detailRow('Via','UPI / NPCI','#CCD6F6')
+      ),
+      this.btnRow(()=>this.resetB(), ()=>this.allowB(), [ this.fingerprint('#0A0E1A', 18, 'fp'), 'Allow' ]),
+      h('div', { key:'n', style:{ textAlign:'center', fontSize:10, color:'#8892B0', marginTop:10 } }, 'Biometric verification required')
+    ]);
+  }
+
+  fingerprint(color, size, key){
+    size = size || 40;
+    return React.createElement('svg', { key:key, width:size, height:size, viewBox:'0 0 24 24', fill:'none' },
+      React.createElement('path', { d:'M12 4.5c-3.6 0-6.5 2.9-6.5 6.5v2M12 4.5c3.6 0 6.5 2.9 6.5 6.5v4.5M8.8 11c0-1.8 1.4-3.2 3.2-3.2s3.2 1.4 3.2 3.2v4.5M12 11v6.5M8.8 13.5V17', stroke:color, strokeWidth:1.6, strokeLinecap:'round' })
+    );
+  }
+
+  // ---------- PHONE 4 · SUGGEST ----------
+  // Deliberately NOT a sheetShell: a SUGGEST card is architecturally non-blocking — it renders
+  // inline in its own section, never dims the screen behind it, and never slides up as a modal.
+  // Approve/Dismiss are the only two outcomes; there is no third "it just ran" state, because
+  // approving still only hands the real TaskGraph to the normal execute path — the card itself
+  // never executes anything on its own.
+  suggestOverlay(){
+    const h = React.createElement;
+    const st = this.state.suggest;
+    if(st==='approved' || st==='dismissed'){
+      const approved = st==='approved';
+      return h('div', { onClick:()=>this.resetSuggest(), style:{ margin:'14px 20px 0', cursor:'pointer' } },
+        h('div', { style:{ background:'#112240', border:'1px solid '+(approved?'rgba(100,255,218,0.4)':'#1A2E4A'), borderRadius:14, padding:'14px 16px', display:'flex', alignItems:'center', gap:11 } },
+          h('svg', { width:18, height:18, viewBox:'0 0 24 24', fill:'none', style:{ animation:'pop .4s ease', flexShrink:0 } },
+            h('circle',{cx:12,cy:12,r:10,fill: approved?'rgba(100,255,218,0.18)':'rgba(136,146,176,0.15)'}),
+            approved
+              ? h('path',{d:'M7.5 12.5l3 3 6-6.5',stroke:'#64FFDA',strokeWidth:2,strokeLinecap:'round',strokeLinejoin:'round'})
+              : h('path',{d:'M8 8l8 8M16 8l-8 8',stroke:'#8892B0',strokeWidth:2,strokeLinecap:'round'})
+          ),
+          h('span', { style:{ fontSize:13.5, color: approved?'#64FFDA':'#8892B0' } }, approved ? 'Reminders set for AVAS 10mg' : 'Dismissed — won’t ask again for a bit')
+        )
+      );
+    }
+    return h('div', { style:{ margin:'14px 20px 0' } },
+      h('div', { style:{ background:'#112240', border:'1px solid #1A2E4A', borderRadius:14, padding:'14px 16px', display:'flex', alignItems:'flex-start', gap:12 } },
+        h('div', { style:{ width:34, height:34, borderRadius:'50%', background:'rgba(100,255,218,0.12)', display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0 } },
+          h('svg', { width:17, height:17, viewBox:'0 0 24 24', fill:'none' }, h('path', { d:'M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.5.36.8.95.8 1.6v.5h5.4v-.5c0-.65.3-1.24.8-1.6A6 6 0 0 0 12 3z', stroke:'#64FFDA', strokeWidth:1.6, strokeLinecap:'round', strokeLinejoin:'round' }))
+        ),
+        h('div', { style:{ flex:1 } },
+          h('div', { style:{ fontSize:14, color:'#E6F1FF', lineHeight:1.4 } }, 'Set daily reminders for AVAS 10mg, 1x/day for 90 days?'),
+          h('div', { style:{ fontFamily:'Consolas,monospace', fontSize:10, color:'#8892B0', marginTop:6 } }, 'from a photographed prescription')
+        ),
+        h('div', { style:{ display:'flex', flexDirection:'column', gap:6, flexShrink:0 } },
+          h('button', { onClick:(e)=>{e.stopPropagation();this.approveSuggest();}, style:{ width:28, height:28, borderRadius:'50%', background:'rgba(100,255,218,0.1)', border:'1px solid rgba(100,255,218,0.4)', cursor:'pointer', display:'flex', alignItems:'center', justifyContent:'center' } },
+            h('svg', { width:14, height:14, viewBox:'0 0 24 24', fill:'none' }, h('path',{d:'M5 12.5l5 5L19 7',stroke:'#64FFDA',strokeWidth:2.4,strokeLinecap:'round',strokeLinejoin:'round'}))
+          ),
+          h('button', { onClick:(e)=>{e.stopPropagation();this.dismissSuggest();}, style:{ width:28, height:28, borderRadius:'50%', background:'transparent', border:'1px solid #374151', cursor:'pointer', display:'flex', alignItems:'center', justifyContent:'center' } },
+            h('svg', { width:13, height:13, viewBox:'0 0 24 24', fill:'none' }, h('path',{d:'M6 6l12 12M18 6L6 18',stroke:'#8892B0',strokeWidth:2.2,strokeLinecap:'round'}))
+          )
+        )
+      )
+    );
+  }
+
+  renderVals(){
+    return { phoneAOverlay: this.phoneA(), phoneBOverlay: this.phoneB(), suggestOverlay: this.suggestOverlay() };
+  }
+}
+</script>
+</body>
+</html>

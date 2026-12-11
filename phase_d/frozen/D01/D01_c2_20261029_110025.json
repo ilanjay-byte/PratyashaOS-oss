@@ -1,0 +1,30 @@
+{
+ "doc": "D01",
+ "capture": 2,
+ "build": "f1f56f0",
+ "time": "2026-10-29 11:00:25.056",
+ "condition": "cluttered_background",
+ "photo_device_file": "1793251825060_5d2e2a36-6d9c-4160-9c33-7c159a828459.jpg",
+ "doc_confidence": 0.93614215,
+ "gate_tau": 0.87,
+ "gate_passed": true,
+ "outcome": "extracted",
+ "gemma_raw": "[{\"name\": \"Medications\", \"dose\": \"500mg\", \"timesPerDay\": 3, \"durationDays\": 10}, {\"name\": \"Metformin\", \"dose\": \"500mg\", \"timesPerDay\": 1, \"durationDays\": 90}]",
+ "backstop_dropped": [
+  "Medications"
+ ],
+ "proposed_count": 1,
+ "final_cards": [
+  {
+   "params": {
+    "name": "Metformin",
+    "dose": "500mg",
+    "timesPerDay": "1",
+    "durationDays": "90"
+   },
+   "status": "CANCELLED"
+  }
+ ],
+ "gemma_attribution": "sequential",
+ "notes": []
+}

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#060911;font-family:Calibri,'Segoe UI',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  ::selection{background:rgba(0,194,203,0.3);color:#fff}
+  .pnode{transition:transform .12s ease,box-shadow .12s ease,opacity .15s ease}
+  .pnode:hover{transform:translateY(-2px)}
+</style>
+</helmet>
+
+<div style="position:relative;width:1280px;height:900px;background:#0A0E1A;color:#CCD6F6;padding:22px 30px 18px;display:flex;flex-direction:column;overflow:hidden">
+
+  <!-- HEADER -->
+  <div style="flex-shrink:0;margin-bottom:12px">
+    <div style="font-family:Consolas,monospace;font-size:9px;letter-spacing:4px;color:#00C2CB;text-transform:uppercase">AI Runtime Layer&nbsp;&nbsp;·&nbsp;&nbsp;Inference Pipeline</div>
+    <div style="font-family:Georgia,serif;font-weight:700;font-size:25px;color:#E6F1FF;margin-top:6px;letter-spacing:-0.01em">Rules first, then <span style="color:#00C2CB">one language model</span>. Speech and memory beside it.</div>
+  </div>
+
+  <!-- LANES -->
+  <div style="flex-shrink:0;display:flex;gap:12px">
+    <!-- sidebar -->
+    <div style="width:58px;flex-shrink:0;display:flex;flex-direction:column;gap:10px">
+      <div style="flex:1;background:rgba(0,194,203,0.1);border:1px solid rgba(0,194,203,0.4);border-radius:10px;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;transform:rotate(180deg);font-family:Consolas,monospace;font-size:9px;letter-spacing:3px;color:#00C2CB;opacity:{{ dimLLM }}">LLM PATH</div>
+      <div style="flex:1;background:rgba(124,58,237,0.14);border:1px solid rgba(124,58,237,0.45);border-radius:10px;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;transform:rotate(180deg);font-family:Consolas,monospace;font-size:9px;letter-spacing:3px;color:#9B6BF0;opacity:{{ dimSTT }}">STT PATH</div>
+      <div style="flex:1.15;background:rgba(100,255,218,0.1);border:1px solid rgba(100,255,218,0.4);border-radius:10px;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;transform:rotate(180deg);font-family:Consolas,monospace;font-size:9px;letter-spacing:2px;color:#64FFDA;opacity:{{ dimEMB }}">TTS + EMBED</div>
+    </div>
+
+    <!-- lanes -->
+    <div style="flex:1;display:flex;flex-direction:column;gap:10px;min-width:0">
+
+      <!-- LANE 1 LLM -->
+      <div style="height:132px;background:#0D1B2A;border:1px solid #1A2E4A;border-radius:12px;padding:10px 12px;opacity:{{ dimLLM }};transition:opacity .15s ease">
+        <div style="display:flex;align-items:stretch;gap:5px;height:100%">
+          <sc-for list="{{ lane1 }}" as="n" hint-placeholder-count="7">
+            <div class="pnode" onClick="{{ n.onSel }}" style="flex:1;min-width:0;background:{{ n.bg }};border:1px solid {{ n.border }};border-style:{{ n.bstyle }};border-radius:11px;padding:8px 8px 7px;cursor:pointer;display:flex;flex-direction:column;position:relative;box-shadow:{{ n.shadow }}">
+              <div style="display:flex;align-items:center;gap:4px"><span style="font-family:Consolas,monospace;font-size:8px;color:#00C2CB;background:rgba(0,194,203,0.14);border-radius:4px;padding:1px 4px">{{ n.num }}</span>{{ n.iconEl }}</div>
+              <div style="font-family:Consolas,monospace;font-size:9.5px;color:#E6F1FF;font-weight:600;margin-top:5px;line-height:1.2">{{ n.title }}</div>
+              <div style="font-size:8.5px;color:#8892B0;margin-top:3px;line-height:1.3">{{ n.sub }}</div>
+              <sc-if value="{{ n.arrow }}" hint-placeholder-val="{{ true }}"><span style="position:absolute;right:-6px;top:50%;transform:translateY(-50%);z-index:2;color:#00C2CB;font-size:11px">▶</span></sc-if>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      <div style="font-family:Consolas,monospace;font-size:8.5px;color:#8892B0;margin:-4px 0 -2px;padding-left:4px;opacity:{{ dimLLM }}">↳ same engine, other tasks · <span style="color:#64FFDA">EXTRACT</span> prescription text → medicines · <span style="color:#64FFDA">PHRASE</span> workout sentence · <span style="color:#FFB347">READ</span> one handwritten line per call, with the vision projector</div>
+
+      <!-- LANE 2 STT -->
+      <div style="height:120px;background:#0D1B2A;border:1px solid #1A2E4A;border-radius:12px;padding:10px 12px;opacity:{{ dimSTT }};transition:opacity .15s ease">
+        <div style="display:flex;align-items:stretch;gap:5px;height:100%">
+          <sc-for list="{{ lane2 }}" as="n" hint-placeholder-count="5">
+            <div class="pnode" onClick="{{ n.onSel }}" style="flex:1;min-width:0;background:{{ n.bg }};border:1px solid {{ n.border }};border-radius:11px;padding:8px;cursor:pointer;display:flex;flex-direction:column;position:relative;box-shadow:{{ n.shadow }}">
+              <div style="display:flex;align-items:center;gap:4px"><span style="font-family:Consolas,monospace;font-size:8px;color:#9B6BF0;background:rgba(124,58,237,0.18);border-radius:4px;padding:1px 4px">{{ n.num }}</span>{{ n.iconEl }}</div>
+              <div style="font-family:Consolas,monospace;font-size:9.5px;color:#E6F1FF;font-weight:600;margin-top:5px;line-height:1.2">{{ n.title }}</div>
+              <div style="font-size:8.5px;color:#8892B0;margin-top:3px;line-height:1.3">{{ n.sub }}</div>
+              <sc-if value="{{ n.arrow }}" hint-placeholder-val="{{ true }}"><span style="position:absolute;right:-6px;top:50%;transform:translateY(-50%);z-index:2;color:#9B6BF0;font-size:11px">▶</span></sc-if>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <!-- LANE 3 TTS + EMBED -->
+      <div style="height:150px;background:#0D1B2A;border:1px solid #1A2E4A;border-radius:12px;padding:9px 12px;opacity:{{ dimEMB }};transition:opacity .15s ease;position:relative">
+        <div style="display:flex;flex-direction:column;gap:7px;height:100%">
+          <div style="flex:1;display:flex;align-items:center;gap:8px">
+            <span style="font-family:Consolas,monospace;font-size:8px;letter-spacing:1px;color:#64FFDA;width:34px;flex-shrink:0">TTS</span>
+            <div style="flex:1;display:flex;align-items:stretch;gap:5px;height:100%;padding:3px 0">
+              <sc-for list="{{ lane3a }}" as="n" hint-placeholder-count="5">
+                <div class="pnode" onClick="{{ n.onSel }}" style="flex:1;min-width:0;background:{{ n.bg }};border:1px solid {{ n.border }};border-radius:9px;padding:6px 7px;cursor:pointer;display:flex;flex-direction:column;justify-content:center;position:relative;box-shadow:{{ n.shadow }}">
+                  <div style="font-family:Consolas,monospace;font-size:8.5px;color:#E6F1FF;font-weight:600;line-height:1.2">{{ n.title }}</div>
+                  <div style="font-size:8px;color:#8892B0;margin-top:2px;line-height:1.25">{{ n.sub }}</div>
+                  <sc-if value="{{ n.arrow }}" hint-placeholder-val="{{ true }}"><span style="position:absolute;right:-6px;top:50%;transform:translateY(-50%);z-index:2;color:#64FFDA;font-size:10px">▶</span></sc-if>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+          <div style="flex:1;display:flex;align-items:center;gap:8px">
+            <span style="font-family:Consolas,monospace;font-size:8px;letter-spacing:1px;color:#64FFDA;width:34px;flex-shrink:0">EMBED</span>
+            <div style="flex:1;display:flex;align-items:stretch;gap:5px;height:100%;padding:3px 0">
+              <sc-for list="{{ lane3b }}" as="n" hint-placeholder-count="5">
+                <div class="pnode" onClick="{{ n.onSel }}" style="flex:1;min-width:0;background:{{ n.bg }};border:1px solid {{ n.border }};border-radius:9px;padding:6px 7px;cursor:pointer;display:flex;flex-direction:column;justify-content:center;position:relative;box-shadow:{{ n.shadow }}">
+                  <div style="font-family:Consolas,monospace;font-size:8.5px;color:#E6F1FF;font-weight:600;line-height:1.2">{{ n.title }}</div>
+                  <div style="font-size:8px;color:#8892B0;margin-top:2px;line-height:1.25">{{ n.sub }}</div>
+                  <sc-if value="{{ n.arrow }}" hint-placeholder-val="{{ true }}"><span style="position:absolute;right:-6px;top:50%;transform:translateY(-50%);z-index:2;color:#64FFDA;font-size:10px">▶</span></sc-if>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+        <div style="position:absolute;right:8px;top:9px;bottom:9px;width:12px;border:1.5px solid rgba(100,255,218,0.4);border-left:none;border-radius:0 6px 6px 0"></div>
+        <div style="position:absolute;right:-2px;top:50%;transform:translateY(-50%) rotate(90deg);transform-origin:center;font-family:Consolas,monospace;font-size:7.5px;color:#64FFDA;white-space:nowrap;width:120px;text-align:center;margin-right:-54px">ONNX Runtime on the CPU, no NNAPI</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- BOTTOM: engine lifecycle + inspector -->
+  <div style="flex:1;display:flex;gap:12px;margin-top:12px;min-height:0">
+
+    <!-- Qwen2VlEngine lifecycle -->
+    <div style="width:600px;flex-shrink:0;background:#0D1B2A;border:1px solid #1A2E4A;border-radius:14px;padding:13px 16px;box-shadow:0 3px 12px rgba(0,0,0,0.25);display:flex;flex-direction:column">
+      <div style="font-family:Georgia,serif;font-weight:700;font-size:15px;color:#E6F1FF">Qwen2VlEngine <span style="font-family:Consolas,monospace;font-size:9px;font-weight:400;color:#8892B0;letter-spacing:1px">· memory lifecycle · click a state</span></div>
+      <div style="display:flex;align-items:center;gap:10px;margin-top:10px">
+        <span style="font-family:Consolas,monospace;font-size:10px;color:#CCD6F6;background:#112240;border:1px solid #1A2E4A;border-radius:8px;padding:6px 10px">generate(task, prompt, grammar)</span>
+        <span style="color:#00C2CB">▶</span>
+        <span style="font-family:Consolas,monospace;font-size:10px;color:#FFB347;background:rgba(255,179,71,0.1);border:1px solid rgba(255,179,71,0.4);border-radius:8px;padding:6px 12px;transform:skewX(-8deg)"><span style="display:inline-block;transform:skewX(8deg)">Model loaded?</span></span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:7px;margin-top:11px">
+        <sc-for list="{{ policies }}" as="p" hint-placeholder-count="4">
+          <div class="pnode" onClick="{{ p.onSel }}" style="background:{{ p.bg }};border:1px solid {{ p.border }};border-radius:10px;padding:8px 12px;cursor:pointer;display:flex;align-items:center;gap:10px">
+            <span style="font-family:Consolas,monospace;font-size:9px;color:{{ p.color }};min-width:136px;font-weight:600">{{ p.key }}</span>
+            <span style="font-size:10.5px;color:#CCD6F6;line-height:1.3">{{ p.action }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+    <!-- inspector + RAM -->
+    <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:10px">
+      <div style="flex:1;min-height:0">{{ inspector }}</div>
+      <div style="flex-shrink:0;background:#08111C;border:1px solid #1A2E4A;border-radius:12px;padding:11px 14px">
+        <div style="font-family:Consolas,monospace;font-size:8px;letter-spacing:2px;color:#00C2CB;text-transform:uppercase;margin-bottom:7px">App memory · F34 (5.5 GB RAM)</div>
+        <div style="display:flex;gap:18px;font-family:Consolas,monospace;font-size:11px">
+          <div><span style="color:#8892B0">language model</span> <span style="color:#00C2CB;font-weight:700">{{ lmVal }}</span></div>
+          <div><span style="color:#8892B0">vision</span> <span style="color:{{ swapColor }}">{{ swapVal }}</span></div>
+          <div><span style="color:#8892B0">anon total</span> <span style="color:#64FFDA;font-weight:700">{{ headroom }}</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:900}}">
+const ICON = {
+  lock:'<svg width="11" height="11" viewBox="0 0 24 24" fill="none" style="display:inline-block"><rect x="5" y="11" width="14" height="9" rx="2" stroke="#00C2CB" stroke-width="2"/><path d="M8 11V8a4 4 0 018 0v3" stroke="#00C2CB" stroke-width="2"/></svg>',
+  wave:'<svg width="14" height="11" viewBox="0 0 24 16" fill="none" style="display:inline-block"><path d="M2 8h3l2-5 3 10 2-7 2 4h8" stroke="#00C2CB" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  apu:'<svg width="12" height="12" viewBox="0 0 24 24" fill="none" style="display:inline-block"><rect x="5" y="7" width="14" height="10" rx="2" stroke="#9B6BF0" stroke-width="1.8"/><path d="M9 7V5M15 7V5M9 19v-2M15 19v-2" stroke="#9B6BF0" stroke-width="1.6" stroke-linecap="round"/></svg>'
+};
+
+const LANE1 = [
+  { id:'l1-1', title:'RuleBasedIntentClassifier', sub:'instant rules · about 65% of requests end here', bstyle:'solid',
+    sig:'class RuleBasedIntentClassifier : IntentClassifier\n// :core, pure Kotlin, no model', desc:'Every request meets the rules first. A match goes straight to the task graph with no model call, so common requests are instant.' },
+  { id:'l1-2', title:'FallbackIntentClassifier', sub:'Qwen2-VL only when the rules say UNKNOWN', bstyle:'solid',
+    sig:'class FallbackIntentClassifier(\n  primary: IntentClassifier,   // rules\n  fallback: IntentClassifier,  // Qwen2VlIntentClassifier\n)', desc:'The hand-off into the AI runtime. There is no confidence escalation and no second model: Gemma 3 270M and Qwen3-0.6B were removed on 2026-11-03.' },
+  { id:'l1-3', title:'Qwen2VlEngine.ensureLoaded()', sub:'resident up to 10 min idle · else load ~5–7 s', bstyle:'solid',
+    sig:'object Qwen2VlEngine {\n  enum class Task { CLASSIFY, EXTRACT, PHRASE, READ }\n}\n// N_CTX = 6144, N_THREADS = 4', desc:'One model, one llama context, one KV-cache sequence per task. On load, each text task\'s saved prompt state is restored from disk, so a reload costs the model load, not a ~68 s re-decode of the instructions.' },
+  { id:'l1-4', title:'generateCached(CLASSIFY)', sub:'cached prefix reused · GBNF grammar applied', bstyle:'solid', icon:'lock',
+    sig:'engine.generateCached(\n  task.sequence, prompt, grammar, maxTokens = 96\n)\n// ~1,670 of ~1,680 prompt tokens reused', desc:'Only the user\'s own words are decoded. The grammar limits the answer to {"action", "slots"}, with the action drawn from the real action list, so the model cannot invent a tool.' },
+  { id:'l1-5', title:'Compact JSON → ClassifiedIntent', sub:'~12 tokens · ~2.9 s warm on the F34', bstyle:'solid', icon:'wave',
+    sig:'{"action": "set_alarm", "slots": {"time": "06:30"}}\n// domain looked up from the action', desc:'Measured on the 50-request eval: 38/50 right at a 2.9 s median when warm. Generation is blocking, not streamed; the screen shows a "working on it" card meanwhile.' },
+  { id:'l1-6', title:'unknown → IntentRecovery', sub:'closest real actions, offered as taps', bstyle:'solid',
+    sig:'IntentRecovery.closest(text, guessedDomain,\n  guessedAction, limit = 3): List<Entry>', desc:'Most of the model\'s misses come back as "unknown". Instead of a dead end, the user gets up to three real actions to tap.' },
+  { id:'l1-7', title:'→ TaskGraph / Orchestrator', sub:'crosses into orchestration', bstyle:'dashed',
+    sig:'RuleBasedTaskGraphBuilder.build(intent): TaskGraph\n// then SafetyEvaluator → executors', desc:'Hand-off boundary: the classified intent leaves the AI runtime and becomes a task graph that the safety gate and the tool executors run.' }
+];
+const LANE2 = [
+  { id:'l2-1', title:'AudioCapture', sub:'mic → 16 kHz mono PCM',
+    sig:'AudioRecord(…, SAMPLE_RATE_HZ = 16_000, …)', desc:'Tap the mic to start and Stop to finish; capture runs only while the listening overlay is open, at the 16 kHz rate Whisper expects, so there\'s no resampling.' },
+  { id:'l2-2', title:'WhisperTranscriber.transcribe()', sub:'recognizer built on first use, then kept',
+    sig:'override suspend fun transcribe(samples: FloatArray): String\n// recognizer by lazy { buildRecognizer() }', desc:'Too-short recordings are skipped, and decodes are serialized so two taps never run the model twice at once.' },
+  { id:'l2-3', title:'sherpa-onnx OfflineRecognizer', sub:'Whisper tiny.en INT8 · ONNX Runtime, CPU',
+    sig:'OfflineWhisperModelConfig(\n  encoder = "tiny.en-encoder.int8.onnx",\n  decoder = "tiny.en-decoder.int8.onnx")', desc:'English-only Whisper tiny, INT8 (encoder 13 MB, decoder 90 MB). Runs on the CPU: this Exynos 1280 has no working NNAPI backend for ONNX Runtime.' },
+  { id:'l2-4', title:'drop non-speech markers', sub:'[BLANK_AUDIO] → "I didn\'t catch that"',
+    sig:'// AgentFlow: speech-recognition non-speech\n// markers never reach the classifier', desc:'Whisper\'s markers for silence or noise would otherwise be classified as a request.' },
+  { id:'l2-5', title:'→ transcript to the rules', sub:'1.6 s for a short phrase (F34)',
+    sig:'controller.submitText(transcript)', desc:'Measured as a Piper → Whisper round trip on the F34: "testing one two three" came back as "Testing 1 2 3" in 1.6 s. Mishearings aren\'t fixable by rules.' }
+];
+const LANE3A = [
+  { id:'a1', title:'PiperSpeaker.speak(text)', sub:'spoken reply', sig:'override suspend fun speak(text: String)', desc:'Spoken output for replies.' },
+  { id:'a2', title:'sherpa-onnx OfflineTts', sub:'built on first use, kept', sig:'private val tts: OfflineTts by lazy { buildTts() }', desc:'espeak-ng data is copied out of the APK on first use, since the C library opens it from a real path.' },
+  { id:'a3', title:'Piper en_US-amy-low', sub:'VITS · 2 threads · CPU', sig:'OfflineTtsVitsModelConfig(model = "en_US-amy-low.onnx")\n// numThreads = 2', desc:'A 19 MB VITS voice on ONNX Runtime, CPU only.' },
+  { id:'a4', title:'16 kHz samples → AudioTrack', sub:'3.5 s for a short phrase (F34)', sig:'AudioTrack.Builder()…MODE_STATIC\ntrack.write(samples, …, WRITE_BLOCKING)', desc:'The whole clip is synthesized, then played. Measured at 3.5 s for "testing one two three".' }
+];
+const LANE3B = [
+  { id:'b1', title:'MiniLmEmbedder.embed(text)', sub:'every turn + every memory query', sig:'suspend fun embed(text: String): FloatArray', desc:'Backs Context DB tier 3: RoomConversationLog embeds every turn, and MemorySearchExecutor embeds each query.' },
+  { id:'b2', title:'HF tokenizer (Rust)', sub:'sentence-embeddings library', sig:'sentenceEmbedding.init(modelFilepath, tokenizerBytes, …)', desc:'A published Android library wraps ONNX Runtime and HuggingFace\'s Rust tokenizer, so there\'s no hand-written WordPiece.' },
+  { id:'b3', title:'ONNX Runtime — CPU', sub:'all-MiniLM-L6-v2', sig:'sentenceEmbedding.encode(text)', desc:'MiniLM forward pass on the CPU, with the same no-NNAPI finding as speech.' },
+  { id:'b4', title:'FloatArray(384)', sub:'normalized vector', sig:'// stored per turn via VectorCodec', desc:'A 384-dimension normalized sentence vector.' },
+  { id:'b5', title:'Room scan → cosine', sub:'brute force · memory_search', sig:'rows.map { it to cosineSimilarity(query, it.vector) }\n  .sortedByDescending { it.second }', desc:'A brute-force scan over the Room table, which is enough at one person\'s history size. There\'s no FAISS index.' }
+];
+const POLICIES = [
+  { id:'LOAD_ON_USE', key:'LOAD_ON_USE', color:'#00C2CB', action:'first request or start-up warm-up loads the model, restores saved prompt KV',
+    example:'Qwen2-VL-2B language model', why:'986 MB Q4_K_M file. In memory: a 934 MiB repacked weight copy for the faster CPU kernels, a 168 MiB KV cache (6,144 tokens) and a compute buffer. The app warms it up at start so the first request doesn\'t pay ~2 minutes of cold decode.', lm:'~1.2 GB', swap:'unloaded', headroom:'~1.2 GB' },
+  { id:'IDLE_UNLOAD_10_MIN', key:'IDLE_UNLOAD_10_MIN', color:'#FFB347', action:'no call for 10 min, or Android memory pressure → release()',
+    example:'Everything freed, prompt state kept on disk', why:'MainActivity releases the model at once on onTrimMemory(≥ RUNNING_LOW). The next request reloads it (~5–7 s mmap page-in) and restores the saved prompt state: about 11 s after an idle unload, against ~75 s before the state was saved to disk.', lm:'0', swap:'unloaded', headroom:'0' },
+  { id:'VISION_PER_PHOTO', key:'VISION_PER_PHOTO', color:'#64FFDA', action:'vision projector loads for a photo\'s re-reads, unloads straight after',
+    example:'mmproj Q8_0 · 677 MiB, file-backed', why:'A local llama.cpp patch maps the projector\'s weights read-only from the GGUF file, so under pressure the kernel can drop and re-read pages instead of the low-memory killer killing the app. Anonymous memory while re-reading went from ~1.85–2.03 GB to ~1.0–1.35 GB. Whole photo: 61 s median (OCR 2.6 s, re-read 42.5 s, extraction 12.1 s).', lm:'~1.2 GB', swap:'+677 MiB mapped', headroom:'~1.0–1.35 GB' },
+  { id:'LAZY_KEPT', key:'LAZY_KEPT (ONNX)', color:'#9B6BF0', action:'Whisper, Piper, MiniLM and PP-OCRv5 are built on first use and kept',
+    example:'Small ONNX models beside the LLM', why:'Whisper tiny.en 103 MB, Piper amy-low 19 MB, MiniLM 90 MB and PP-OCRv5 21 MB on disk. They run on ONNX Runtime threads on the same CPU as llama.cpp. Their memory hasn\'t been measured separately.', lm:'~1.2 GB', swap:'unloaded', headroom:'not measured' }
+];
+class Component extends DCLogic {
+  state = { sel:{ kind:'node', laneKey:'LLM', id:'l1-4' } };
+
+  pickNode(laneKey, node){ this.setState({ sel:{ kind:'node', laneKey, id:node.id, node } }); }
+  pickPolicy(p){ this.setState({ sel:{ kind:'policy', laneKey:null, id:p.id, policy:p } }); }
+
+  laneOf(id){
+    if(id && id.startsWith('l1')) return 'LLM';
+    if(id && id.startsWith('l2')) return 'STT';
+    return 'EMB';
+  }
+
+  decorate(list, laneKey, accent){
+    const sel = this.state.sel;
+    return list.map((n,i) => {
+      const on = sel.kind==='node' && sel.id===n.id;
+      return { ...n, num:i+1, arrow: i < list.length-1,
+        onSel: () => this.pickNode(laneKey, n),
+        bstyle: n.bstyle==='dashed' ? 'dashed' : 'solid',
+        bg: on ? '#132a4f' : '#112240',
+        border: on ? accent : '#1A2E4A',
+        shadow: on ? '0 0 16px -4px '+accent : '0 2px 8px rgba(0,0,0,0.2)',
+        iconEl: n.icon ? React.createElement('span',{ dangerouslySetInnerHTML:{ __html: ICON[n.icon] } }) : null
+      };
+    });
+  }
+
+  inspectorEl(){
+    const h = React.createElement;
+    const sel = this.state.sel;
+
+    if(sel.kind==='policy'){
+      const p = sel.policy;
+      return h('div', { style:{ height:'100%', background:'#112240', border:'1px solid '+p.color+'66', borderRadius:14, padding:'14px 16px', boxShadow:'0 3px 12px rgba(0,0,0,0.25)', display:'flex', flexDirection:'column' } },
+        h('div', { style:{ fontFamily:'Consolas,monospace', fontSize:8.5, letterSpacing:'3px', color:p.color, textTransform:'uppercase', marginBottom:7 } }, 'Policy · '+p.key),
+        h('div', { style:{ fontFamily:'Georgia,serif', fontWeight:700, fontSize:16, color:'#E6F1FF' } }, p.example),
+        h('div', { style:{ fontSize:12, color:'#CCD6F6', lineHeight:1.5, marginTop:9 } }, p.why)
+      );
+    }
+    const n = sel.node || LANE1[3];
+    const accent = sel.laneKey==='STT' ? '#9B6BF0' : (sel.laneKey==='EMB' ? '#64FFDA' : '#00C2CB');
+    return h('div', { style:{ height:'100%', background:'#112240', border:'1px solid '+accent+'66', borderRadius:14, padding:'14px 16px', boxShadow:'0 3px 12px rgba(0,0,0,0.25)', display:'flex', flexDirection:'column' } },
+      h('div', { style:{ fontFamily:'Consolas,monospace', fontSize:8.5, letterSpacing:'3px', color:accent, textTransform:'uppercase', marginBottom:7 } }, (sel.laneKey||'LLM')+' path · Kotlin signature'),
+      h('div', { style:{ fontFamily:'Georgia,serif', fontWeight:700, fontSize:15, color:'#E6F1FF' } }, n.title),
+      h('pre', { style:{ margin:'9px 0 0', background:'#08111C', border:'1px solid #1A2E4A', borderRadius:9, padding:'9px 11px', fontFamily:'Consolas,monospace', fontSize:11, lineHeight:1.5, color:'#CCD6F6', whiteSpace:'pre-wrap' } }, n.sig),
+      h('div', { style:{ fontSize:11.5, color:'#8892B0', lineHeight:1.45, marginTop:9 } }, n.desc)
+    );
+  }
+
+  renderVals(){
+    const sel = this.state.sel;
+    const activeLane = sel.kind==='node' ? sel.laneKey : null;
+    const dim = (k) => activeLane && activeLane!==k ? 0.32 : 1;
+    const selPolicy = sel.kind==='policy' ? sel.policy : null;
+    return {
+      lane1: this.decorate(LANE1, 'LLM', '#00C2CB'),
+      lane2: this.decorate(LANE2, 'STT', '#9B6BF0'),
+      lane3a: this.decorate(LANE3A, 'EMB', '#64FFDA'),
+      lane3b: this.decorate(LANE3B, 'EMB', '#64FFDA'),
+      dimLLM: dim('LLM'), dimSTT: dim('STT'), dimEMB: dim('EMB'),
+      policies: POLICIES.map(p => ({ ...p,
+        onSel:()=>this.pickPolicy(p),
+        bg: selPolicy&&selPolicy.id===p.id ? '#132a4f' : '#112240',
+        border: selPolicy&&selPolicy.id===p.id ? p.color : '#1A2E4A' })),
+      inspector: this.inspectorEl(),
+      lmVal: selPolicy ? selPolicy.lm : '~1.2 GB',
+      swapVal: selPolicy ? selPolicy.swap : 'unloaded',
+      swapColor: (selPolicy && selPolicy.id==='VISION_PER_PHOTO') ? '#64FFDA' : '#8892B0',
+      headroom: selPolicy ? selPolicy.headroom : '~1.2 GB'
+    };
+  }
+}
+</script>
+</body>
+</html>

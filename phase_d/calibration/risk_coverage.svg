@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 440" width="680" height="440" font-family="Calibri, system-ui, sans-serif">
+<rect width="680" height="440" fill="#fcfcfb"/>
+<text x="64" y="24" font-size="15" font-weight="600" fill="#1f1f1d">OCR confidence gate: selective risk vs coverage</text>
+<text x="64" y="40" font-size="11.5" fill="#5f5e58">Each point is one τ (step 0.05); solid ring = deployed τ 0.55, dashed ring = recommended PaddleOCR τ 0.87. Lower-right is better.</text>
+<line x1="64" x2="530" y1="384.0" y2="384.0" stroke="#e6e5e0" stroke-width="1"/>
+<text x="56" y="388.0" font-size="11" fill="#5f5e58" text-anchor="end">0.0</text>
+<line x1="64" x2="530" y1="336.0" y2="336.0" stroke="#e6e5e0" stroke-width="1"/>
+<text x="56" y="340.0" font-size="11" fill="#5f5e58" text-anchor="end">0.1</text>
+<line x1="64" x2="530" y1="288.0" y2="288.0" stroke="#e6e5e0" stroke-width="1"/>
+<text x="56" y="292.0" font-size="11" fill="#5f5e58" text-anchor="end">0.2</text>
+<line x1="64" x2="530" y1="240.0" y2="240.0" stroke="#e6e5e0" stroke-width="1"/>
+<text x="56" y="244.0" font-size="11" fill="#5f5e58" text-anchor="end">0.3</text>
+<line x1="64" x2="530" y1="192.0" y2="192.0" stroke="#e6e5e0" stroke-width="1"/>
+<text x="56" y="196.0" font-size="11" fill="#5f5e58" text-anchor="end">0.4</text>
+<line x1="64" x2="530" y1="144.0" y2="144.0" stroke="#e6e5e0" stroke-width="1"/>
+<text x="56" y="148.0" font-size="11" fill="#5f5e58" text-anchor="end">0.5</text>
+<line x1="64" x2="530" y1="96.0" y2="96.0" stroke="#e6e5e0" stroke-width="1"/>
+<text x="56" y="100.0" font-size="11" fill="#5f5e58" text-anchor="end">0.6</text>
+<line x1="64" x2="530" y1="48.0" y2="48.0" stroke="#e6e5e0" stroke-width="1"/>
+<text x="56" y="52.0" font-size="11" fill="#5f5e58" text-anchor="end">0.7</text>
+<text x="64.0" y="402" font-size="11" fill="#5f5e58" text-anchor="middle">0.0</text>
+<text x="157.2" y="402" font-size="11" fill="#5f5e58" text-anchor="middle">0.2</text>
+<text x="250.4" y="402" font-size="11" fill="#5f5e58" text-anchor="middle">0.4</text>
+<text x="343.6" y="402" font-size="11" fill="#5f5e58" text-anchor="middle">0.6</text>
+<text x="436.8" y="402" font-size="11" fill="#5f5e58" text-anchor="middle">0.8</text>
+<text x="530.0" y="402" font-size="11" fill="#5f5e58" text-anchor="middle">1.0</text>
+<line x1="64" x2="530" y1="384" y2="384" stroke="#8a8980"/>
+<text x="297.0" y="426" font-size="12" fill="#1f1f1d" text-anchor="middle">Coverage (fraction of captures passed to extraction)</text>
+<text transform="translate(18 216.0) rotate(-90)" font-size="12" fill="#1f1f1d" text-anchor="middle">Selective risk (accepted with inadequate OCR)</text>
+<polyline points="530.0,96.0 518.3,100.9 518.3,100.9 518.3,100.9 506.7,106.1 506.7,106.1 483.4,117.3 413.5,160.0 366.9,199.4 331.9,237.9 320.3,231.3 273.7,277.3 250.4,264.0 227.1,246.9 192.2,296.7 133.9,384.0 98.9,384.0 98.9,384.0" fill="none" stroke="#2a78d6" stroke-width="2" stroke-dasharray="" stroke-linejoin="round"/>
+<circle cx="530.0" cy="96.0" r="4.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>Tesseract τ=0.00: coverage 1.00, risk 0.60, good captures rejected 0%</title></circle>
+<circle cx="518.3" cy="100.9" r="4.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>Tesseract τ=0.05: coverage 0.97, risk 0.59, good captures rejected 0%</title></circle>
+<circle cx="506.7" cy="106.1" r="4.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>Tesseract τ=0.20: coverage 0.95, risk 0.58, good captures rejected 0%</title></circle>
+<circle cx="483.4" cy="117.3" r="4.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>Tesseract τ=0.30: coverage 0.90, risk 0.56, good captures rejected 0%</title></circle>
+<circle cx="413.5" cy="160.0" r="4.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>Tesseract τ=0.35: coverage 0.75, risk 0.47, good captures rejected 0%</title></circle>
+<circle cx="366.9" cy="199.4" r="4.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>Tesseract τ=0.40: coverage 0.65, risk 0.38, good captures rejected 0%</title></circle>
+<circle cx="331.9" cy="237.9" r="4.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>Tesseract τ=0.45: coverage 0.57, risk 0.30, good captures rejected 0%</title></circle>
+<circle cx="320.3" cy="231.3" r="4.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>Tesseract τ=0.50: coverage 0.55, risk 0.32, good captures rejected 6%</title></circle>
+<circle cx="273.7" cy="277.3" r="9" fill="none" stroke="#1f1f1d" stroke-width="1.5"/>
+<circle cx="273.7" cy="277.3" r="4.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>Tesseract τ=0.55: coverage 0.45, risk 0.22, good captures rejected 12%</title></circle>
+<circle cx="250.4" cy="264.0" r="4.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>Tesseract τ=0.60: coverage 0.40, risk 0.25, good captures rejected 25%</title></circle>
+<circle cx="227.1" cy="246.9" r="4.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>Tesseract τ=0.65: coverage 0.35, risk 0.29, good captures rejected 38%</title></circle>
+<circle cx="192.2" cy="296.7" r="4.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>Tesseract τ=0.70: coverage 0.28, risk 0.18, good captures rejected 44%</title></circle>
+<circle cx="133.9" cy="384.0" r="4.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>Tesseract τ=0.75: coverage 0.15, risk 0.00, good captures rejected 62%</title></circle>
+<circle cx="98.9" cy="384.0" r="4.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>Tesseract τ=0.80: coverage 0.07, risk 0.00, good captures rejected 81%</title></circle>
+<text x="542.0" y="100.0" font-size="12" font-weight="600" fill="#1f1f1d">Tesseract</text>
+<polyline points="530.0,217.8 530.0,217.8 530.0,217.8 530.0,217.8 530.0,217.8 530.0,217.8 530.0,217.8 530.0,217.8 530.0,217.8 521.0,224.0 521.0,224.0 521.0,224.0 521.0,224.0 521.0,224.0 521.0,224.0 521.0,224.0 503.1,217.5 494.2,224.0 431.4,278.6 359.7,311.3 171.5,384.0" fill="none" stroke="#eb6834" stroke-width="2" stroke-dasharray="6 4" stroke-linejoin="round"/>
+<rect x="526.0" y="213.8" width="8" height="8" rx="1" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>PaddleOCR PP-OCRv5 τ=0.00: coverage 1.00, risk 0.35, good captures rejected 0%</title></rect>
+<rect x="517.0" y="220.0" width="8" height="8" rx="1" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>PaddleOCR PP-OCRv5 τ=0.45: coverage 0.98, risk 0.33, good captures rejected 0%</title></rect>
+<circle cx="521.0" cy="224.0" r="9" fill="none" stroke="#1f1f1d" stroke-width="1.5"/>
+<rect x="517.0" y="220.0" width="8" height="8" rx="1" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>PaddleOCR PP-OCRv5 τ=0.55: coverage 0.98, risk 0.33, good captures rejected 0%</title></rect>
+<rect x="499.1" y="213.5" width="8" height="8" rx="1" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>PaddleOCR PP-OCRv5 τ=0.80: coverage 0.94, risk 0.35, good captures rejected 6%</title></rect>
+<rect x="490.2" y="220.0" width="8" height="8" rx="1" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>PaddleOCR PP-OCRv5 τ=0.85: coverage 0.92, risk 0.33, good captures rejected 6%</title></rect>
+<circle cx="431.4" cy="278.6" r="9" fill="none" stroke="#1f1f1d" stroke-width="1.5" stroke-dasharray="3 2"/>
+<rect x="427.4" y="274.6" width="8" height="8" rx="1" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>PaddleOCR PP-OCRv5 τ=0.87: coverage 0.79, risk 0.22, good captures rejected 6%</title></rect>
+<rect x="355.7" y="307.3" width="8" height="8" rx="1" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>PaddleOCR PP-OCRv5 τ=0.90: coverage 0.63, risk 0.15, good captures rejected 18%</title></rect>
+<rect x="167.5" y="380.0" width="8" height="8" rx="1" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>PaddleOCR PP-OCRv5 τ=0.95: coverage 0.23, risk 0.00, good captures rejected 65%</title></rect>
+<text x="542.0" y="221.8" font-size="12" font-weight="600" fill="#1f1f1d">PaddleOCR PP-OCRv5</text>
+<text x="227.7" y="267.3" font-size="11" fill="#5f5e58">τ 0.55</text>
+<text x="93.9" y="374.0" font-size="11" fill="#5f5e58">τ 0.75</text>
+<text x="425.0" y="212.0" font-size="11" fill="#5f5e58">τ 0.55 (no-op)</text>
+<text x="443.4" y="282.6" font-size="11" fill="#5f5e58">τ 0.87</text>
+<text x="369.7" y="315.3" font-size="11" fill="#5f5e58">τ 0.90</text>
+<text x="181.5" y="376.0" font-size="11" fill="#5f5e58">τ 0.95</text>
+<line x1="550" x2="576" y1="58" y2="58" stroke="#2a78d6" stroke-width="2" stroke-dasharray=""/>
+<text x="582" y="62" font-size="11.5" fill="#1f1f1d">Tesseract</text>
+<line x1="550" x2="576" y1="80" y2="80" stroke="#eb6834" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="582" y="84" font-size="11.5" fill="#1f1f1d">PaddleOCR</text>
+</svg>

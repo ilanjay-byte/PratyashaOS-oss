@@ -1,0 +1,43 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: #060911;
+  font-family: Calibri, 'Segoe UI', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  padding: 24px 0;
+}
+
+::selection {
+  background: rgba(0, 194, 203, 0.3);
+  color: #fff;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+}
+
+.mono {
+  font-family: Consolas, monospace;
+}
+
+.pill {
+  font-family: Consolas, monospace;
+  border-radius: 6px;
+  padding: 3px 7px;
+  white-space: nowrap;
+}

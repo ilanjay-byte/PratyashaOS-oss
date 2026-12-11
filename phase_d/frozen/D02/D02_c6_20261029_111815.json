@@ -1,0 +1,20 @@
+{
+ "doc": "D02",
+ "capture": 6,
+ "build": "f1f56f0",
+ "time": "2026-10-29 11:18:15.851",
+ "condition": "clean",
+ "photo_device_file": "1793252895852_8f22cfae-f437-47a0-bd2f-a1544bf25450.jpg",
+ "doc_confidence": 0.96619743,
+ "gate_tau": 0.87,
+ "gate_passed": true,
+ "outcome": "extracted",
+ "gemma_raw": "[{\"name\": \"Cap.\", \"dose\": \"40mg\", \"timesPerDay\": 1, \"durationDays\": 14} ]",
+ "backstop_dropped": [
+  "Cap."
+ ],
+ "proposed_count": 0,
+ "final_cards": [],
+ "gemma_attribution": "sequential",
+ "notes": []
+}

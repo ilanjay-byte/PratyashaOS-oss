@@ -1,0 +1,242 @@
+alias	id
+alasande	recipe:lobia_curry
+almond	fndds:2707485
+aloo	recipe:aloo_sabzi
+aloo bhaji	recipe:aloo_sabzi
+aloo bonda	recipe:bonda
+aloo fry	recipe:aloo_sabzi
+aloo sabzi	recipe:aloo_sabzi
+americano	fndds:2710375
+anda	fndds:2707154
+annam	fndds:2708408
+appalam	fndds:2707429
+apple	fndds:2709215
+aval	recipe:poha
+avalakki	recipe:poha
+bajji	fndds:2710066
+banana	fndds:2709224
+barfi	recipe:barfi
+batata bhaji	recipe:aloo_sabzi
+batata poha	recipe:poha
+batata vada	recipe:bonda
+bhajji	fndds:2710066
+biryani	fndds:2708985
+biscuit	fndds:2707801
+black coffee	fndds:2710375
+black eyed bean curry	recipe:lobia_curry
+black eyed beans	recipe:lobia_curry
+black tea	fndds:2710488
+boiled egg	fndds:2707154
+bonda	recipe:bonda
+boondi raita	recipe:raita
+bread	fndds:2707598
+brown bread	fndds:2707720
+brown rice	fndds:2708414
+burfi	recipe:barfi
+butter paneer	recipe:paneer_butter_masala
+buttermilk	recipe:chaas
+cashew barfi	recipe:kaju_katli
+chaas	recipe:chaas
+chai	recipe:chai
+chakli	recipe:murukku
+chakri	recipe:murukku
+chana	recipe:chole
+chana masala	recipe:chole
+channa	recipe:chole
+chapathi	fndds:2707713
+chapati	fndds:2707713
+chappathi	fndds:2707713
+chappati	fndds:2707713
+chawal	fndds:2708408
+chhaas	recipe:chaas
+chhole	recipe:chole
+chicken biryani	fndds:2706538
+chicken curry	fndds:2706437
+chickpea curry	recipe:chole
+chocolate barfi	recipe:barfi
+chole	recipe:chole
+chutney	fndds:2709309
+coconut chutney	fndds:2709309
+coffee	recipe:filter_coffee
+coffee with milk	recipe:filter_coffee
+coffee without milk	fndds:2710375
+cucumber	fndds:2709784
+cucumber raita	recipe:raita
+cumin rice	recipe:jeera_rice
+curd	fndds:2705418
+curd rice	recipe:curd_rice
+cutting chai	recipe:chai
+daal	fndds:2707427
+daddojanam	recipe:curd_rice
+dahi	fndds:2705418
+dahi chawal	recipe:curd_rice
+dal	fndds:2707427
+dal fry	fndds:2707427
+dal tadka	fndds:2707427
+dhaal	fndds:2707427
+dhal	fndds:2707427
+dosa	fndds:2708347
+dosai	fndds:2708347
+egg	fndds:2707154
+espresso	fndds:2710375
+filter coffee	recipe:filter_coffee
+fish curry	fndds:2706460
+fried egg	fndds:2707158
+fulka	fndds:2707713
+ghee	fndds:2710168
+ghee rice	recipe:jeera_rice
+ginger tea	recipe:chai
+grape	fndds:2709237
+green tea	fndds:2710490
+hakka noodle	fndds:2710069
+idli	fndds:2708346
+idly	fndds:2708346
+jeera rice	recipe:jeera_rice
+kaapi	recipe:filter_coffee
+kabuli chana	recipe:chole
+kadhi	recipe:kadhi
+kadhi chawal	recipe:kadhi
+kadi	recipe:kadhi
+kaju barfi	recipe:kaju_katli
+kaju burfi	recipe:kaju_katli
+kaju katli	recipe:kaju_katli
+kaju katri	recipe:kaju_katli
+kanda poha	recipe:poha
+kapi	recipe:filter_coffee
+karamani	recipe:lobia_curry
+karamani kuzhambu	recipe:lobia_curry
+kerala rice	fndds:2708414
+khara pongal	recipe:pongal
+kheer	recipe:kheer
+khichdi	recipe:khichdi
+khichri	recipe:khichdi
+khoa barfi	recipe:barfi
+kichdi	recipe:khichdi
+kidney bean curry	recipe:rajma
+lassi	recipe:lassi
+latte	fndds:2710386
+lemon tea	fndds:2710488
+lentil	fndds:2707427
+lobia	recipe:lobia_curry
+lobia curry	recipe:lobia_curry
+lobia masala	recipe:lobia_curry
+majjige	recipe:chaas
+majjige huli	recipe:kadhi
+majjige pulusu	recipe:kadhi
+mango	fndds:2709242
+mango lassi	recipe:lassi
+masala chaas	recipe:chaas
+masala chai	recipe:chai
+masala dosa	fndds:2709129
+matta rice	fndds:2708414
+mawa barfi	recipe:barfi
+medu vada	fndds:2709130
+methi paratha	recipe:thepla
+methi roti	recipe:thepla
+methi thepla	recipe:thepla
+milk	fndds:2705385
+milk barfi	recipe:barfi
+milk coffee	recipe:filter_coffee
+milk tea	recipe:chai
+mithai	recipe:barfi
+moong dal	fndds:2707427
+moong dal khichdi	recipe:khichdi
+mor	recipe:chaas
+mor kulambu	recipe:kadhi
+mor kuzhambu	recipe:kadhi
+mosaranna	recipe:curd_rice
+mosaru	fndds:2705418
+murukku	recipe:murukku
+muruku	recipe:murukku
+mutton biryani	fndds:2706490
+mysore bonda	recipe:bonda
+naan	fndds:2707613
+neer mor	recipe:chaas
+noodle	fndds:2708352
+oatmeal	fndds:2708380
+oats	fndds:2708380
+omelet	fndds:2707200
+omelette	fndds:2707200
+orange	fndds:2709171
+orange juice	fndds:2709186
+paal payasam	recipe:kheer
+pakoda	fndds:2710066
+pakora	fndds:2710066
+palak paneer	fndds:2709631
+palya	fndds:2710067
+paneer	fndds:2705740
+paneer butter masala	recipe:paneer_butter_masala
+paneer makhani	recipe:paneer_butter_masala
+paneer masala	recipe:paneer_butter_masala
+papad	fndds:2707429
+papadum	fndds:2707429
+parantha	fndds:2707715
+paratha	fndds:2707715
+paruppu	fndds:2707427
+payasam	recipe:kheer
+peanut	fndds:2707512
+phulka	fndds:2707713
+pilaf	fndds:2709077
+plain dosa	fndds:2708347
+plain rice	fndds:2708408
+poha	recipe:poha
+pohe	recipe:poha
+pongal	recipe:pongal
+poori	fndds:2707714
+poriyal	fndds:2710067
+potato bonda	recipe:bonda
+potato curry	recipe:aloo_sabzi
+potato fry	recipe:aloo_sabzi
+potato sabzi	recipe:aloo_sabzi
+pulao	fndds:2709077
+puri	fndds:2707714
+ragi ambli	recipe:ragi_malt
+ragi drink	recipe:ragi_malt
+ragi java	recipe:ragi_malt
+ragi kanji	recipe:ragi_malt
+ragi malt	recipe:ragi_malt
+ragi porridge	recipe:ragi_malt
+raita	recipe:raita
+rajma	recipe:rajma
+rajma curry	recipe:rajma
+rajma masala	recipe:rajma
+rasam	recipe:rasam
+red rice	fndds:2708414
+rice	fndds:2708408
+rice kheer	recipe:kheer
+roti	fndds:2707713
+saaru	recipe:rasam
+sabji	fndds:2710067
+sabzi	fndds:2710067
+sambar	fndds:2707430
+sambhar	fndds:2707430
+samosa	fndds:2708730
+sandwich	fndds:2706880
+scrambled egg	fndds:2707200
+shahi paneer	recipe:paneer_butter_masala
+steamed rice	fndds:2708408
+subzi	fndds:2710067
+sweet lassi	recipe:lassi
+tea	recipe:chai
+tea with milk	recipe:chai
+tea without milk	fndds:2710488
+thayir	fndds:2705418
+thayir sadam	recipe:curd_rice
+thenkuzhal	recipe:murukku
+thepla	recipe:thepla
+tomato rasam	recipe:rasam
+toor dal	fndds:2707427
+upma	fndds:2709128
+uppittu	fndds:2709128
+vada	fndds:2709130
+vadai	fndds:2709130
+veg biryani	fndds:2708985
+veg curry	fndds:2710067
+vegetable biryani	fndds:2708985
+vegetable curry	fndds:2710067
+ven pongal	recipe:pongal
+wheat bread	fndds:2707720
+white bread	fndds:2707598
+white rice	fndds:2708408
+yoghurt	fndds:2705418
+yogurt	fndds:2705418

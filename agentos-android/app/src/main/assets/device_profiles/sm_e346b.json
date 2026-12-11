@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "deviceModel": "SM-E346B",
+  "aiDelegateId": "cpu",
+  "sensorChannels": [
+    "TYPE_ACCELEROMETER",
+    "TYPE_GYROSCOPE",
+    "TYPE_LIGHT",
+    "TYPE_PROXIMITY",
+    "TYPE_STEP_COUNTER"
+  ],
+  "cameraProfileId": "f34-main-50mp",
+  "ramCeilingMb": 453
+}

@@ -1,0 +1,11 @@
+{
+ "load_s": 3.15590763092041,
+ "mem_available_before_kb": 2748260,
+ "pid": "18065",
+ "after_load_rss_kb": 634128,
+ "after_load_hwm_kb": 634128,
+ "end_rss_kb": 693108,
+ "end_hwm_kb": 728436,
+ "mem_available_end_kb": 2202368,
+ "model": "gemma"
+}

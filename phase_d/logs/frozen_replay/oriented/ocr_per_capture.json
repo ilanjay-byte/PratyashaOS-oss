@@ -1,0 +1,670 @@
+[
+ {
+  "capture_id": "D02_c1_20261029_110943",
+  "doc": "D02",
+  "tier": "clear",
+  "n": 1,
+  "axis": [
+   "Pantoprazole"
+  ],
+  "rot": [
+   "Pantoprazole"
+  ],
+  "axis_conf": 0.9474,
+  "rot_conf": 0.9656598576269914
+ },
+ {
+  "capture_id": "D01_c4_20261029_111014",
+  "doc": "D01",
+  "tier": "clear",
+  "n": 2,
+  "axis": [
+   "Metformin",
+   "Atorvastatin"
+  ],
+  "rot": [
+   "Metformin",
+   "Atorvastatin"
+  ],
+  "axis_conf": 0.9595,
+  "rot_conf": 0.9575634677906084
+ },
+ {
+  "capture_id": "D01_c5_20261029_111111",
+  "doc": "D01",
+  "tier": "clear",
+  "n": 2,
+  "axis": [
+   "Metformin",
+   "Atorvastatin"
+  ],
+  "rot": [
+   "Metformin",
+   "Atorvastatin"
+  ],
+  "axis_conf": 0.9182,
+  "rot_conf": 0.9579119694262818
+ },
+ {
+  "capture_id": "D01_c6_20261029_111133",
+  "doc": "D01",
+  "tier": "clear",
+  "n": 2,
+  "axis": [
+   "Metformin",
+   "Atorvastatin"
+  ],
+  "rot": [
+   "Metformin",
+   "Atorvastatin"
+  ],
+  "axis_conf": 0.9566,
+  "rot_conf": 0.9523631701792094
+ },
+ {
+  "capture_id": "D02_c2_20261029_111301",
+  "doc": "D02",
+  "tier": "clear",
+  "n": 1,
+  "axis": [
+   "Pantoprazole"
+  ],
+  "rot": [
+   "Pantoprazole"
+  ],
+  "axis_conf": 0.9622,
+  "rot_conf": 0.9591040316380952
+ },
+ {
+  "capture_id": "D02_c3_20261029_111325",
+  "doc": "D02",
+  "tier": "clear",
+  "n": 1,
+  "axis": [
+   "Pantoprazole"
+  ],
+  "rot": [
+   "Pantoprazole"
+  ],
+  "axis_conf": 0.9617,
+  "rot_conf": 0.9571808508048905
+ },
+ {
+  "capture_id": "D02_c4_20261029_111615",
+  "doc": "D02",
+  "tier": "clear",
+  "n": 1,
+  "axis": [
+   "Pantoprazole"
+  ],
+  "rot": [
+   "Pantoprazole"
+  ],
+  "axis_conf": 0.9652,
+  "rot_conf": 0.9655780484867428
+ },
+ {
+  "capture_id": "D02_c5_20261029_111639",
+  "doc": "D02",
+  "tier": "clear",
+  "n": 1,
+  "axis": [
+   "Pantoprazole"
+  ],
+  "rot": [
+   "Pantoprazole"
+  ],
+  "axis_conf": 0.9556,
+  "rot_conf": 0.9628329639668232
+ },
+ {
+  "capture_id": "D02_c6_20261029_111815",
+  "doc": "D02",
+  "tier": "clear",
+  "n": 1,
+  "axis": [
+   "Pantoprazole"
+  ],
+  "rot": [
+   "Pantoprazole"
+  ],
+  "axis_conf": 0.9662,
+  "rot_conf": 0.9577256385042276
+ },
+ {
+  "capture_id": "D02_c7_20261029_111838",
+  "doc": "D02",
+  "tier": "clear",
+  "n": 1,
+  "axis": [
+   "Pantoprazole"
+  ],
+  "rot": [
+   "Pantoprazole"
+  ],
+  "axis_conf": 0.9392,
+  "rot_conf": 0.9635454608010245
+ },
+ {
+  "capture_id": "D03_c1_20261029_112609",
+  "doc": "D03",
+  "tier": "clear",
+  "n": 2,
+  "axis": [],
+  "rot": [
+   "Azithromycin",
+   "Cetirizine"
+  ],
+  "axis_conf": 0.8845,
+  "rot_conf": 0.9486360034246123
+ },
+ {
+  "capture_id": "D03_c2_20261029_112639",
+  "doc": "D03",
+  "tier": "clear",
+  "n": 2,
+  "axis": [
+   "Azithromycin",
+   "Cetirizine"
+  ],
+  "rot": [
+   "Azithromycin",
+   "Cetirizine"
+  ],
+  "axis_conf": 0.9196,
+  "rot_conf": 0.9538516459010896
+ },
+ {
+  "capture_id": "D03_c3_20261029_112715",
+  "doc": "D03",
+  "tier": "clear",
+  "n": 2,
+  "axis": [
+   "Azithromycin",
+   "Cetirizine"
+  ],
+  "rot": [
+   "Azithromycin",
+   "Cetirizine"
+  ],
+  "axis_conf": 0.9422,
+  "rot_conf": 0.9591053094567552
+ },
+ {
+  "capture_id": "D04_c1_20261029_112900",
+  "doc": "D04",
+  "tier": "clear",
+  "n": 2,
+  "axis": [
+   "Amlodipine",
+   "Telmisartan"
+  ],
+  "rot": [
+   "Amlodipine",
+   "Telmisartan"
+  ],
+  "axis_conf": 0.9495,
+  "rot_conf": 0.9552376541791786
+ },
+ {
+  "capture_id": "D04_c2_20261029_112952",
+  "doc": "D04",
+  "tier": "clear",
+  "n": 2,
+  "axis": [
+   "Amlodipine",
+   "Telmisartan"
+  ],
+  "rot": [
+   "Amlodipine",
+   "Telmisartan"
+  ],
+  "axis_conf": 0.9357,
+  "rot_conf": 0.9620611708201663
+ },
+ {
+  "capture_id": "D04_c3_20261029_113034",
+  "doc": "D04",
+  "tier": "clear",
+  "n": 2,
+  "axis": [
+   "Amlodipine",
+   "Telmisartan"
+  ],
+  "rot": [
+   "Amlodipine",
+   "Telmisartan"
+  ],
+  "axis_conf": 0.955,
+  "rot_conf": 0.9551174565166786
+ },
+ {
+  "capture_id": "D05_c1_20261029_113143",
+  "doc": "D05",
+  "tier": "clear",
+  "n": 1,
+  "axis": [
+   "Paracetamol"
+  ],
+  "rot": [
+   "Paracetamol"
+  ],
+  "axis_conf": 0.9456,
+  "rot_conf": 0.9623362530727644
+ },
+ {
+  "capture_id": "D05_c2_20261029_113207",
+  "doc": "D05",
+  "tier": "clear",
+  "n": 1,
+  "axis": [
+   "Paracetamol"
+  ],
+  "rot": [
+   "Paracetamol"
+  ],
+  "axis_conf": 0.9389,
+  "rot_conf": 0.9646056741476059
+ },
+ {
+  "capture_id": "D05_c3_20261029_113236",
+  "doc": "D05",
+  "tier": "clear",
+  "n": 1,
+  "axis": [
+   "Paracetamol"
+  ],
+  "rot": [
+   "Paracetamol"
+  ],
+  "axis_conf": 0.9304,
+  "rot_conf": 0.9685906433575863
+ },
+ {
+  "capture_id": "D06_c1_20261029_113345",
+  "doc": "D06",
+  "tier": "clear",
+  "n": 1,
+  "axis": [
+   "Montelukast/Levocetirizine"
+  ],
+  "rot": [
+   "Montelukast/Levocetirizine"
+  ],
+  "axis_conf": 0.9567,
+  "rot_conf": 0.958857798465976
+ },
+ {
+  "capture_id": "D06_c2_20261029_113409",
+  "doc": "D06",
+  "tier": "clear",
+  "n": 1,
+  "axis": [
+   "Montelukast/Levocetirizine"
+  ],
+  "rot": [
+   "Montelukast/Levocetirizine"
+  ],
+  "axis_conf": 0.9619,
+  "rot_conf": 0.9605519850925764
+ },
+ {
+  "capture_id": "D06_c3_20261029_113438",
+  "doc": "D06",
+  "tier": "clear",
+  "n": 1,
+  "axis": [],
+  "rot": [
+   "Montelukast/Levocetirizine"
+  ],
+  "axis_conf": 0.9074,
+  "rot_conf": 0.9641123709294818
+ },
+ {
+  "capture_id": "D07_c1_20261029_113629",
+  "doc": "D07",
+  "tier": "average",
+  "n": 1,
+  "axis": [],
+  "rot": [],
+  "axis_conf": 0.8968,
+  "rot_conf": 0.8922205295920932
+ },
+ {
+  "capture_id": "D07_c2_20261029_113657",
+  "doc": "D07",
+  "tier": "average",
+  "n": 1,
+  "axis": [],
+  "rot": [],
+  "axis_conf": 0.876,
+  "rot_conf": 0.8861607504742486
+ },
+ {
+  "capture_id": "D07_c3_20261029_113728",
+  "doc": "D07",
+  "tier": "average",
+  "n": 1,
+  "axis": [],
+  "rot": [],
+  "axis_conf": 0.8925,
+  "rot_conf": 0.8922576935078617
+ },
+ {
+  "capture_id": "D08_c1_20261029_113911",
+  "doc": "D08",
+  "tier": "average",
+  "n": 2,
+  "axis": [
+   "Shelcal",
+   "Aceclofenac"
+  ],
+  "rot": [
+   "Shelcal",
+   "Aceclofenac"
+  ],
+  "axis_conf": 0.8663,
+  "rot_conf": 0.8775969040757827
+ },
+ {
+  "capture_id": "D08_c2_20261029_113934",
+  "doc": "D08",
+  "tier": "average",
+  "n": 2,
+  "axis": [
+   "Shelcal",
+   "Aceclofenac"
+  ],
+  "rot": [
+   "Shelcal",
+   "Aceclofenac"
+  ],
+  "axis_conf": 0.8509,
+  "rot_conf": 0.8796437477836242
+ },
+ {
+  "capture_id": "D08_c3_20261029_114002",
+  "doc": "D08",
+  "tier": "average",
+  "n": 2,
+  "axis": [
+   "Shelcal"
+  ],
+  "rot": [
+   "Shelcal",
+   "Aceclofenac"
+  ],
+  "axis_conf": 0.8747,
+  "rot_conf": 0.8806897643450144
+ },
+ {
+  "capture_id": "D09_c1_20261029_114234",
+  "doc": "D09",
+  "tier": "average",
+  "n": 2,
+  "axis": [
+   "Pantoprazole",
+   "Amoxicillin"
+  ],
+  "rot": [
+   "Amoxicillin"
+  ],
+  "axis_conf": 0.8664,
+  "rot_conf": 0.8679331337321888
+ },
+ {
+  "capture_id": "D09_c2_20261029_114305",
+  "doc": "D09",
+  "tier": "average",
+  "n": 2,
+  "axis": [
+   "Pantoprazole",
+   "Amoxicillin"
+  ],
+  "rot": [],
+  "axis_conf": 0.8566,
+  "rot_conf": 0.873926553339096
+ },
+ {
+  "capture_id": "D09_c3_20261029_114335",
+  "doc": "D09",
+  "tier": "average",
+  "n": 2,
+  "axis": [],
+  "rot": [],
+  "axis_conf": 0.8432,
+  "rot_conf": 0.8653092211856074
+ },
+ {
+  "capture_id": "D10_c1_20261029_114502",
+  "doc": "D10",
+  "tier": "average",
+  "n": 1,
+  "axis": [],
+  "rot": [],
+  "axis_conf": 0.8754,
+  "rot_conf": 0.8758433663845062
+ },
+ {
+  "capture_id": "D10_c2_20261029_114529",
+  "doc": "D10",
+  "tier": "average",
+  "n": 1,
+  "axis": [],
+  "rot": [],
+  "axis_conf": 0.8856,
+  "rot_conf": 0.8635389948008108
+ },
+ {
+  "capture_id": "D10_c3_20261029_114557",
+  "doc": "D10",
+  "tier": "average",
+  "n": 1,
+  "axis": [],
+  "rot": [],
+  "axis_conf": 0.8902,
+  "rot_conf": 0.8705463057081101
+ },
+ {
+  "capture_id": "D11_c1_20261029_114936",
+  "doc": "D11",
+  "tier": "average",
+  "n": 3,
+  "axis": [],
+  "rot": [
+   "AVAS",
+   "Metformin",
+   "Losartan"
+  ],
+  "axis_conf": 0.8598,
+  "rot_conf": 0.8641896160060893
+ },
+ {
+  "capture_id": "D11_c2_20261029_114959",
+  "doc": "D11",
+  "tier": "average",
+  "n": 3,
+  "axis": [
+   "Losartan"
+  ],
+  "rot": [
+   "AVAS",
+   "Metformin",
+   "Losartan"
+  ],
+  "axis_conf": 0.8536,
+  "rot_conf": 0.8729951136548754
+ },
+ {
+  "capture_id": "D11_c3_20261029_115023",
+  "doc": "D11",
+  "tier": "average",
+  "n": 3,
+  "axis": [],
+  "rot": [
+   "AVAS",
+   "Metformin",
+   "Losartan"
+  ],
+  "axis_conf": 0.8634,
+  "rot_conf": 0.8601645946502685
+ },
+ {
+  "capture_id": "D12_c1_20261029_115212",
+  "doc": "D12",
+  "tier": "average",
+  "n": 1,
+  "axis": [
+   "Naproxen"
+  ],
+  "rot": [
+   "Naproxen"
+  ],
+  "axis_conf": 0.8355,
+  "rot_conf": 0.9011455455491709
+ },
+ {
+  "capture_id": "D12_c2_20261029_115238",
+  "doc": "D12",
+  "tier": "average",
+  "n": 1,
+  "axis": [
+   "Naproxen"
+  ],
+  "rot": [
+   "Naproxen"
+  ],
+  "axis_conf": 0.8846,
+  "rot_conf": 0.9000470988067663
+ },
+ {
+  "capture_id": "D12_c3_20261029_115303",
+  "doc": "D12",
+  "tier": "average",
+  "n": 1,
+  "axis": [
+   "Naproxen"
+  ],
+  "rot": [
+   "Naproxen"
+  ],
+  "axis_conf": 0.8504,
+  "rot_conf": 0.8957761908889911
+ },
+ {
+  "capture_id": "D13_c1_20261029_115436",
+  "doc": "D13",
+  "tier": "poor",
+  "n": 1,
+  "axis": [],
+  "rot": [
+   "Azithromycin"
+  ],
+  "axis_conf": 0.9002,
+  "rot_conf": 0.89528807173384
+ },
+ {
+  "capture_id": "D13_c2_20261029_115504",
+  "doc": "D13",
+  "tier": "poor",
+  "n": 1,
+  "axis": [],
+  "rot": [
+   "Azithromycin"
+  ],
+  "axis_conf": 0.9004,
+  "rot_conf": 0.8857135042470163
+ },
+ {
+  "capture_id": "D13_c3_20261029_115531",
+  "doc": "D13",
+  "tier": "poor",
+  "n": 1,
+  "axis": [],
+  "rot": [
+   "Azithromycin"
+  ],
+  "axis_conf": 0.8816,
+  "rot_conf": 0.8905106045697865
+ },
+ {
+  "capture_id": "D14_c1_20261029_115742",
+  "doc": "D14",
+  "tier": "poor",
+  "n": 1,
+  "axis": [],
+  "rot": [
+   "Nitrofurantoin"
+  ],
+  "axis_conf": 0.8718,
+  "rot_conf": 0.8747653513323537
+ },
+ {
+  "capture_id": "D14_c2_20261029_115807",
+  "doc": "D14",
+  "tier": "poor",
+  "n": 1,
+  "axis": [],
+  "rot": [
+   "Nitrofurantoin"
+  ],
+  "axis_conf": 0.8866,
+  "rot_conf": 0.8681865574225135
+ },
+ {
+  "capture_id": "D14_c3_20261029_115835",
+  "doc": "D14",
+  "tier": "poor",
+  "n": 1,
+  "axis": [],
+  "rot": [
+   "Nitrofurantoin"
+  ],
+  "axis_conf": 0.8862,
+  "rot_conf": 0.8706706205784287
+ },
+ {
+  "capture_id": "D15_c1_20261029_120039",
+  "doc": "D15",
+  "tier": "poor",
+  "n": 3,
+  "axis": [],
+  "rot": [
+   "Metformin",
+   "AVAS",
+   "Amlodipine"
+  ],
+  "axis_conf": 0.8235,
+  "rot_conf": 0.8471780927517475
+ },
+ {
+  "capture_id": "D15_c2_20261029_120159",
+  "doc": "D15",
+  "tier": "poor",
+  "n": 3,
+  "axis": [
+   "AVAS"
+  ],
+  "rot": [
+   "Metformin",
+   "AVAS",
+   "Amlodipine"
+  ],
+  "axis_conf": 0.8023,
+  "rot_conf": 0.8517385922419797
+ },
+ {
+  "capture_id": "D15_c3_20261029_120222",
+  "doc": "D15",
+  "tier": "poor",
+  "n": 3,
+  "axis": [],
+  "rot": [
+   "Metformin",
+   "AVAS",
+   "Amlodipine"
+  ],
+  "axis_conf": 0.8244,
+  "rot_conf": 0.8481011995987863
+ }
+]

@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#060911;font-family:Calibri,'Segoe UI',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  ::selection{background:rgba(0,194,203,0.3);color:#fff}
+  .srow{transition:border-color .15s ease,background .15s ease}
+  .srow:hover{border-color:rgba(0,194,203,0.55)!important;background:#132a4f!important;z-index:50!important}
+</style>
+</helmet>
+
+<div style="position:relative;width:1280px;height:900px;background:#0A0E1A;color:#CCD6F6;padding:26px 34px 22px;display:flex;flex-direction:column;overflow:hidden">
+
+  <!-- ===== HEADER ===== -->
+  <div style="flex-shrink:0;margin-bottom:18px">
+    <div style="font-family:Consolas,monospace;font-size:9px;letter-spacing:4px;color:#00C2CB;text-transform:uppercase">Native Capabilities Layer&nbsp;&nbsp;·&nbsp;&nbsp;Sensor Integration</div>
+    <div style="font-family:Georgia,serif;font-weight:700;font-size:30px;color:#E6F1FF;margin-top:9px;letter-spacing:-0.01em">Always-on sensors feed <span style="color:#00C2CB">AgentContext</span> at 1&#8202;Hz</div>
+    <div style="font-size:14px;color:#8892B0;margin-top:7px">SensorFusionService runs as a foreground service — sensors never block tool execution.</div>
+  </div>
+
+  <!-- ===== MAIN ===== -->
+  <div style="flex:1;display:flex;gap:28px;min-height:0">
+
+    <!-- ================= LEFT ================= -->
+    <div style="width:560px;flex-shrink:0;display:flex;flex-direction:column">
+      <div style="font-family:Consolas,monospace;font-size:9px;letter-spacing:4px;color:#00C2CB;text-transform:uppercase;margin-bottom:12px">Phase 1 Sensors in Scope</div>
+
+      <div style="display:flex;flex-direction:column;gap:8px">
+
+        <!-- Row 1 -->
+        <div class="srow" onMouseEnter="{{ onEnter1 }}" onMouseLeave="{{ onLeave }}" style="position:relative;height:80px;display:flex;align-items:center;gap:14px;background:#112240;border:1px solid #1A2E4A;border-radius:14px;padding:0 16px;box-shadow:0 3px 12px rgba(0,0,0,0.25);cursor:default;z-index:1">
+          <span style="width:32px;height:32px;border-radius:50%;background:rgba(0,194,203,0.16);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M3 13h4l2-7 4 14 2-7h6" stroke="#00C2CB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <div style="flex:1;min-width:0">
+            <div style="font-size:15px;color:#E6F1FF;font-weight:700;font-family:Calibri,system-ui,sans-serif">Accelerometer + Gyroscope</div>
+            <div style="font-family:Consolas,monospace;font-size:10px;color:#8892B0;margin-top:2px">Sensor.TYPE_ACCELEROMETER + TYPE_GYROSCOPE</div>
+            <div style="font-size:11.5px;color:#8892B0;margin-top:3px">→ ActivityState — speedKmh only trusted when the GPS fix is &lt;60s fresh</div>
+          </div>
+          <span style="flex-shrink:0;font-family:Consolas,monospace;font-size:9px;letter-spacing:1.5px;color:#64FFDA;background:rgba(100,255,218,0.12);border:1px solid rgba(100,255,218,0.4);border-radius:100px;padding:5px 10px">RELIABLE</span>
+          <sc-if value="{{ hov1 }}" hint-placeholder-val="{{ false }}">
+            <div style="position:absolute;left:56px;top:72px;z-index:30;background:#08111C;border:1px solid #00C2CB;border-radius:12px;padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,0.5);pointer-events:none;width:440px">
+              <div style="font-family:Consolas,monospace;font-size:8px;letter-spacing:3px;color:#00C2CB;text-transform:uppercase;margin-bottom:7px">Kotlin type · AgentContext</div>
+              <div style="font-family:Consolas,monospace;font-size:12.5px;color:#E6F1FF">val activityState: <span style="color:#64FFDA">ActivityState</span></div>
+              <div style="font-family:Consolas,monospace;font-size:11px;color:#8892B0;margin-top:4px">enum { STATIONARY, WALKING, RUNNING, IN_VEHICLE }</div>
+              <div style="font-family:Consolas,monospace;font-size:10px;color:#FFB347;margin-top:8px;line-height:1.45">Real bug, fixed: GMS "stationary throttling" can freeze a location fix while it still reports stale non-zero speedKmh — that used to misread a motionless phone as IN_VEHICLE. Now speedKmh is only trusted when fresher than LOCATION_STALE_THRESHOLD_MS (~60s); a stale fix's position still counts, just not its speed.</div>
+            </div>
+          </sc-if>
+        </div>
+
+        <!-- Row 2 -->
+        <div class="srow" onMouseEnter="{{ onEnter2 }}" onMouseLeave="{{ onLeave }}" style="position:relative;height:80px;display:flex;align-items:center;gap:14px;background:#112240;border:1px solid #1A2E4A;border-radius:14px;padding:0 16px;box-shadow:0 3px 12px rgba(0,0,0,0.25);cursor:default;z-index:1">
+          <span style="width:32px;height:32px;border-radius:50%;background:rgba(100,255,218,0.16);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z" stroke="#64FFDA" stroke-width="2"/><circle cx="12" cy="10" r="2.4" stroke="#64FFDA" stroke-width="2"/></svg>
+          </span>
+          <div style="flex:1;min-width:0">
+            <div style="font-size:15px;color:#E6F1FF;font-weight:700;font-family:Calibri,system-ui,sans-serif">GPS + Fused Location</div>
+            <div style="font-family:Consolas,monospace;font-size:10px;color:#8892B0;margin-top:2px">FusedLocationProvider · 30s interval · 10m displacement</div>
+            <div style="font-size:11.5px;color:#8892B0;margin-top:3px">→ LocationContext (lat, lng, accuracy, speedKmh) <span style="color:#FF6B6B">— only live once MainActivity has run, see ⚠</span></div>
+          </div>
+          <span style="flex-shrink:0;font-family:Consolas,monospace;font-size:9px;letter-spacing:1.5px;color:#64FFDA;background:rgba(100,255,218,0.12);border:1px solid rgba(100,255,218,0.4);border-radius:100px;padding:5px 10px">RELIABLE</span>
+          <sc-if value="{{ hov2 }}" hint-placeholder-val="{{ false }}">
+            <div style="position:absolute;left:56px;top:72px;z-index:30;background:#08111C;border:1px solid #00C2CB;border-radius:12px;padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,0.5);pointer-events:none;width:440px">
+              <div style="font-family:Consolas,monospace;font-size:8px;letter-spacing:3px;color:#00C2CB;text-transform:uppercase;margin-bottom:7px">Kotlin type · AgentContext</div>
+              <div style="font-family:Consolas,monospace;font-size:12.5px;color:#E6F1FF">val location: <span style="color:#64FFDA">LocationContext</span></div>
+              <div style="font-family:Consolas,monospace;font-size:11px;color:#8892B0;margin-top:4px">data class(lat: Double, lng: Double, accuracy: Float, speedKmh: Float)</div>
+              <div style="font-family:Consolas,monospace;font-size:10px;color:#FF6B6B;margin-top:8px;line-height:1.45">⚠ Real, repeated root cause: SensorFusionService starts only from MainActivity.onCreate(). A debug/test path that hits a BroadcastReceiver directly via adb without ever launching MainActivity sees this field as permanently null — not a hardware or permissions problem, the service was simply never started.</div>
+            </div>
+          </sc-if>
+        </div>
+
+        <!-- Row 3 -->
+        <div class="srow" onMouseEnter="{{ onEnter3 }}" onMouseLeave="{{ onLeave }}" style="position:relative;height:80px;display:flex;align-items:center;gap:14px;background:#112240;border:1px solid #1A2E4A;border-radius:14px;padding:0 16px;box-shadow:0 3px 12px rgba(0,0,0,0.25);cursor:default;z-index:1">
+          <span style="width:32px;height:32px;border-radius:50%;background:rgba(255,179,71,0.16);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4.2" stroke="#FFB347" stroke-width="2"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.2 5.2l1.8 1.8M17 17l1.8 1.8M18.8 5.2L17 7M7 17l-1.8 1.8" stroke="#FFB347" stroke-width="2" stroke-linecap="round"/></svg>
+          </span>
+          <div style="flex:1;min-width:0">
+            <div style="font-size:15px;color:#E6F1FF;font-weight:700;font-family:Calibri,system-ui,sans-serif">Ambient Light</div>
+            <div style="font-family:Consolas,monospace;font-size:10px;color:#8892B0;margin-top:2px">Sensor.TYPE_LIGHT</div>
+            <div style="font-size:11.5px;color:#8892B0;margin-top:3px">→ LightCondition (DARK / INDOOR / BRIGHT_OUTDOOR)</div>
+          </div>
+          <span style="flex-shrink:0;font-family:Consolas,monospace;font-size:9px;letter-spacing:1.5px;color:#64FFDA;background:rgba(100,255,218,0.12);border:1px solid rgba(100,255,218,0.4);border-radius:100px;padding:5px 10px">RELIABLE</span>
+          <sc-if value="{{ hov3 }}" hint-placeholder-val="{{ false }}">
+            <div style="position:absolute;left:56px;top:72px;z-index:30;background:#08111C;border:1px solid #00C2CB;border-radius:12px;padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,0.5);pointer-events:none;width:400px">
+              <div style="font-family:Consolas,monospace;font-size:8px;letter-spacing:3px;color:#00C2CB;text-transform:uppercase;margin-bottom:7px">Kotlin type · AgentContext</div>
+              <div style="font-family:Consolas,monospace;font-size:12.5px;color:#E6F1FF">val ambientLight: <span style="color:#64FFDA">LightCondition</span></div>
+              <div style="font-family:Consolas,monospace;font-size:11px;color:#8892B0;margin-top:4px">enum { DARK, INDOOR, BRIGHT_OUTDOOR }</div>
+            </div>
+          </sc-if>
+        </div>
+
+        <!-- Row 4 -->
+        <div class="srow" onMouseEnter="{{ onEnter4 }}" onMouseLeave="{{ onLeave }}" style="position:relative;height:80px;display:flex;align-items:center;gap:14px;background:#112240;border:1px solid #1A2E4A;border-radius:14px;padding:0 16px;box-shadow:0 3px 12px rgba(0,0,0,0.25);cursor:default;z-index:1">
+          <span style="width:32px;height:32px;border-radius:50%;background:rgba(255,179,71,0.16);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 8a10 10 0 0016 0M6.5 12.5a6 6 0 0011 0" stroke="#FFB347" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.5" r="1.4" fill="#FFB347"/></svg>
+          </span>
+          <div style="flex:1;min-width:0">
+            <div style="font-size:15px;color:#E6F1FF;font-weight:700;font-family:Calibri,system-ui,sans-serif">Proximity</div>
+            <div style="font-family:Consolas,monospace;font-size:10px;color:#8892B0;margin-top:2px">Sensor.TYPE_PROXIMITY</div>
+            <div style="font-size:11.5px;color:#8892B0;margin-top:3px">→ deviceInPocket — suppresses TTS output when true</div>
+          </div>
+          <span style="flex-shrink:0;font-family:Consolas,monospace;font-size:9px;letter-spacing:1.5px;color:#64FFDA;background:rgba(100,255,218,0.12);border:1px solid rgba(100,255,218,0.4);border-radius:100px;padding:5px 10px">RELIABLE</span>
+          <sc-if value="{{ hov4 }}" hint-placeholder-val="{{ false }}">
+            <div style="position:absolute;left:56px;top:72px;z-index:30;background:#08111C;border:1px solid #00C2CB;border-radius:12px;padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,0.5);pointer-events:none;width:360px">
+              <div style="font-family:Consolas,monospace;font-size:8px;letter-spacing:3px;color:#00C2CB;text-transform:uppercase;margin-bottom:7px">Kotlin type · AgentContext</div>
+              <div style="font-family:Consolas,monospace;font-size:12.5px;color:#E6F1FF">val deviceInPocket: <span style="color:#FFB347">Boolean</span></div>
+              <div style="font-family:Consolas,monospace;font-size:11px;color:#8892B0;margin-top:4px">// true when proximity &lt; 5cm sustained</div>
+            </div>
+          </sc-if>
+        </div>
+
+        <!-- Row 5 -->
+        <div class="srow" onMouseEnter="{{ onEnter5 }}" onMouseLeave="{{ onLeave }}" style="position:relative;height:80px;display:flex;align-items:center;gap:14px;background:#112240;border:1px solid #1A2E4A;border-radius:14px;padding:0 16px;box-shadow:0 3px 12px rgba(0,0,0,0.25);cursor:default;z-index:1">
+          <span style="width:32px;height:32px;border-radius:50%;background:rgba(136,146,176,0.18);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="#8892B0" stroke-width="2"/><path d="M12 12l4-3" stroke="#8892B0" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="1.4" fill="#8892B0"/></svg>
+          </span>
+          <div style="flex:1;min-width:0">
+            <div style="font-size:15px;color:#E6F1FF;font-weight:700;font-family:Calibri,system-ui,sans-serif">Barometer</div>
+            <div style="font-family:Consolas,monospace;font-size:10px;color:#8892B0;margin-top:2px">Sensor.TYPE_PRESSURE → SensorManager.getAltitude()</div>
+            <div style="font-size:11.5px;color:#8892B0;margin-top:3px">→ estimatedAltitudeM (floor detection)</div>
+          </div>
+          <span style="flex-shrink:0;font-family:Consolas,monospace;font-size:9px;letter-spacing:1.5px;color:#FFB347;background:rgba(255,179,71,0.12);border:1px solid rgba(255,179,71,0.4);border-radius:100px;padding:5px 10px">ESTIMATED</span>
+          <sc-if value="{{ hov5 }}" hint-placeholder-val="{{ false }}">
+            <div style="position:absolute;left:56px;top:-84px;z-index:30;background:#08111C;border:1px solid #00C2CB;border-radius:12px;padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,0.5);pointer-events:none;width:380px">
+              <div style="font-family:Consolas,monospace;font-size:8px;letter-spacing:3px;color:#00C2CB;text-transform:uppercase;margin-bottom:7px">Kotlin type · AgentContext</div>
+              <div style="font-family:Consolas,monospace;font-size:12.5px;color:#E6F1FF">val estimatedAltitudeM: <span style="color:#FFB347">Float?</span></div>
+              <div style="font-family:Consolas,monospace;font-size:11px;color:#8892B0;margin-top:4px">// nullable — barometric estimate, drifts</div>
+            </div>
+          </sc-if>
+        </div>
+
+        <!-- Phase 2 boundary -->
+        <div style="display:flex;align-items:center;gap:12px;margin:4px 2px">
+          <div style="flex:1;border-top:1.5px dashed rgba(255,107,107,0.5)"></div>
+          <span style="font-family:Consolas,monospace;font-size:9px;letter-spacing:3px;color:#FF6B6B;text-transform:uppercase">Phase 2 Boundary</span>
+          <div style="flex:1;border-top:1.5px dashed rgba(255,107,107,0.5)"></div>
+        </div>
+
+        <!-- Phase 2 rows (greyed) -->
+        <div style="height:52px;display:flex;align-items:center;gap:14px;background:rgba(17,34,64,0.4);border:1px dashed #1A2E4A;border-radius:14px;padding:0 16px;opacity:0.55">
+          <span style="width:28px;height:28px;border-radius:50%;background:rgba(136,146,176,0.12);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="4" stroke="#8892B0" stroke-width="2"/><path d="M9 15V9l6 6V9" stroke="#8892B0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <div style="flex:1;min-width:0"><div style="font-size:13.5px;color:#CCD6F6;font-weight:600">NFC + Bluetooth LE</div><div style="font-size:11px;color:#8892B0;margin-top:1px">device pairing · smart home</div></div>
+          <span style="font-family:Consolas,monospace;font-size:8.5px;letter-spacing:1.5px;color:#8892B0;border:1px solid #1A2E4A;border-radius:100px;padding:4px 9px">PHASE 2</span>
+        </div>
+        <div style="height:52px;display:flex;align-items:center;gap:14px;background:rgba(17,34,64,0.4);border:1px dashed #1A2E4A;border-radius:14px;padding:0 16px;opacity:0.55">
+          <span style="width:28px;height:28px;border-radius:50%;background:rgba(136,146,176,0.12);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 13h3l2 4 4-10 2 6h5" stroke="#8892B0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <div style="flex:1;min-width:0"><div style="font-size:13.5px;color:#CCD6F6;font-weight:600">Health sensors <span style="font-weight:400;color:#8892B0">(via wearable BLE GATT)</span></div><div style="font-size:11px;color:#8892B0;margin-top:1px">HR · SpO2 · sleep</div></div>
+          <span style="font-family:Consolas,monospace;font-size:8.5px;letter-spacing:1.5px;color:#8892B0;border:1px solid #1A2E4A;border-radius:100px;padding:4px 9px">PHASE 2</span>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ================= RIGHT ================= -->
+    <div style="width:560px;flex-shrink:0;display:flex;flex-direction:column">
+      <div style="font-family:Consolas,monospace;font-size:9px;letter-spacing:4px;color:#00C2CB;text-transform:uppercase;margin-bottom:12px">SensorFusionService → AgentContext</div>
+
+      <div style="flex:1;display:flex;flex-direction:column">
+
+        <!-- Box 1 -->
+        <div style="background:#112240;border:1px solid #1A2E4A;border-radius:14px;padding:13px 16px;box-shadow:0 3px 12px rgba(0,0,0,0.25)">
+          <div style="font-family:Calibri,system-ui,sans-serif;font-size:13px;color:#E6F1FF;font-weight:600;margin-bottom:9px">Raw sensor streams</div>
+          <div style="display:flex;flex-wrap:wrap;gap:7px">
+            <span style="font-family:Consolas,monospace;font-size:10.5px;color:#CCD6F6;background:#0D1B2A;border:1px solid #1A2E4A;border-radius:8px;padding:4px 9px">Accel + Gyro</span>
+            <span style="font-family:Consolas,monospace;font-size:10.5px;color:#CCD6F6;background:#0D1B2A;border:1px solid #1A2E4A;border-radius:8px;padding:4px 9px">GPS / Fused</span>
+            <span style="font-family:Consolas,monospace;font-size:10.5px;color:#CCD6F6;background:#0D1B2A;border:1px solid #1A2E4A;border-radius:8px;padding:4px 9px">Light</span>
+            <span style="font-family:Consolas,monospace;font-size:10.5px;color:#CCD6F6;background:#0D1B2A;border:1px solid #1A2E4A;border-radius:8px;padding:4px 9px">Proximity</span>
+            <span style="font-family:Consolas,monospace;font-size:10.5px;color:#CCD6F6;background:#0D1B2A;border:1px solid #1A2E4A;border-radius:8px;padding:4px 9px">Barometer</span>
+          </div>
+        </div>
+
+        <!-- arrow -->
+        <div style="display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0">
+          <span style="font-family:Consolas,monospace;font-size:9px;letter-spacing:2px;color:#00C2CB;text-transform:uppercase">1Hz background loop</span>
+          <svg width="16" height="20" viewBox="0 0 16 20" fill="none"><path d="M8 1V13" stroke="#00C2CB" stroke-width="2"/><path d="M3 10l5 6 5-6" stroke="#00C2CB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+
+        <!-- Box 2 -->
+        <div style="background:#0D1B2A;border:1.5px solid #00C2CB;border-radius:14px;padding:13px 16px;box-shadow:0 3px 12px rgba(0,0,0,0.25),0 0 24px -12px rgba(0,194,203,0.5)">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:9px">
+            <span style="width:7px;height:7px;border-radius:50%;background:#00C2CB"></span>
+            <span style="font-family:Georgia,serif;font-weight:700;font-size:15px;color:#E6F1FF">SensorFusionService</span>
+            <span style="font-family:Consolas,monospace;font-size:9px;color:#8892B0;margin-left:auto">foreground service</span>
+          </div>
+          <div style="font-family:Consolas,monospace;font-size:8.5px;letter-spacing:2px;color:#8892B0;text-transform:uppercase;margin-bottom:8px">populates AgentContext</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px">
+            <span style="font-family:Consolas,monospace;font-size:10.5px;color:#64FFDA;background:rgba(100,255,218,0.08);border:1px solid rgba(100,255,218,0.25);border-radius:8px;padding:4px 9px">activityState</span>
+            <span style="font-family:Consolas,monospace;font-size:10.5px;color:#64FFDA;background:rgba(100,255,218,0.08);border:1px solid rgba(100,255,218,0.25);border-radius:8px;padding:4px 9px">location</span>
+            <span style="font-family:Consolas,monospace;font-size:10.5px;color:#64FFDA;background:rgba(100,255,218,0.08);border:1px solid rgba(100,255,218,0.25);border-radius:8px;padding:4px 9px">ambientLight</span>
+            <span style="font-family:Consolas,monospace;font-size:10.5px;color:#64FFDA;background:rgba(100,255,218,0.08);border:1px solid rgba(100,255,218,0.25);border-radius:8px;padding:4px 9px">deviceInPocket</span>
+            <span style="font-family:Consolas,monospace;font-size:10.5px;color:#64FFDA;background:rgba(100,255,218,0.08);border:1px solid rgba(100,255,218,0.25);border-radius:8px;padding:4px 9px">estimatedAltitudeM</span>
+            <span style="font-family:Consolas,monospace;font-size:10.5px;color:#64FFDA;background:rgba(100,255,218,0.08);border:1px solid rgba(100,255,218,0.25);border-radius:8px;padding:4px 9px">batteryLevel</span>
+            <span style="font-family:Consolas,monospace;font-size:10.5px;color:#64FFDA;background:rgba(100,255,218,0.08);border:1px solid rgba(100,255,218,0.25);border-radius:8px;padding:4px 9px">networkState</span>
+            <span style="font-family:Consolas,monospace;font-size:10.5px;color:#FFB347;background:rgba(255,179,71,0.08);border:1px solid rgba(255,179,71,0.25);border-radius:8px;padding:4px 9px">latestLocationUpdateAtMillis</span>
+          </div>
+        </div>
+
+        <!-- arrow -->
+        <div style="display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0">
+          <span style="font-family:Consolas,monospace;font-size:9px;letter-spacing:2px;color:#00C2CB;text-transform:uppercase">Prepended to every LLM call</span>
+          <svg width="16" height="20" viewBox="0 0 16 20" fill="none"><path d="M8 1V13" stroke="#00C2CB" stroke-width="2"/><path d="M3 10l5 6 5-6" stroke="#00C2CB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+
+        <!-- Box 3 code -->
+        <div style="background:#08111C;border:1px solid #1A2E4A;border-radius:14px;padding:13px 16px;box-shadow:0 3px 12px rgba(0,0,0,0.25)">
+          <div style="font-family:Consolas,monospace;font-size:8.5px;letter-spacing:2px;color:#8892B0;text-transform:uppercase;margin-bottom:8px">AgentContext snapshot</div>
+          <pre style="margin:0;font-family:Consolas,monospace;font-size:11.5px;line-height:1.55;color:#8892B0;white-space:pre">{
+  <span style="color:#8892B0">activityState</span>: <span style="color:#64FFDA">"IN_VEHICLE"</span>,
+  <span style="color:#8892B0">location</span>: { lat: <span style="color:#FFB347">12.97</span>, lng: <span style="color:#FFB347">77.59</span>, accuracy: <span style="color:#FFB347">8m</span> },
+  <span style="color:#8892B0">deviceInPocket</span>: <span style="color:#FF6B6B">false</span>,
+  <span style="color:#8892B0">ambientLight</span>: <span style="color:#64FFDA">"INDOOR"</span>,
+  <span style="color:#8892B0">batteryLevel</span>: <span style="color:#FFB347">74</span>,
+  <span style="color:#8892B0">networkState</span>: <span style="color:#64FFDA">"OFFLINE"</span>
+}</pre>
+        </div>
+
+        <!-- arrow -->
+        <div style="display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0">
+          <span style="font-family:Consolas,monospace;font-size:9px;letter-spacing:2px;color:#00C2CB;text-transform:uppercase">Read by orchestrator before every intent</span>
+          <svg width="16" height="20" viewBox="0 0 16 20" fill="none"><path d="M8 1V13" stroke="#00C2CB" stroke-width="2"/><path d="M3 10l5 6 5-6" stroke="#00C2CB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+
+        <!-- Box 4 -->
+        <div style="background:rgba(124,58,237,0.1);border:1.5px solid #7C3AED;border-radius:14px;padding:12px 16px;box-shadow:0 3px 12px rgba(0,0,0,0.25);display:flex;align-items:center;gap:12px">
+          <span style="width:8px;height:8px;border-radius:50%;background:#7C3AED;flex-shrink:0"></span>
+          <div><div style="font-family:Georgia,serif;font-weight:700;font-size:15px;color:#E6F1FF">GatedRetrievalCoordinator</div><div style="font-family:Consolas,monospace;font-size:9px;letter-spacing:3px;color:#9B6BF0;text-transform:uppercase;margin-top:2px">Orchestration Layer</div></div>
+        </div>
+
+        <!-- real proactive consumers of activityState/location transitions -->
+        <div style="margin-top:8px;display:flex;gap:8px">
+          <div style="flex:1;background:#0D1B2A;border:1px solid #1A2E4A;border-radius:10px;padding:8px 11px">
+            <div style="font-family:Consolas,monospace;font-size:9.5px;color:#64FFDA">ParkingSpotMemory</div>
+            <div style="font-size:10.5px;color:#8892B0;margin-top:2px">real IN_VEHICLE→STATIONARY, 2min dwell debounce</div>
+          </div>
+          <div style="flex:1;background:#0D1B2A;border:1px solid #1A2E4A;border-radius:10px;padding:8px 11px">
+            <div style="font-family:Consolas,monospace;font-size:9.5px;color:#64FFDA">FrequentDestinationDetector</div>
+            <div style="font-size:10.5px;color:#8892B0;margin-top:2px">real 10min dwell → PlaceVisitEntity, clustered over days</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== BOTTOM STRIP ===== -->
+  <div style="flex-shrink:0;margin-top:16px">
+    <div style="font-family:Consolas,monospace;font-size:9px;letter-spacing:4px;color:#FF6B6B;text-transform:uppercase;margin-bottom:9px">Sensor-triggered safety rules</div>
+    <div style="display:flex;gap:12px">
+      <div style="flex:1;display:flex;align-items:center;gap:10px;background:rgba(255,107,107,0.08);border:1px solid rgba(255,107,107,0.4);border-radius:100px;padding:11px 18px">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" style="flex-shrink:0"><path d="M12 3l8 4v5c0 4.5-3.2 7.7-8 9-4.8-1.3-8-4.5-8-9V7l8-4z" stroke="#FF6B6B" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <span style="font-family:Consolas,monospace;font-size:11px;color:#CCD6F6"><span style="color:#FFB347">IN_VEHICLE</span> → escalate <span style="color:#E6F1FF">make_call</span> to CONFIRM</span>
+      </div>
+      <div style="flex:1;display:flex;align-items:center;gap:10px;background:rgba(255,107,107,0.08);border:1px solid rgba(255,107,107,0.4);border-radius:100px;padding:11px 18px">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" style="flex-shrink:0"><circle cx="12" cy="12" r="9" stroke="#FF6B6B" stroke-width="1.8"/><path d="M6 6l12 12" stroke="#FF6B6B" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span style="font-family:Consolas,monospace;font-size:11px;color:#CCD6F6"><span style="color:#FFB347">deviceInPocket</span> → block <span style="color:#E6F1FF">camera_ocr</span></span>
+      </div>
+      <div style="flex:1;display:flex;align-items:center;gap:10px;background:rgba(255,107,107,0.08);border:1px solid rgba(255,107,107,0.4);border-radius:100px;padding:11px 18px">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" style="flex-shrink:0"><rect x="3" y="7" width="16" height="10" rx="2.5" stroke="#FF6B6B" stroke-width="1.8"/><path d="M21 10v4" stroke="#FF6B6B" stroke-width="1.8" stroke-linecap="round"/><path d="M6 10v4" stroke="#FF6B6B" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span style="font-family:Consolas,monospace;font-size:11px;color:#CCD6F6"><span style="color:#FFB347">battery &lt; 15%</span> → escalate silent tools to NOTIFY</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+  state = { hover: null };
+  set(id){ this.setState({ hover: id }); }
+  renderVals(){
+    const h = this.state.hover;
+    return {
+      hov1: h==='r1', hov2: h==='r2', hov3: h==='r3', hov4: h==='r4', hov5: h==='r5',
+      onEnter1: () => this.set('r1'),
+      onEnter2: () => this.set('r2'),
+      onEnter3: () => this.set('r3'),
+      onEnter4: () => this.set('r4'),
+      onEnter5: () => this.set('r5'),
+      onLeave: () => this.set(null)
+    };
+  }
+}
+</script>
+</body>
+</html>

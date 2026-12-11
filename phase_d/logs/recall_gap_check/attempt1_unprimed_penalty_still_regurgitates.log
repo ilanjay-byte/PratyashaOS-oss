@@ -1,0 +1,5 @@
+--------- beginning of main
+09-24 15:23:08.757 I/ReadPrescriptionExecutor( 5559): ocrConfidence=0.9104994 ocrText=□\nimage_34e5bb1f.jpg\nQQQ\n8\n√\nL\nA\n下\nO么么\n茶\n可\n=O Aav\n包\nHORAMAVU HEALTH CENTER, Bangalore\nDr. Meena lyer\nRegistration No. (KMC-84231)\nAddress/ Contact Info., Bangalore, Bad, 30490000\nPatient: Lakshmi Pillai Age/Sex: 61/F Date: 20/09/2026\nDiagnosis: Osteoarthritis (knee)\nVitals: BP 124/80\nR\n1.Tab. Shelcal 50omg—1-0-0(0D)×60 days.\n2. Tab.Aceclofenac 10omg—1-0-1 (BD)×10days.\nAie\nDr. M. Iyer\n24\n'ty\nA\n0
+09-24 15:23:25.462 I/PrescriptionParser( 5559): Gemma raw output: [{"name": "ZolvaX", "dose": "10mg", "timesPerDay": 1, "durationDays": 90}]
+09-24 15:23:25.465 W/PrescriptionParser( 5559): dropped 1 fabricated medication(s): [ZolvaX]
+09-24 15:23:25.540 I/MedicineScheduleMemory( 5559): propose: 0 medication(s) extracted

@@ -1,0 +1,92 @@
+[
+ {
+  "i": 1,
+  "n": 15,
+  "conf": 0.8724,
+  "text": "GREEN PARK CLiniC, Bangalore"
+ },
+ {
+  "i": 2,
+  "n": 15,
+  "conf": 0.9843,
+  "text": "Dr. Suresh Kumar"
+ },
+ {
+  "i": 3,
+  "n": 15,
+  "conf": 0.8286,
+  "text": "Paient RAJESH GUPTA"
+ },
+ {
+  "i": 4,
+  "n": 15,
+  "conf": 0.9179,
+  "text": "Age/sex: 39m"
+ },
+ {
+  "i": 5,
+  "n": 15,
+  "conf": 0.9352,
+  "text": "Date: 9845998877"
+ },
+ {
+  "i": 6,
+  "n": 15,
+  "conf": 0.8994,
+  "text": "Diagnosis: ACiD REFLUX, SKIN INFECTION"
+ },
+ {
+  "i": 7,
+  "n": 15,
+  "conf": 0.8653,
+  "text": "Vitals: TEmp 99.6 F"
+ },
+ {
+  "i": 8,
+  "n": 15,
+  "conf": 0.9595,
+  "text": "Rx"
+ },
+ {
+  "i": 9,
+  "n": 15,
+  "conf": 0.7486,
+  "text": "2。 CAP AMOXICI2LIN 50Omg"
+ },
+ {
+  "i": 10,
+  "n": 15,
+  "conf": 0.8389,
+  "text": "l。 CAP PANTO PRA2OLE 4OMg"
+ },
+ {
+  "i": 11,
+  "n": 15,
+  "conf": 0.891,
+  "text": "-1-0-0×14days"
+ },
+ {
+  "i": 12,
+  "n": 15,
+  "conf": 0.422,
+  "text": "一"
+ },
+ {
+  "i": 13,
+  "n": 15,
+  "conf": 0.7264,
+  "text": "1-1-1 x7daf"
+ },
+ {
+  "i": 14,
+  "n": 15,
+  "conf": 0.5601,
+  "text": "AUICE ELNEEREEN"
+ },
+ {
+  "i": 15,
+  "n": 15,
+  "conf": 0.7971,
+  "text": "A.RaO"
+ }
+]

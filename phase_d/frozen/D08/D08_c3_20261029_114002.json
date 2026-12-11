@@ -1,0 +1,30 @@
+{
+ "doc": "D08",
+ "capture": 3,
+ "build": "f1f56f0",
+ "time": "2026-10-29 11:40:02.178",
+ "condition": "clean",
+ "photo_device_file": "1793254202180_901fa3c5-c871-4ec8-b7fb-20e27dcab8a5.jpg",
+ "doc_confidence": 0.8746773,
+ "gate_tau": 0.87,
+ "gate_passed": true,
+ "outcome": "extracted",
+ "gemma_raw": "[{\"name\":\"TORAXE\",\"dose\":\"500mg\",\"timesPerDay\":3,\"durationDays\":10}, {\"name\":\"TAB ACEC2OFENAC\",\"dose\":\"1OOmG-1-O-1CBD\",\"timesPerDay\":1, \"durationDays\": 10}]",
+ "backstop_dropped": [
+  "TORAXE"
+ ],
+ "proposed_count": 1,
+ "final_cards": [
+  {
+   "params": {
+    "name": "TAB ACEC2OFENAC",
+    "dose": "1OOmG-1-O-1CBD",
+    "timesPerDay": "1",
+    "durationDays": "60"
+   },
+   "status": "FIRED"
+  }
+ ],
+ "gemma_attribution": "sequential",
+ "notes": []
+}

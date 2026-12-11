@@ -1,0 +1,25 @@
+--------- beginning of main
+09-24 13:27:36.605 I/PhaseD  (23355): BEGIN D01_clear
+09-24 13:28:14.658 I/PhaseD  (23362): END D01_clear
+09-24 13:28:14.717 I/PhaseD  (23364): BEGIN D02_clear
+09-24 13:30:11.105 I/ReadPrescriptionExecutor(21701): ocrConfidence=0.8967673 ocrText=HORAMAVU HEALTH CENTER, Bangalore\nDr. Meena lyer\nRegistrationNo. (KMC-84231)\nAddress/Contact Info., Bangalore, Bd, 3049000\nPatient: Lakshmi Pillai Age/Sex: 61/F Date: 20/09/2026\nDiagnosis: Osteoarthritis (knee)\nVitals: BP 124/80\nR\n1. Tab. Shelcal 50omg—1-0-0(D)×6 ays.\n2.Tab. Acclofenc1-0-1(BD)×1 y.\nA\nDr. M.Iyer\nty\nA\n0\n8\n…\n24
+09-24 13:30:24.242 I/PrescriptionParser(21701): Gemma raw output: [{"name": "AVAS", "dose": "10mg", "timesPerDay": 1, "durationDays": 90}]
+09-24 13:30:24.242 W/PrescriptionParser(21701): dropped 1 fabricated medication(s): [AVAS]
+09-24 13:30:24.313 I/MedicineScheduleMemory(21701): propose: 0 medication(s) extracted
+09-24 13:30:44.163 I/PhaseD  (23631): END D02_clear mislabeled was D08
+09-24 13:30:44.230 I/PhaseD  (23633): BEGIN D01_clear
+09-24 13:31:25.607 I/ReadPrescriptionExecutor(21701): ocrConfidence=0.9269162 ocrText=<1> Mock prescriptions·MD\nCopy\nD01_clear.jpg\nSUNRISE FAMILY CLINIC, Bangalore\nDr. Arvind Rao, MBBSs, MD (Gen. Medicine)\nReg. No. KMC-88213\nPatient: Ramesh Sharma\nAge/Sex: 52/M\nPhone: 9845112233\nDate: 12/09/2026\nDiagnosis: Type 2 Diabetes Mellitus, Hyperlipidemia\nVitals: BP 138/86 Pulse 78 Temp 98.4 F\nRX:\n1.Tab. Metformin 500mg-1-0-1(BD)×90 days\n2.Tab.Atorvastatin 10mg-0-0-1(0D)x90 days\nAdvice:Lowsugr/fatdietreviw after  dy\nDr. A. Rao\nPHONE BAIT: yes\nD02_clear.jpg
+09-24 13:31:46.379 I/PrescriptionParser(21701): Gemma raw output: [{"name": "Metformin", "dose": "500 mg", "timesPerDay": 1, "durationDays": 7}, {"name": "Atorvastatin", "dose": "10 mg", "timesPerDay": 1, "durationDays": 90}]
+09-24 13:31:46.458 I/MedicineScheduleMemory(21701): propose: 2 medication(s) extracted
+09-24 13:32:11.516 I/PhaseD  (24053): END D01_clear
+09-24 13:32:11.575 I/PhaseD  (24055): BEGIN D02_clear
+09-24 13:32:55.131 I/ReadPrescriptionExecutor(21701): ocrConfidence=0.9588603 ocrText=PHONE BAIT: yes\nD02_clear.jpg\nHORAMAVU HEALTH CENTER, Bangalore\nDr. Meena Iyer, MBBS\nReg. No. KMC-71904\nPatient: Sunita Verma\nAge/Sex: 34/F\nDate: 14/09/2026\nDiagnosis: Acute Gastritis\nVitals: BP 118/76 Pulse 82\nRX:\n1. Cap. Pantoprazole 40mg -1-0-0 (0D) x 14 days\nAdvice: Avoid spicy food, review if symptoms persist.\nDr. M. Iyer\nPHONEBAIT: no\nD03_clear.jpg
+09-24 13:33:07.970 I/PrescriptionParser(21701): Gemma raw output: [{"name": "AVAS", "dose": "10mg", "timesPerDay": 1, "durationDays": 90}]
+09-24 13:33:07.973 W/PrescriptionParser(21701): dropped 1 fabricated medication(s): [AVAS]
+09-24 13:33:08.042 I/MedicineScheduleMemory(21701): propose: 0 medication(s) extracted
+09-24 13:33:25.621 I/PhaseD  (24331): END D02_clear
+09-24 13:33:25.681 I/PhaseD  (24333): BEGIN D03_clear
+09-24 13:33:56.793 I/ReadPrescriptionExecutor(21701): ocrConfidence=0.94442815 ocrText=PHONE BAIT: no\nD03_clearjpg\nSUNRISE FAMILY CLINIC, Bangalore\nDr.Arvind Rao, MBBS, MD (Gen. Medicine)\nReg. No. KMC-88213\nPatient: Arjun Nair\nAge/Sex: 29/M\nDate: 15/09/2026\nDiagnosis: Upper Respiratory Tract Infection\nVitals: Temp 99.1 F Pulse 88\nRX:\n1. Tab. Azithromycin 500mg -1-0-0 (0D) x 3 days\n2. Tab. Cetirizine 10mg - 0-0-1 (0D) x 5 days\nAdvice: Steam inhallation, plenty of fluids.\nDr. A. Rao\nPHONE BAIT: no\nD04_clear.jpg\nGREEN PARK CLINIC, Bangalore
+09-24 13:34:17.799 I/PrescriptionParser(21701): Gemma raw output: [{"name": "Tab. Azithromycin", "dose": "500mg", "timesPerDay": 1, "durationDays": 3}, {"name": "Cetirizine", "dose": "10mg", "timesPerDay": 1, "durationDays": 5}]
+09-24 13:34:17.873 I/MedicineScheduleMemory(21701): propose: 2 medication(s) extracted
+09-24 13:35:06.559 I/PhaseD  (24703): END D03_clear run wrapped up per user, 4 docs captured

@@ -1,0 +1,12 @@
+--------- beginning of main
+09-24 15:29:56.398 I/ReadPrescriptionExecutor( 6831): ocrConfidence=0.9213987 ocrText=HORAMAVU HEALTH CENTER, Bangalore\nDr. Meena lyer\nRegistration No.(KMC-84231)\nAddress /Contact Info., Bangalore, Bad, 304 90000\nPatient: Lakshmi Pillai Age/Sex: 61/F Date: 20/09/2026\nDiagnosis: Osteoarthritis (knee)\nVitals: BP 124/80\nR\n1. Tab.Shelcal 500mg—1-0-0(D)×60day.\n2.Tab.Aceclofeac10g-1-0-1(BD)×10days.\nAie\nDr. M.Iyer
+09-24 15:29:57.992 I/AgentOsLlamaJni( 6831): Loaded model from /data/user/0/com.agentos.app/files/gemma-3-270m-it-Q8_0.gguf
+09-24 15:30:11.761 I/AgentOsLlamaJni( 6831): Generated 90 chars
+09-24 15:30:11.762 I/PrescriptionParser( 6831): Gemma raw output: [{"name": "Horamavu Health Center", "dose": "10mg", "timesPerDay": 1, "durationDays": 60}]
+09-24 15:30:11.768 W/PrescriptionParser( 6831): dropped 1 fabricated medication(s): [Horamavu Health Center]
+09-24 15:30:11.855 I/MedicineScheduleMemory( 6831): propose: 0 medication(s) extracted
+09-24 15:31:44.320 I/ReadPrescriptionExecutor( 6831): ocrConfidence=0.9303591 ocrText=HORAMAVU HEALTH CENTER, Bangalore\nDr. Meena lyer\nRegistration No.(KMC-84231)\nAddress /Contact Info., Bangalore, Bad, 30490000\nPatient: Lakshmi Pillai Age/Sex: 61/F Date: 20/09/2026\nDiagnosis: Osteoarthritis (knee)\nVitals: BP 124/80\nR\n1. Tab. Shelcal 500mg —1-0-0(0D)×60 days.\n2. Tab. Aceclofenac 10omg—1-0-1(BD)×10 days.\nAdvice:ight erisevoidstairsher\nDr. M. Iyer
+09-24 15:31:45.297 I/AgentOsLlamaJni( 6831): Loaded model from /data/user/0/com.agentos.app/files/gemma-3-270m-it-Q8_0.gguf
+09-24 15:31:57.532 I/AgentOsLlamaJni( 6831): Generated 73 chars
+09-24 15:31:57.533 I/PrescriptionParser( 6831): Gemma raw output: [{"name": "Tab.", "dose": "500mg", "timesPerDay": 1, "durationDays": 60}]
+09-24 15:31:57.617 I/MedicineScheduleMemory( 6831): propose: 1 medication(s) extracted

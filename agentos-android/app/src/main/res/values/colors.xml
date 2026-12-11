@@ -1,0 +1,13 @@
+<!-- Mirrors the design tokens in CLAUDE.md / agentos-web/src/styles/tokens.css -->
+<resources>
+    <color name="night">#0A0E1A</color>
+    <color name="deep">#0D1B2A</color>
+    <color name="ink">#112240</color>
+    <color name="teal">#00C2CB</color>
+    <color name="cyan">#64FFDA</color>
+    <color name="slate">#8892B0</color>
+    <color name="silver">#CCD6F6</color>
+    <color name="white">#E6F1FF</color>
+    <color name="amber">#FFB347</color>
+    <color name="rose">#FF6B6B</color>
+</resources>

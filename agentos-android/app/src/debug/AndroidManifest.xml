@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Merged into debug builds only (standard Gradle source-set merge — this file, and
+  DeviceOwnerDebugReceiver.kt alongside it, don't exist in the main/release source
+  set at all). Registers the adb-triggerable harness for Phase 1 Task 5's Device
+  Owner capability verification — see DeviceOwnerDebugReceiver's kdoc for the
+  `adb shell am broadcast` commands.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Security (2026-12-04): every debug receiver requires android.permission.DUMP. The adb
+         shell holds it, so `adb shell am broadcast` still works, but no installed app can get it.
+         Without it any app on the phone could trigger these hooks: several send real SMS/calls
+         with the confirmation gate auto-approved, and others delete data or drive the device-
+         owner policies. -->
+    <application>
+        <receiver
+            android:name="com.agentos.app.deviceowner.DeviceOwnerDebugReceiver"
+            android:exported="true"
+            android:permission="android.permission.DUMP">
+            <intent-filter>
+                <action android:name="com.agentos.app.debug.STATUS" />
+                <action android:name="com.agentos.app.debug.SET_HOME_APP" />
+                <action android:name="com.agentos.app.debug.CLEAR_HOME_APP" />
+                <action android:name="com.agentos.app.debug.SET_LOCK_TASK_WHITELIST" />
+                <action android:name="com.agentos.app.debug.START_LOCK_TASK" />
+                <action android:name="com.agentos.app.debug.STOP_LOCK_TASK" />
+                <action android:name="com.agentos.app.debug.GRANT_PERMISSION" />
+                <action android:name="com.agentos.app.debug.CLEAR_DEVICE_OWNER" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Phase 2 (Hardware Capability Audit) harness — see
+             HardwareAuditDebugReceiver's kdoc for the `adb shell am broadcast` commands. -->
+        <receiver
+            android:name="com.agentos.app.hardwareaudit.HardwareAuditDebugReceiver"
+            android:exported="true"
+            android:permission="android.permission.DUMP">
+            <intent-filter>
+                <action android:name="com.agentos.app.audit.LIST_SENSORS" />
+                <action android:name="com.agentos.app.audit.TEST_CAMERA_OCR" />
+                <action android:name="com.agentos.app.audit.SAVE_CAMERA_FRAME" />
+                <action android:name="com.agentos.app.audit.LOAD_DEVICE_PROFILE" />
+                <action android:name="com.agentos.app.audit.AUDIT_ALL_TOOLS" />
+                <action android:name="com.agentos.app.audit.LOAD_AGENT_CONTEXT" />
+                <action android:name="com.agentos.app.audit.RETEST_ALARM_TOOLS" />
+                <action android:name="com.agentos.app.audit.TEST_LLM_CLASSIFY" />
+                <action android:name="com.agentos.app.audit.EVAL_LLM_CLASSIFY" />
+                <action android:name="com.agentos.app.audit.TEST_TTS_STT_ROUNDTRIP" />
+                <action android:name="com.agentos.app.audit.TEST_VIEW_PHOTOS" />
+                <action android:name="com.agentos.app.audit.TEST_INCOMING_SMS_EVENT" />
+                <action android:name="com.agentos.app.audit.TEST_INCOMING_CALL_EVENT" />
+                <action android:name="com.agentos.app.audit.TEST_SAVE_CONTACT" />
+                <action android:name="com.agentos.app.audit.TEST_COMPOUND_CALL_AND_SAVE" />
+                <action android:name="com.agentos.app.audit.TEST_CALLER_ID_AND_BLOCK" />
+                <action android:name="com.agentos.app.audit.BLOCK_NUMBER" />
+                <action android:name="com.agentos.app.audit.DEBUG_UNBLOCK_NUMBER" />
+                <action android:name="com.agentos.app.audit.TEST_ANSWER_CALL" />
+                <action android:name="com.agentos.app.audit.TEST_REJECT_CALL" />
+                <action android:name="com.agentos.app.audit.TEST_DECLINE_WITH_MESSAGE" />
+                <action android:name="com.agentos.app.audit.TEST_CALL_LOG_QUERY" />
+                <action android:name="com.agentos.app.audit.TEST_CALLBACK_LAST_CALL" />
+                <action android:name="com.agentos.app.audit.TEST_EMERGENCY_BYPASS" />
+                <action android:name="com.agentos.app.audit.TEST_SEND_SMS_CONTACT_RESOLUTION" />
+                <action android:name="com.agentos.app.audit.TEST_MESSAGE_LOG_QUERY" />
+                <action android:name="com.agentos.app.audit.TEST_REPLY_TO_LAST_MESSAGE" />
+                <action android:name="com.agentos.app.audit.TEST_WHO_CALLED_AND_TEXTED" />
+                <action android:name="com.agentos.app.audit.TEST_READ_MESSAGE_AND_CALL_BACK" />
+                <action android:name="com.agentos.app.audit.TEST_SEND_LOCATION" />
+                <action android:name="com.agentos.app.audit.TEST_OPEN_NAVIGATION" />
+                <action android:name="com.agentos.app.audit.TEST_TRAVEL_ROUTING_PROMPT" />
+                <action android:name="com.agentos.app.audit.TEST_SAVE_AND_NAVIGATE_NAMED_PLACE" />
+                <action android:name="com.agentos.app.audit.TEST_SEND_AND_SCHEDULE_CALL" />
+                <action android:name="com.agentos.app.audit.REQUEST_DEFAULT_SMS_ROLE" />
+                <action android:name="com.agentos.app.audit.TEST_CONVERSATION_QUERY" />
+                <action android:name="com.agentos.app.audit.TEST_DELETE_MESSAGE_THREAD" />
+                <action android:name="com.agentos.app.audit.TEST_BLOCK_AND_DELETE_THREAD" />
+                <action android:name="com.agentos.app.audit.REQUEST_DIALER_ROLE" />
+                <action android:name="com.agentos.app.audit.STATUS_DIALER_ROLE" />
+                <action android:name="com.agentos.app.audit.RETRY_INCOMING_EVENT_PERMISSIONS" />
+                <action android:name="com.agentos.app.audit.RETRY_SENSOR_FUSION_PERMISSION" />
+                <action android:name="com.agentos.app.audit.STATUS_PERMISSION_RECOVERY" />
+                <action android:name="com.agentos.app.audit.TEST_MISSED_CALL_AUTO_TEXT" />
+                <action android:name="com.agentos.app.audit.TEST_CALL_AUDIO_CONTROLS" />
+                <action android:name="com.agentos.app.audit.TEST_HOLD_RESUME_CALL" />
+                <action android:name="com.agentos.app.audit.TEST_SEND_DTMF" />
+                <action android:name="com.agentos.app.audit.TEST_MERGE_CALLS" />
+                <action android:name="com.agentos.app.audit.TEST_DUAL_SIM_CALL" />
+                <action android:name="com.agentos.app.audit.TEST_SILENCE_UNKNOWN_CALLERS" />
+                <action android:name="com.agentos.app.audit.TEST_GROUP_SEND" />
+                <action android:name="com.agentos.app.audit.TEST_CALENDAR_DATETIME_PARSING" />
+                <action android:name="com.agentos.app.audit.TEST_SET_TIMER" />
+                <action android:name="com.agentos.app.audit.TEST_NEXT_ALARM_QUERY" />
+                <action android:name="com.agentos.app.audit.TEST_DEVICE_STATUS_QUERY" />
+                <action android:name="com.agentos.app.audit.TEST_BLUETOOTH_CONTROLS" />
+                <action android:name="com.agentos.app.audit.TEST_WIFI_CONTROLS" />
+                <action android:name="com.agentos.app.audit.TEST_CAMERA_OCR_SAFETY_GATE" />
+                <action android:name="com.agentos.app.audit.TEST_WIFI_CONNECT" />
+                <action android:name="com.agentos.app.audit.TEST_LIST_CONTACTS" />
+                <action android:name="com.agentos.app.audit.TEST_DELETE_AND_UPDATE_CONTACT" />
+                <action android:name="com.agentos.app.audit.TEST_ARCHIVE_MEDIA_AND_CONTROLS" />
+                <action android:name="com.agentos.app.audit.TEST_ARCHIVE_FACETED_SEARCH" />
+                <action android:name="com.agentos.app.audit.TEST_IPTV_MEDIA_AND_CONTROLS" />
+                <action android:name="com.agentos.app.audit.TEST_IPTV_PLAYBACK_ERROR" />
+                <action android:name="com.agentos.app.audit.TEST_NATURAL_PLAYBACK_END" />
+                <action android:name="com.agentos.app.audit.TEST_ALARM_RING_DISMISS_SNOOZE" />
+                <action android:name="com.agentos.app.audit.DEBUG_CANCEL_ALARM_BY_REQUEST_CODE" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Fitness-tracker Bluetooth probe — see BleProbeReceiver's kdoc. -->
+        <receiver
+            android:name="com.agentos.app.health.BleProbeReceiver"
+            android:exported="true"
+            android:permission="android.permission.DUMP">
+            <intent-filter>
+                <action android:name="com.agentos.app.health.debug.BLE_SCAN" />
+                <action android:name="com.agentos.app.health.debug.BLE_GATT_DUMP" />
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="com.agentos.app.health.NoiseProbeReceiver"
+            android:exported="true"
+            android:permission="android.permission.DUMP">
+            <intent-filter>
+                <action android:name="com.agentos.app.health.debug.NOISE_CMD" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Camera capability probe — see CameraDebugReceiver's kdoc. -->
+        <receiver
+            android:name="com.agentos.app.camera.CameraDebugReceiver"
+            android:exported="true"
+            android:permission="android.permission.DUMP">
+            <intent-filter>
+                <action android:name="com.agentos.app.camera.debug.PROBE" />
+                <action android:name="com.agentos.app.camera.debug.MANUAL_TEST" />
+            </intent-filter>
+        </receiver>
+
+        <!-- AGENTOS_HEALTH_FITNESS_PLAN.md harness — see HealthDebugReceiver's kdoc. -->
+        <receiver
+            android:name="com.agentos.app.health.HealthDebugReceiver"
+            android:exported="true"
+            android:permission="android.permission.DUMP">
+            <intent-filter>
+                <action android:name="com.agentos.app.health.debug.RUN_UTTERANCE" />
+                <action android:name="com.agentos.app.health.debug.DUMP" />
+                <action android:name="com.agentos.app.health.debug.SEED_DEMO" />
+                <action android:name="com.agentos.app.health.debug.CLEAR_DEMO" />
+                <action android:name="com.agentos.app.health.debug.PROPOSE_CARD" />
+                <action android:name="com.agentos.app.health.debug.PROPOSE_PRECAUTION" />
+                <action android:name="com.agentos.app.health.debug.SCAN_LABEL_FILE" />
+                <action android:name="com.agentos.app.health.debug.NUTRITION_DUMP" />
+                <action android:name="com.agentos.app.health.debug.STAGE_PHOTO" />
+                <action android:name="com.agentos.app.health.debug.RUN_TOOL" />
+                <action android:name="com.agentos.app.health.debug.READ_PLATE" />
+                <action android:name="com.agentos.app.health.debug.PHOTO_LIST" />
+                <action android:name="com.agentos.app.health.debug.PHOTO_DELETE" />
+                <action android:name="com.agentos.app.health.debug.NUTRITION_CLEAR" />
+                <action android:name="com.agentos.app.health.debug.FEATURE_REQUESTS" />
+                <action android:name="com.agentos.app.health.debug.CLASSIFY" />
+                <action android:name="com.agentos.app.health.debug.TYPE" />
+            </intent-filter>
+        </receiver>
+
+        <!-- phase_d/FROZEN_REPLAY_RESULTS.md harness — see FrozenReplayReceiver's kdoc. -->
+        <receiver
+            android:name="com.agentos.app.proactive.FrozenReplayReceiver"
+            android:exported="true"
+            android:permission="android.permission.DUMP">
+            <intent-filter>
+                <action android:name="com.agentos.app.debug.FROZEN_REPLAY" />
+            </intent-filter>
+        </receiver>
+
+        <!-- AGENTOS_PROACTIVE_LAYER_PLAN.md Phase 0 harness — see
+             ProactiveLayerDebugReceiver's kdoc for the `adb shell am broadcast` commands. -->
+        <receiver
+            android:name="com.agentos.app.proactive.ProactiveLayerDebugReceiver"
+            android:exported="true"
+            android:permission="android.permission.DUMP">
+            <intent-filter>
+                <action android:name="com.agentos.app.proactive.debug.SCHEDULE_TEST" />
+                <action android:name="com.agentos.app.proactive.debug.LIST" />
+                <action android:name="com.agentos.app.proactive.debug.SWEEP_NOW" />
+                <action android:name="com.agentos.app.proactive.debug.MUTE" />
+                <action android:name="com.agentos.app.proactive.debug.UNMUTE" />
+                <action android:name="com.agentos.app.proactive.debug.DELETE_ALL" />
+                <action android:name="com.agentos.app.proactive.debug.DELETE_IDS" />
+                <action android:name="com.agentos.app.proactive.debug.TEST_DAY_AHEAD" />
+                <action android:name="com.agentos.app.proactive.debug.TEST_PARKING_SPOT" />
+                <action android:name="com.agentos.app.proactive.debug.TEST_CONTACT_BRIEFING" />
+                <action android:name="com.agentos.app.proactive.debug.TEST_SUBSCRIPTION_WATCH" />
+                <action android:name="com.agentos.app.proactive.debug.TEST_ALARM_MESSAGE" />
+                <action android:name="com.agentos.app.proactive.debug.TEST_READ_PRESCRIPTION" />
+                <action android:name="com.agentos.app.proactive.debug.TEST_READ_PRESCRIPTION_LOW_CONFIDENCE" />
+                <action android:name="com.agentos.app.proactive.debug.TEST_DELETE_MEDICATION_SCHEDULE" />
+                <action android:name="com.agentos.app.proactive.debug.TEST_WORKOUT_RECOMMENDATION" />
+                <action android:name="com.agentos.app.proactive.debug.TEST_READ_PRESCRIPTION_PHOTO" />
+                <action android:name="com.agentos.app.proactive.debug.TEST_WORKOUT_RECOMMENDATION_REAL" />
+                <action android:name="com.agentos.app.proactive.debug.TEST_ORPHAN_ALARM_SWEEP" />
+                <action android:name="com.agentos.app.proactive.debug.TEST_FREQUENT_DESTINATION_DETECTOR" />
+                <action android:name="com.agentos.app.proactive.debug.TEST_AUTO_MUTE" />
+            </intent-filter>
+        </receiver>
+            <receiver android:name="com.agentos.app.camera.CaptureDebugReceiver" android:exported="true"
+            android:permission="android.permission.DUMP">
+            <intent-filter>
+                <action android:name="com.agentos.app.camera.debug.STAGE_CAPTURE" />
+                <action android:name="com.agentos.app.camera.debug.DELETE_SCAN" />
+            </intent-filter>
+        </receiver>
+            <receiver android:name="com.agentos.app.alarm.AlarmDebugReceiver" android:exported="true"
+            android:permission="android.permission.DUMP">
+            <intent-filter>
+                <action android:name="com.agentos.app.alarm.debug.RING_SOON" />
+                <action android:name="com.agentos.app.alarm.debug.DISMISS" />
+            </intent-filter>
+        </receiver>
+            <receiver android:name="com.agentos.app.ui.map.PlacesDebugReceiver" android:exported="true"
+            android:permission="android.permission.DUMP">
+            <intent-filter>
+                <action android:name="com.agentos.app.places.debug.DELETE_PLACE" />
+                <action android:name="com.agentos.app.places.debug.CLEAR_PARKING" />
+                <action android:name="com.agentos.app.places.debug.DELETE_VISITS_AT" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

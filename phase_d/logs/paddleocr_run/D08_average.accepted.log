@@ -1,0 +1,4 @@
+09-24 13:30:11.105 I/ReadPrescriptionExecutor(21701): ocrConfidence=0.8967673 ocrText=HORAMAVU HEALTH CENTER, Bangalore\nDr. Meena lyer\nRegistrationNo. (KMC-84231)\nAddress/Contact Info., Bangalore, Bd, 3049000\nPatient: Lakshmi Pillai Age/Sex: 61/F Date: 20/09/2026\nDiagnosis: Osteoarthritis (knee)\nVitals: BP 124/80\nR\n1. Tab. Shelcal 50omg—1-0-0(D)×6 ays.\n2.Tab. Acclofenc1-0-1(BD)×1 y.\nA\nDr. M.Iyer\nty\nA\n0\n8\n…\n24
+09-24 13:30:24.242 I/PrescriptionParser(21701): Gemma raw output: [{"name": "AVAS", "dose": "10mg", "timesPerDay": 1, "durationDays": 90}]
+09-24 13:30:24.242 W/PrescriptionParser(21701): dropped 1 fabricated medication(s): [AVAS]
+09-24 13:30:24.313 I/MedicineScheduleMemory(21701): propose: 0 medication(s) extracted

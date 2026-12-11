@@ -1,0 +1,38 @@
+# Constrains Gemma/Qwen's output to exactly {"domain": "...", "action": "...",
+# "slots": {...}, "confidence": 0.NN}, matching com.agentos.core.model.ClassifiedIntent's
+# shape (see GemmaIntentClassifier.kt/QwenIntentClassifier.kt) so RuleBasedTaskGraphBuilder
+# can plan it exactly like a rule-based classification. confidence backs the Gemma -> Qwen
+# swap-load escalation (AgentOS AI Runtime Pipeline.dc.html — see
+# ConfidenceFallbackIntentClassifier). Syntax/whitespace conventions match this vendored
+# llama.cpp's own grammars/json.gbnf.
+root   ::= "{" ws "\"domain\"" ws ":" ws domain "," ws "\"action\"" ws ":" ws string "," ws "\"slots\"" ws ":" ws slots "," ws "\"confidence\"" ws ":" ws confidence ws "}" ws
+
+domain ::= "\"TELEPHONY\"" | "\"MESSAGING\"" | "\"CLOCK\"" | "\"CONTACTS\"" | "\"CALENDAR\"" | "\"LOCATION\"" | "\"NOTIFICATIONS\"" | "\"CAMERA\"" | "\"MEDIA\"" | "\"MEMORY\"" | "\"FITNESS\"" | "\"DEVICE\"" | "\"CONNECTIVITY\"" | "\"WEB\"" | "\"ASSISTANT\"" | "\"UNKNOWN\""
+
+slots  ::= "{" ws (
+             string ws ":" ws string
+    ("," ws string ws ":" ws string)*
+  )? "}" ws
+
+# A soft self-reported 0-1 score, not strictly range-validated at the grammar level
+# (e.g. "1.5" would still parse) — ConfidenceFallbackIntentClassifier only ever compares
+# it against a threshold, so a stray out-of-range value is harmless, not a crash risk.
+confidence ::= [0-1] ("." [0-9]+)?
+
+string ::=
+  "\"" (
+    [^"\\\x7F\x00-\x1F] |
+    "\\" (["\\bfnrt] | "u" [0-9a-fA-F]{4})
+  )* "\"" ws
+
+
+# Tightened (AGENTOS_F34_DEVICE_PLAN.md Phase 2 model-swap evaluation): the previous
+# rule allowed "\n" [ \t]{0,20} here, i.e. newline + indentation was grammar-legal
+# after every token. Confirmed on real hardware that Qwen3-0.6B actually uses that
+# room — its raw output came back as multi-line pretty-printed JSON, generating
+# meaningfully more tokens (and therefore latency) than the compact single-line
+# output Gemma/Qwen2.5/SmolLM2 all produced under the same grammar. Restricting to
+# "at most one space, never a newline" forces compact output from every model, not
+# just the ones that already preferred it — a free latency win if it holds up,
+# not a per-model special case.
+ws ::= | " "

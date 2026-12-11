@@ -1,0 +1,18 @@
+{
+ "load_s": 14.145259141921997,
+ "mem_available_before_kb": 3128532,
+ "mem_available_after_load_kb": 1381944,
+ "pid": "17733",
+ "after_load_rss_kb": 2529784,
+ "after_load_hwm_kb": 2588524,
+ "mem_available_end_kb": 1167420,
+ "end_rss_kb": 2311432,
+ "end_hwm_kb": 2588524,
+ "run": "sweep_dotprod_t8",
+ "variant": "dotprod",
+ "set": "h64",
+ "threads": 8,
+ "n": 5,
+ "wall_median_s": 13.004971742630005,
+ "wall_total_s": 64.9049654006958
+}

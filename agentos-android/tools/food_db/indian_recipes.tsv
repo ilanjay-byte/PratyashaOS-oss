@@ -1,0 +1,35 @@
+# AGENTOS_NUTRITION_PLAN.md Phase 3 — home-style recipes for common dishes USDA FNDDS doesn't list.
+# HUMAN CHECKPOINT (Ilan): first draft, needs review before values are trusted beyond testing.
+# Columns (tab-separated):
+#   id        stable key, stored with each logged item as "recipe:<id>"
+#   name      shown on the card
+#   aliases   what people say for it, | separated (lowercase)
+#   yield_g   cooked weight of the whole recipe (water added/lost is in here, not in ingredients)
+#   portions  typical portions, | separated "description=grams" ("1 cup" makes katori/bowl/glass work)
+#   ingredients  USDA FoodData Central ids (SR Legacy or FNDDS) and grams in the recipe, comma separated
+#   note      assumptions to check
+id	name	aliases	yield_g	portions	ingredients	note
+poha	Poha	poha|aval|avalakki|pohe|kanda poha|batata poha	210	1 cup=150|1 plate=200	169756:60,170000:40,170440:40,172430:10,172370:8,169655:2,173468:1.5	Flattened rice isn't in USDA: raw white rice (169756) stands in for dry poha (similar per 100 g). 60 g dry poha soaked.
+rajma	Rajma (kidney bean curry)	rajma|rajma masala|kidney bean curry|rajma curry	340	1 cup=240	175194:150,170000:40,170457:60,172370:10,173468:1.5	Cooked beans 150 g in onion-tomato gravy, 10 g oil.
+chole	Chole (chickpea curry)	chole|chana masala|chana|chickpea curry|channa|chhole|kabuli chana	330	1 cup=240	173757:150,170000:40,170457:60,172370:12,173468:1.5	Cooked chickpeas 150 g, 12 g oil.
+khichdi	Khichdi	khichdi|khichri|kichdi|moong dal khichdi	300	1 cup=240	169756:50,174257:80,171314:5,173468:1	Rice 50 g dry + cooked moong 80 g (about 27 g dry), 5 g ghee.
+curd_rice	Curd rice	curd rice|thayir sadam|mosaranna|dahi chawal|daddojanam	254	1 cup=220	168932:150,171284:100,172370:3,173468:1	Cooked rice 150 g, whole-milk curd 100 g, 3 g oil tempering.
+raita	Raita	raita|cucumber raita|boondi raita	200	1 cup=245|1 katori=150	171284:150,168409:50,173468:1	Whole-milk curd 150 g, cucumber 50 g.
+lassi	Lassi (sweet)	lassi|sweet lassi|mango lassi	215	1 glass=250|1 cup=240	171284:150,171265:50,169655:15	Whole-milk curd 150 g, milk 50 g, sugar 15 g. Mango lassi: same base (mango not added).
+chai	Masala chai	tea|chai|masala chai|milk tea|tea with milk|cutting chai|ginger tea	180	1 cup=150|1 glass=200	171265:100,169655:8	Half milk, half water, 8 g sugar per 180 g cup-and-a-bit; tea leaves add nothing measurable.
+filter_coffee	Filter coffee	coffee|filter coffee|kaapi|kapi|milk coffee|coffee with milk	180	1 cup=150|1 tumbler=150	171265:120,169655:8	Mostly milk with decoction, 8 g sugar.
+chaas	Buttermilk (chaas)	chaas|chhaas|buttermilk|majjige|mor|neer mor|masala chaas	250	1 glass=250|1 cup=240	171284:100,173468:1	Whole-milk curd 100 g whisked with water, salt.
+kheer	Kheer (rice pudding)	kheer|payasam|rice kheer|paal payasam	350	1 cup=240|1 katori=150	171265:500,169756:30,169655:40	Whole milk 500 g reduced with 30 g rice and 40 g sugar.
+rasam	Rasam	rasam|saaru|tomato rasam	420	1 cup=240	170457:100,172437:30,167763:10,172370:3,173468:2	Tomato 100 g, cooked toor dal 30 g, tamarind 10 g, thin.
+pongal	Pongal (ven)	pongal|ven pongal|khara pongal	300	1 cup=200	169756:60,174257:60,171314:15,170162:5,173468:1.5	Rice 60 g dry, cooked moong 60 g, ghee 15 g, cashew 5 g.
+aloo_sabzi	Aloo sabzi (potato curry, dry)	aloo sabzi|aloo|potato curry|potato sabzi|aloo bhaji|batata bhaji|aloo fry|potato fry	230	1 cup=180	170440:200,170000:30,172370:12,173468:2	Boiled potato 200 g, 12 g oil.
+jeera_rice	Jeera rice	jeera rice|cumin rice|ghee rice	205	1 cup=180	168932:200,171314:8,170923:1,173468:1	Cooked rice 200 g with 8 g ghee.
+paneer_butter_masala	Paneer butter masala	paneer butter masala|butter paneer|paneer makhani|paneer masala|shahi paneer	250	1 cup=240	2705740:100,170457:100,173410:10,170859:30,170000:30,173468:1.5	Paneer 100 g, butter 10 g, cream 30 g, onion-tomato gravy.
+kaju_katli	Kaju katli	kaju katli|kaju barfi|kaju burfi|cashew barfi|kaju katri	150	1 piece=12	170162:100,169655:50,171314:5	Cashews 100 g, sugar 50 g, ghee 5 g; syrup water cooks off. Added from a real F34 photo (2026-12-03).
+barfi	Milk barfi	barfi|burfi|milk barfi|khoa barfi|mawa barfi|chocolate barfi|mithai	110	1 piece=25	170876:60,169655:30,171314:10	Whole milk powder stands in for khoa (60 g), sugar 30 g, ghee 10 g. "mithai" maps here as a generic stand-in — check.
+thepla	Methi thepla	thepla|methi thepla|methi paratha|methi roti	200	1 piece=40	168893:100,174288:15,168462:30,172370:10,171284:20,173468:1.5	Whole-wheat flour 100 g, besan 15 g, curd 20 g, 10 g oil. Fenugreek leaves aren't in USDA: spinach (30 g) stands in.
+kadhi	Kadhi	kadhi|kadi|kadhi chawal|mor kuzhambu|mor kulambu|majjige huli|majjige pulusu	400	1 cup=240|1 katori=150	171284:150,174288:20,172370:5,173468:1.5	Curd 150 g, besan 20 g, 5 g oil tempering, thinned with water. Without pakoras in it.
+murukku	Murukku / chakli	murukku|chakli|chakri|muruku|thenkuzhal	145	1 piece=18	169714:100,174288:20,173430:10,172370:25,173468:1.5	Rice flour 100 g, besan 20 g, butter 10 g; deep-fried, about 25 g oil absorbed.
+lobia_curry	Lobia curry (black-eyed beans)	lobia|lobia curry|lobia masala|black eyed beans|black eyed bean curry|karamani|karamani kuzhambu|alasande	330	1 cup=240	173759:150,170000:40,170457:60,172370:10,173468:1.5	Cooked black-eyed beans 150 g in onion-tomato gravy, 10 g oil.
+ragi_malt	Ragi malt	ragi malt|ragi java|ragi ambli|ragi drink|ragi porridge|ragi kanji	230	1 glass=250|1 cup=240	172023:20,171265:150,168833:10	Finger millet isn't in USDA: millet flour (20 g) stands in. Whole milk 150 g, 10 g jaggery/brown sugar.
+bonda	Bonda (aloo bonda)	bonda|aloo bonda|batata vada|potato bonda|mysore bonda	170	1 piece=40	170440:100,174288:40,170000:10,172370:20,173468:1	Boiled potato 100 g in besan batter 40 g, deep-fried (~20 g oil absorbed); about 4 pieces of 40 g. Mysore bonda (flour, no potato) maps here too — check. Added after the real F34 breakfast photo logged 2 bondas as 24 g using pakora pieces (2026-12-03).

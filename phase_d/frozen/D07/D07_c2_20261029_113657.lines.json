@@ -1,0 +1,98 @@
+[
+ {
+  "i": 1,
+  "n": 16,
+  "conf": 0.8923,
+  "text": "GREEN PARK CLiNiC, Bangalore"
+ },
+ {
+  "i": 2,
+  "n": 16,
+  "conf": 0.9891,
+  "text": "Dr. Suresh Kumar"
+ },
+ {
+  "i": 3,
+  "n": 16,
+  "conf": 0.9676,
+  "text": "Reg. No. KMC-65120"
+ },
+ {
+  "i": 4,
+  "n": 16,
+  "conf": 0.1068,
+  "text": "6"
+ },
+ {
+  "i": 5,
+  "n": 16,
+  "conf": 0.8929,
+  "text": "Patient: MOHAMMED FARHAN"
+ },
+ {
+  "i": 6,
+  "n": 16,
+  "conf": 0.8153,
+  "text": "Age/sex: 461m"
+ },
+ {
+  "i": 7,
+  "n": 16,
+  "conf": 0.4571,
+  "text": "0"
+ },
+ {
+  "i": 8,
+  "n": 16,
+  "conf": 0.973,
+  "text": "Phone: 9900556677"
+ },
+ {
+  "i": 9,
+  "n": 16,
+  "conf": 0.8875,
+  "text": "Date: 19/0912026"
+ },
+ {
+  "i": 10,
+  "n": 16,
+  "conf": 0.8771,
+  "text": "Diagnosis: TYPE 2 DIA BETES MELLITUS"
+ },
+ {
+  "i": 11,
+  "n": 16,
+  "conf": 0.8813,
+  "text": "Vitals: BP 130/84"
+ },
+ {
+  "i": 12,
+  "n": 16,
+  "conf": 0.9726,
+  "text": "Rx"
+ },
+ {
+  "i": 13,
+  "n": 16,
+  "conf": 0.6079,
+  "text": "I. Tab EEg "
+ },
+ {
+  "i": 14,
+  "n": 16,
+  "conf": 0.8142,
+  "text": "1-0-0(OD)"
+ },
+ {
+  "i": 15,
+  "n": 16,
+  "conf": 0.8519,
+  "text": "Rewiew afle 30 days"
+ },
+ {
+  "i": 16,
+  "n": 16,
+  "conf": 0.8096,
+  "text": "S. Kemag"
+ }
+]

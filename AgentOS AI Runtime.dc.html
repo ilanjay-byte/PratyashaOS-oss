@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#060911;font-family:Calibri,'Segoe UI',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  ::selection{background:rgba(0,194,203,0.3);color:#fff}
+  .mcard{transition:transform .13s ease,background .13s ease}
+  .mcard:hover{background:#132a4f!important}
+  .lcol::-webkit-scrollbar{width:7px}
+  .lcol::-webkit-scrollbar-thumb{background:#1A2E4A;border-radius:4px}
+  .lcol::-webkit-scrollbar-track{background:transparent}
+</style>
+</helmet>
+
+<div style="position:relative;width:1280px;height:900px;background:#0A0E1A;color:#CCD6F6;padding:24px 32px 20px;display:flex;flex-direction:column;overflow:hidden">
+
+  <!-- HEADER -->
+  <div style="flex-shrink:0;margin-bottom:14px">
+    <div style="font-family:Consolas,monospace;font-size:9px;letter-spacing:4px;color:#00C2CB;text-transform:uppercase">AI Runtime Layer&nbsp;&nbsp;·&nbsp;&nbsp;On-Device Model Portfolio</div>
+    <div style="font-family:Georgia,serif;font-weight:700;font-size:26px;color:#E6F1FF;margin-top:6px;letter-spacing:-0.01em">One language model, five specialists. Zero cloud calls.</div>
+    <div style="font-size:12px;color:#8892B0;font-style:italic;margin-top:4px">All inference local. No subscriptions. No network required. Your data never leaves the device.</div>
+  </div>
+
+  <!-- MAIN -->
+  <div style="flex:1;display:flex;gap:18px;min-height:0">
+
+    <!-- ============ LEFT ============ -->
+    <div style="width:646px;flex-shrink:0;display:flex;flex-direction:column;min-height:0">
+      <div style="flex-shrink:0;font-family:Georgia,serif;font-weight:700;font-size:16px;color:#E6F1FF;margin-bottom:11px">Model portfolio — F34, real-hardware-verified <span style="font-family:Consolas,monospace;font-size:10px;font-weight:400;color:#00C2CB;letter-spacing:1px">· click a model</span></div>
+      <div class="lcol" style="flex:1;overflow-y:auto;padding-right:6px;display:flex;flex-direction:column;gap:10px">
+        <sc-for list="{{ models }}" as="m" hint-placeholder-count="7">
+          <div class="mcard" onClick="{{ m.onSel }}" style="background:#112240;border:1px solid #1A2E4A;border-left:4px solid {{ m.color }};border-radius:14px;padding:13px 16px;box-shadow:0 3px 12px rgba(0,0,0,0.25);cursor:pointer;position:relative">
+            <div style="display:flex;align-items:flex-start;gap:12px">
+              <div style="flex:1;min-width:0">
+                <div style="display:flex;align-items:center;gap:9px"><span style="font-family:Georgia,serif;font-weight:700;font-size:16px;color:#E6F1FF">{{ m.name }}</span></div>
+                <div style="font-size:12px;color:#8892B0;margin-top:2px">{{ m.sub }}</div>
+                <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:9px">
+                  <span style="font-family:Consolas,monospace;font-size:9.5px;color:#CCD6F6;background:#0D1B2A;border:1px solid #1A2E4A;border-radius:6px;padding:3px 8px">disk {{ m.disk }}</span>
+                  <span style="font-family:Consolas,monospace;font-size:9.5px;color:#CCD6F6;background:#0D1B2A;border:1px solid #1A2E4A;border-radius:6px;padding:3px 8px">RAM {{ m.ram }}</span>
+                  <span style="font-family:Consolas,monospace;font-size:9.5px;color:#CCD6F6;background:#0D1B2A;border:1px solid #1A2E4A;border-radius:6px;padding:3px 8px">{{ m.rt }}</span>
+                  <span style="font-family:Consolas,monospace;font-size:9.5px;color:{{ m.color }};background:{{ m.pathBg }};border:1px solid {{ m.pathBorder }};border-radius:6px;padding:3px 8px">{{ m.path }}</span>
+                </div>
+              </div>
+              <div style="flex-shrink:0;display:flex;flex-direction:column;align-items:flex-end;gap:8px">
+                <span style="font-family:Consolas,monospace;font-size:8px;letter-spacing:1px;color:{{ m.badgeColor }};background:{{ m.badgeBg }};border:1px solid {{ m.badgeBorder }};border-radius:20px;padding:3px 9px;white-space:nowrap">{{ m.badge }}</span>
+                <span style="font-family:Consolas,monospace;font-size:10px;color:#8892B0">{{ m.perf }}</span>
+              </div>
+            </div>
+            <div style="font-family:Consolas,monospace;font-size:9.5px;color:#8892B0;margin-top:9px;font-style:italic;line-height:1.35">{{ m.note }}</div>
+            <sc-if value="{{ m.selected }}" hint-placeholder-val="{{ false }}">
+              <div style="margin-top:12px;padding-top:12px;border-top:1px solid #1A2E4A;display:grid;grid-template-columns:1fr 1fr;gap:12px">
+                <div>
+                  <div style="font-family:Consolas,monospace;font-size:8px;letter-spacing:2px;color:{{ m.color }};text-transform:uppercase;margin-bottom:6px">ModelSpec</div>
+                  <div style="font-family:Consolas,monospace;font-size:10px;line-height:1.7;color:#CCD6F6">lifecycle = <span style="color:{{ m.color }}">{{ m.policy }}</span><br>inferenceTarget = <span style="color:{{ m.color }}">{{ m.target }}</span><br>sizeOnDisk = <span style="color:{{ m.color }}">{{ m.disk }}</span></div>
+                </div>
+                <div>
+                  <div style="font-family:Consolas,monospace;font-size:8px;letter-spacing:2px;color:#00C2CB;text-transform:uppercase;margin-bottom:6px">Call</div>
+                  <div style="font-family:Consolas,monospace;font-size:10px;line-height:1.55;color:#CCD6F6;background:#08111C;border:1px solid #1A2E4A;border-radius:8px;padding:7px 9px">{{ m.call }}</div>
+                  <div style="font-family:Consolas,monospace;font-size:9.5px;color:#8892B0;margin-top:7px">F34, measured: <span style="color:#64FFDA">{{ m.latency }}</span></div>
+                </div>
+              </div>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+    <!-- ============ RIGHT ============ -->
+    <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:12px">
+
+      <!-- RAM: the language model's memory while loaded -->
+      <div style="flex-shrink:0;background:#0D1B2A;border:1px solid #1A2E4A;border-radius:14px;padding:14px 16px;box-shadow:0 3px 12px rgba(0,0,0,0.25)">
+        <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-family:Consolas,monospace;font-size:9px;letter-spacing:3px;color:#00C2CB;text-transform:uppercase">Qwen2-VL-2B memory · while loaded</span><span style="font-family:Consolas,monospace;font-size:11px;color:#CCD6F6"><span style="color:#00C2CB;font-weight:700">~1.2 GB</span> anon / 5.5 GB F34</span></div>
+        <div style="display:flex;height:32px;border-radius:8px;overflow:hidden;margin-top:11px;background:#08111C">
+          <div style="width:17%;background:#00C2CB"></div>
+          <div style="width:3%;background:#64FFDA"></div>
+          <div style="width:5.4%;background:repeating-linear-gradient(45deg,#374151,#374151 4px,#2a3340 4px,#2a3340 8px)"></div>
+          <div style="width:12%;background:repeating-linear-gradient(45deg,#0D9488,#0D9488 4px,#0a6f66 4px,#0a6f66 8px)"></div>
+          <div style="flex:1;background:repeating-linear-gradient(45deg,#1A2E4A,#1A2E4A 5px,#101d30 5px,#101d30 10px)"></div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;margin-top:9px;gap:6px">
+          <span style="font-family:Consolas,monospace;font-size:9px;color:#00C2CB">■ Weights (repacked) 934 MiB</span>
+          <span style="font-family:Consolas,monospace;font-size:9px;color:#64FFDA">■ KV cache 168 MiB</span>
+          <span style="font-family:Consolas,monospace;font-size:9px;color:#8892B0">▨ Compute buf 303 MiB reserved</span>
+          <span style="font-family:Consolas,monospace;font-size:9px;color:#0D9488">▨ Vision 677 MiB · photo only</span>
+        </div>
+        <div style="font-size:10px;color:#8892B0;font-style:italic;margin-top:9px">Loaded on use, freed after 10 min idle or on memory pressure. The vision projector is file-backed (mmap) and unloaded after each photo. The ONNX models' memory isn't measured separately.</div>
+      </div>
+
+      <!-- parallel execution -->
+      <div style="flex:1;background:#0D1B2A;border:1px solid #1A2E4A;border-radius:14px;padding:14px 16px;box-shadow:0 3px 12px rgba(0,0,0,0.25);display:flex;flex-direction:column;min-height:0">
+        <div style="font-family:Consolas,monospace;font-size:9px;letter-spacing:3px;color:#00C2CB;text-transform:uppercase;margin-bottom:6px">Two engines, one CPU — real F34 finding</div>
+        <div style="font-size:10.5px;color:#8892B0;line-height:1.4;margin-bottom:10px">Original design assumed a CPU/APU split. Real, measured finding: this Exynos 1280’s APU 3.0 has no working NNAPI backend for either engine (confirmed against an open upstream feature request, not assumed) — everything runs on the CPU (2× A78 + 6× A55), as two engines on separate threads rather than two silicon paths.</div>
+        <div style="flex:1;display:flex;gap:12px;align-items:stretch;position:relative;min-height:0">
+
+          <!-- Track A llama.cpp -->
+          <div style="flex:1;display:flex;flex-direction:column;background:#112240;border:1px solid #1A2E4A;border-radius:12px;padding:12px">
+            <div style="display:flex;align-items:center;gap:7px;margin-bottom:11px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="6" y="6" width="12" height="12" rx="2" stroke="#00C2CB" stroke-width="1.7"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" stroke="#00C2CB" stroke-width="1.6" stroke-linecap="round"/></svg><span style="font-family:Consolas,monospace;font-size:11px;color:#00C2CB;font-weight:600">CPU — llama.cpp b9995</span></div>
+            <div style="flex:1;display:flex;flex-direction:column;justify-content:center">
+              <div style="background:#0D1B2A;border:1px solid rgba(0,194,203,0.4);border-radius:10px;padding:12px 13px;text-align:center">
+                <div style="font-family:Consolas,monospace;font-size:12px;color:#E6F1FF;font-weight:600">LlamaInference</div>
+                <div style="font-family:Consolas,monospace;font-size:9px;color:#8892B0;margin-top:2px">llama.cpp + mtmd, JNI</div>
+                <div style="font-size:11px;color:#CCD6F6;margin-top:7px">Qwen2-VL-2B · text + vision</div>
+              </div>
+            </div>
+            <div style="font-family:Consolas,monospace;font-size:8.5px;color:#8892B0;margin-top:10px;line-height:1.35">4 threads · persistent ggml thread pool · dotprod+fp16 build</div>
+          </div>
+
+          <!-- middle arrow -->
+          <div style="flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:center;width:70px">
+            <svg width="46" height="16" viewBox="0 0 46 16" fill="none"><path d="M8 8h30" stroke="#64FFDA" stroke-width="1.6"/><path d="M11 4l-4 4 4 4M35 4l4 4-4 4" stroke="#64FFDA" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span style="font-family:Consolas,monospace;font-size:8px;color:#64FFDA;text-align:center;margin-top:8px;line-height:1.4">Separate threads · same 2× A78</span>
+          </div>
+
+          <!-- Track B ONNX Runtime -->
+          <div style="flex:1;display:flex;flex-direction:column;background:#112240;border:1px solid #1A2E4A;border-radius:12px;padding:12px">
+            <div style="display:flex;align-items:center;gap:7px;margin-bottom:11px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="6" y="6" width="12" height="12" rx="2" stroke="#FFB347" stroke-width="1.7"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" stroke="#FFB347" stroke-width="1.6" stroke-linecap="round"/></svg><span style="font-family:Consolas,monospace;font-size:11px;color:#FFB347;font-weight:600">CPU — ONNX Runtime</span></div>
+            <div style="flex:1;display:flex;flex-direction:column;gap:7px;justify-content:center">
+              <div style="background:#0D1B2A;border:1px solid rgba(124,58,237,0.4);border-radius:9px;padding:8px 11px;font-family:Consolas,monospace;font-size:11px;color:#CCD6F6">Whisper tiny.en <span style="color:#8892B0">(STT, sherpa-onnx)</span></div>
+              <div style="background:#0D1B2A;border:1px solid rgba(255,179,71,0.4);border-radius:9px;padding:8px 11px;font-family:Consolas,monospace;font-size:11px;color:#CCD6F6">Piper amy-low <span style="color:#8892B0">(TTS, sherpa-onnx)</span></div>
+              <div style="background:#0D1B2A;border:1px solid rgba(100,255,218,0.4);border-radius:9px;padding:8px 11px;font-family:Consolas,monospace;font-size:11px;color:#CCD6F6">all-MiniLM <span style="color:#8892B0">(embed)</span></div>
+              <div style="background:#0D1B2A;border:1px solid rgba(255,179,71,0.4);border-radius:9px;padding:8px 11px;font-family:Consolas,monospace;font-size:11px;color:#CCD6F6">PP-OCRv5 <span style="color:#8892B0">(Rx, scans, labels)</span> · Tesseract <span style="color:#8892B0">(scans, JNI)</span></div>
+            </div>
+            <div style="font-family:Consolas,monospace;font-size:8.5px;color:#8892B0;margin-top:10px;line-height:1.35">All CPU-only, beside the LLM threads — not on the APU</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- constraints -->
+      <div style="flex-shrink:0;display:flex;gap:9px">
+        <div style="flex:1;background:#0D1B2A;border:1px solid #1A2E4A;border-radius:11px;padding:10px 11px;display:flex;align-items:center;gap:9px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="9" rx="2" stroke="#00C2CB" stroke-width="1.7"/><path d="M8 11V8a4 4 0 018 0v3" stroke="#00C2CB" stroke-width="1.7"/></svg><span style="font-size:10px;color:#CCD6F6;line-height:1.3">Local only — no cloud calls in this layer</span></div>
+        <div style="flex:1;background:#0D1B2A;border:1px solid #1A2E4A;border-radius:11px;padding:10px 11px;display:flex;align-items:center;gap:9px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" stroke="#FFB347" stroke-width="1.6" stroke-linejoin="round"/></svg><span style="font-size:10px;color:#CCD6F6;line-height:1.3">One LLM — shared context, a KV cache per task</span></div>
+        <div style="flex:1;background:#0D1B2A;border:1px solid #1A2E4A;border-radius:11px;padding:10px 11px;display:flex;align-items:center;gap:9px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M3 12a9 9 0 0115-6.7L21 8M21 12a9 9 0 01-15 6.7L3 16" stroke="#64FFDA" stroke-width="1.7" stroke-linecap="round"/><path d="M21 3v5h-5M3 21v-5h5" stroke="#64FFDA" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span style="font-size:10px;color:#CCD6F6;line-height:1.3">GBNF constrained — only real action names</span></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:900}}">
+const MODELS = [
+  { name:'Qwen2-VL-2B-Instruct', color:'#00C2CB', badge:'LOAD ON USE', badgeKind:'teal',
+    sub:'The only LLM: intent fallback, prescription extraction, workout phrasing',
+    disk:'986 MB Q4_K_M', ram:'~1.2 GB', rt:'llama.cpp JNI', path:'CPU · 4 threads', pathKind:'teal',
+    perf:'~2.9 s warm', note:'Runs only when the rules return UNKNOWN (about 35% of requests). The GBNF grammar limits the answer to {"action","slots"} with a real action name. Each task keeps its prompt in its own KV-cache sequence, saved to disk (48 MB for CLASSIFY), so a reload after idle costs ~11 s instead of ~75 s. Replaced Gemma 3 270M + Qwen3-0.6B on 2026-11-03.',
+    policy:'LOAD_ON_USE · IDLE_UNLOAD 10 min', target:'CPU, 4 threads',
+    call:'Qwen2VlEngine.generate(ctx, Task.CLASSIFY, prompt, grammar, 96)', latency:'2.9 s warm (38/50 eval) · ~11 s after unload' },
+  { name:'Qwen2-VL vision projector', color:'#0D9488', badge:'PER PHOTO', badgeKind:'green',
+    sub:'Re-reads each handwritten prescription line from the pixels',
+    disk:'710 MB Q8_0', ram:'677 MiB mapped', rt:'llama.cpp mtmd', path:'CPU · 4 threads', pathKind:'green',
+    perf:'7–13 s / line', note:'PaddleOCR finds the lines; the projector re-reads each one at 64 px height with its neighbours. Unloaded as soon as a photo\'s re-reads finish. A local clip.cpp patch maps its weights from the file, so anonymous memory while re-reading fell from ~1.85–2.03 GB to ~1.0–1.35 GB. Accuracy results are in-sample (one writer).',
+    policy:'VISION_PER_PHOTO', target:'CPU, 4 threads',
+    call:'Qwen2VlEngine.readImage(ctx, rgb, w, h, instruction)', latency:'whole photo 61 s median' },
+  { name:'Whisper tiny.en INT8', color:'#7C3AED', badge:'LAZY · KEPT', badgeKind:'violet',
+    sub:'Speech-to-text, English',
+    disk:'103 MB', ram:'not measured', rt:'sherpa-onnx (ONNX Runtime)', path:'CPU', pathKind:'violet',
+    perf:'1.6 s / phrase', note:'Real F34 finding: this SoC has no working NNAPI backend for ONNX Runtime, so it runs on the CPU beside the LLM threads. Non-speech markers such as [BLANK_AUDIO] are dropped before classification.',
+    policy:'LAZY_KEPT', target:'CPU',
+    call:'WhisperTranscriber.transcribe(samples: FloatArray)', latency:'1.6 s for "testing one two three"' },
+  { name:'Piper en_US-amy-low', color:'#FFB347', badge:'LAZY · KEPT', badgeKind:'amber',
+    sub:'Text-to-voice, 16 kHz',
+    disk:'19 MB', ram:'not measured', rt:'sherpa-onnx (ONNX Runtime)', path:'CPU · 2 threads', pathKind:'amber',
+    perf:'3.5 s / phrase', note:'Synthesizes the whole clip, then plays it through AudioTrack. Its 16 kHz output matches Whisper\'s input, which is how the STT/TTS round trip was tested.',
+    policy:'LAZY_KEPT', target:'CPU, 2 threads',
+    call:'PiperSpeaker.speak(text)', latency:'3.5 s for "testing one two three"' },
+  { name:'all-MiniLM-L6-v2', color:'#64FFDA', badge:'LAZY · KEPT', badgeKind:'cyan',
+    sub:'Sentence embeddings for memory search',
+    disk:'90 MB', ram:'not measured', rt:'ONNX Runtime', path:'CPU', pathKind:'cyan',
+    perf:'not measured', note:'Embeds every conversation turn and each memory_search query (384 dims). Search is a brute-force cosine scan over Room rows; there\'s no FAISS index.',
+    policy:'LAZY_KEPT', target:'CPU',
+    call:'MiniLmEmbedder.embed(text): FloatArray', latency:'not measured' },
+  { name:'PP-OCRv5 mobile', color:'#FFB347', badge:'LAZY · KEPT', badgeKind:'amber',
+    sub:'OCR for prescriptions, document scans and food labels (det + rec)',
+    disk:'21 MB', ram:'not measured', rt:'ONNX Runtime', path:'CPU', pathKind:'amber',
+    perf:'2.6 s / photo', note:'Rotated-box crops keep sloping handwritten lines whole (14 → 34 of 45 drug names readable). Replaced Tesseract for these three paths; on prescriptions the OCR confidence gate still applies.',
+    policy:'LAZY_KEPT', target:'CPU',
+    call:'PaddleOcrEngine(ctx, orientedBoxes = true).recognizePage(bitmap)', latency:'2.6 s median per photo' },
+  { name:'Tesseract 5 (tessdata_best)', color:'#8892B0', badge:'ON INVOKE', badgeKind:'grey',
+    sub:'OCR for camera_ocr (general "scan this text")',
+    disk:'15 MB eng', ram:'load-on-invoke', rt:'tesseract4android (JNI)', path:'CPU', pathKind:'grey',
+    perf:'not re-measured', note:'Not an ML runtime model: a separate OCR engine kept for general scans, with Sauvola thresholding for uneven phone lighting. Prescriptions, document scans and food labels use PP-OCRv5.',
+    policy:'ON_INVOKE', target:'CPU',
+    call:'TesseractOcrEngine.recognize(bitmap): Pair<String, Float>', latency:'not re-measured since 2026-09' }
+];
+const KIND = {
+  teal:{ c:'#00C2CB', bg:'rgba(0,194,203,0.12)', b:'rgba(0,194,203,0.4)' },
+  cyan:{ c:'#64FFDA', bg:'rgba(100,255,218,0.1)', b:'rgba(100,255,218,0.4)' },
+  violet:{ c:'#9B6BF0', bg:'rgba(124,58,237,0.16)', b:'rgba(124,58,237,0.45)' },
+  amber:{ c:'#FFB347', bg:'rgba(255,179,71,0.1)', b:'rgba(255,179,71,0.4)' },
+  green:{ c:'#2DD4BF', bg:'rgba(13,148,136,0.16)', b:'rgba(13,148,136,0.5)' },
+  grey:{ c:'#8892B0', bg:'rgba(136,146,176,0.1)', b:'rgba(136,146,176,0.35)' }
+};
+
+class Component extends DCLogic {
+  state = { sel: 0 };
+  pick(i){ this.setState(s => ({ sel: s.sel===i ? -1 : i })); }
+  renderVals(){
+    const sel = this.state.sel;
+    return {
+      models: MODELS.map((m,i) => {
+        const bk = KIND[m.badgeKind], pk = KIND[m.pathKind];
+        return { ...m, selected: sel===i, onSel:()=>this.pick(i),
+          badgeColor:bk.c, badgeBg:bk.bg, badgeBorder:bk.b,
+          pathBg:pk.bg, pathBorder:pk.b };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#060911;font-family:Calibri,'Segoe UI',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  ::selection{background:rgba(0,194,203,0.3);color:#fff}
+</style>
+</helmet>
+
+<div style="width:1280px;background:#0A0E1A;color:#CCD6F6;padding:56px 64px 72px;margin:0 auto">
+
+  <!-- MASTHEAD -->
+  <div style="border-bottom:1px solid #1A2E4A;padding-bottom:34px;margin-bottom:46px">
+    <div style="font-family:Consolas,monospace;font-size:9px;letter-spacing:4px;color:#00C2CB;text-transform:uppercase">AgentOS · Design System</div>
+    <div style="font-family:Georgia,serif;font-weight:700;font-size:44px;color:#E6F1FF;margin-top:14px;letter-spacing:-0.01em">Architecture Diagram System</div>
+    <div style="font-size:16px;color:#8892B0;margin-top:12px;max-width:70ch;line-height:1.5">The shared visual language for every AgentOS technical architecture screen — palette, type, and the layout primitives (layer blocks, component cards, data-flow arrows) that all diagrams are built from. Canvas standard: <span style="font-family:Consolas,monospace;color:#CCD6F6">1280 × 900</span>.</div>
+  </div>
+
+  <!-- ============ PALETTE ============ -->
+  <div style="font-family:Consolas,monospace;font-size:9px;letter-spacing:4px;color:#00C2CB;text-transform:uppercase;margin-bottom:20px">01 · Color Palette</div>
+
+  <!-- surfaces -->
+  <div style="font-family:Calibri,system-ui,sans-serif;font-size:13px;font-weight:600;color:#8892B0;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:14px">Surfaces</div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:34px">
+    <div style="background:#0D1B2A;border:1px solid #1A2E4A;border-radius:14px;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,0.25)">
+      <div style="height:70px;background:#0A0E1A;border-bottom:1px solid #1A2E4A"></div>
+      <div style="padding:12px 14px"><div style="font-size:14px;color:#E6F1FF;font-weight:600">Background</div><div style="font-family:Consolas,monospace;font-size:12px;color:#8892B0;margin-top:3px">#0A0E1A</div><div style="font-family:Consolas,monospace;font-size:10.5px;color:#8892B0;margin-top:2px">near-black canvas</div></div>
+    </div>
+    <div style="background:#0D1B2A;border:1px solid #1A2E4A;border-radius:14px;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,0.25)">
+      <div style="height:70px;background:#0D1B2A"></div>
+      <div style="padding:12px 14px"><div style="font-size:14px;color:#E6F1FF;font-weight:600">Surface</div><div style="font-family:Consolas,monospace;font-size:12px;color:#8892B0;margin-top:3px">#0D1B2A</div><div style="font-family:Consolas,monospace;font-size:10.5px;color:#8892B0;margin-top:2px">dark navy panel</div></div>
+    </div>
+    <div style="background:#0D1B2A;border:1px solid #1A2E4A;border-radius:14px;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,0.25)">
+      <div style="height:70px;background:#112240"></div>
+      <div style="padding:12px 14px"><div style="font-size:14px;color:#E6F1FF;font-weight:600">Card</div><div style="font-family:Consolas,monospace;font-size:12px;color:#8892B0;margin-top:3px">#112240</div><div style="font-family:Consolas,monospace;font-size:10.5px;color:#8892B0;margin-top:2px">component card</div></div>
+    </div>
+    <div style="background:#0D1B2A;border:1px solid #1A2E4A;border-radius:14px;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,0.25)">
+      <div style="height:70px;background:#112240;border:1px solid #1A2E4A;margin:8px;border-radius:10px;height:54px"></div>
+      <div style="padding:4px 14px 12px"><div style="font-size:14px;color:#E6F1FF;font-weight:600">Border</div><div style="font-family:Consolas,monospace;font-size:12px;color:#8892B0;margin-top:3px">#1A2E4A</div><div style="font-family:Consolas,monospace;font-size:10.5px;color:#8892B0;margin-top:2px">0.5px hairline</div></div>
+    </div>
+  </div>
+
+  <!-- layers -->
+  <div style="font-family:Calibri,system-ui,sans-serif;font-size:13px;font-weight:600;color:#8892B0;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:14px">Layer identities</div>
+  <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:34px">
+    <div style="background:#0D1B2A;border:1px solid #1A2E4A;border-radius:14px;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,0.25)">
+      <div style="height:70px;background:#7C3AED"></div>
+      <div style="padding:12px 14px"><div style="font-size:14px;color:#E6F1FF;font-weight:600">Layer · UI</div><div style="font-family:Consolas,monospace;font-size:12px;color:#8892B0;margin-top:3px">#7C3AED</div><div style="font-family:Consolas,monospace;font-size:10.5px;color:#8892B0;margin-top:2px">violet · surface</div></div>
+    </div>
+    <div style="background:#0D1B2A;border:1px solid #1A2E4A;border-radius:14px;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,0.25)">
+      <div style="height:70px;background:#0891B2"></div>
+      <div style="padding:12px 14px"><div style="font-size:14px;color:#E6F1FF;font-weight:600">Layer · Orch</div><div style="font-family:Consolas,monospace;font-size:12px;color:#8892B0;margin-top:3px">#0891B2</div><div style="font-family:Consolas,monospace;font-size:10.5px;color:#8892B0;margin-top:2px">blue · orchestration</div></div>
+    </div>
+    <div style="background:#0D1B2A;border:1px solid #1A2E4A;border-radius:14px;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,0.25)">
+      <div style="height:70px;background:#0D9488"></div>
+      <div style="padding:12px 14px"><div style="font-size:14px;color:#E6F1FF;font-weight:600">Layer · AI</div><div style="font-family:Consolas,monospace;font-size:12px;color:#8892B0;margin-top:3px">#0D9488</div><div style="font-family:Consolas,monospace;font-size:10.5px;color:#8892B0;margin-top:2px">teal-green · runtime</div></div>
+    </div>
+    <div style="background:#0D1B2A;border:1px solid #1A2E4A;border-radius:14px;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,0.25)">
+      <div style="height:70px;background:#374151"></div>
+      <div style="padding:12px 14px"><div style="font-size:14px;color:#E6F1FF;font-weight:600">Layer · Native</div><div style="font-family:Consolas,monospace;font-size:12px;color:#8892B0;margin-top:3px">#374151</div><div style="font-family:Consolas,monospace;font-size:10.5px;color:#8892B0;margin-top:2px">grey · capabilities</div></div>
+    </div>
+    <div style="background:#0D1B2A;border:1px solid #1A2E4A;border-radius:14px;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,0.25)">
+      <div style="height:70px;background:#1F2937"></div>
+      <div style="padding:12px 14px"><div style="font-size:14px;color:#E6F1FF;font-weight:600">Layer · HW</div><div style="font-family:Consolas,monospace;font-size:12px;color:#8892B0;margin-top:3px">#1F2937</div><div style="font-family:Consolas,monospace;font-size:10.5px;color:#8892B0;margin-top:2px">dark · hardware</div></div>
+    </div>
+  </div>
+
+  <!-- accents + text -->
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-bottom:12px">
+    <div>
+      <div style="font-family:Calibri,system-ui,sans-serif;font-size:13px;font-weight:600;color:#8892B0;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:14px">Accents &amp; states</div>
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:14px">
+        <div style="display:flex;align-items:center;gap:13px;background:#0D1B2A;border:1px solid #1A2E4A;border-radius:14px;padding:14px"><span style="width:40px;height:40px;border-radius:10px;background:#00C2CB;flex-shrink:0"></span><div><div style="font-size:14px;color:#E6F1FF;font-weight:600">Accent primary</div><div style="font-family:Consolas,monospace;font-size:12px;color:#8892B0;margin-top:2px">#00C2CB · flows</div></div></div>
+        <div style="display:flex;align-items:center;gap:13px;background:#0D1B2A;border:1px solid #1A2E4A;border-radius:14px;padding:14px"><span style="width:40px;height:40px;border-radius:10px;background:#64FFDA;flex-shrink:0"></span><div><div style="font-size:14px;color:#E6F1FF;font-weight:600">Accent bright</div><div style="font-family:Consolas,monospace;font-size:12px;color:#8892B0;margin-top:2px">#64FFDA · highlight</div></div></div>
+        <div style="display:flex;align-items:center;gap:13px;background:#0D1B2A;border:1px solid #1A2E4A;border-radius:14px;padding:14px"><span style="width:40px;height:40px;border-radius:10px;background:#FFB347;flex-shrink:0"></span><div><div style="font-size:14px;color:#E6F1FF;font-weight:600">Amber</div><div style="font-family:Consolas,monospace;font-size:12px;color:#8892B0;margin-top:2px">#FFB347 · warning</div></div></div>
+        <div style="display:flex;align-items:center;gap:13px;background:#0D1B2A;border:1px solid #1A2E4A;border-radius:14px;padding:14px"><span style="width:40px;height:40px;border-radius:10px;background:#FF6B6B;flex-shrink:0"></span><div><div style="font-size:14px;color:#E6F1FF;font-weight:600">Rose</div><div style="font-family:Consolas,monospace;font-size:12px;color:#8892B0;margin-top:2px">#FF6B6B · blocked</div></div></div>
+      </div>
+    </div>
+    <div>
+      <div style="font-family:Calibri,system-ui,sans-serif;font-size:13px;font-weight:600;color:#8892B0;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:14px">Text</div>
+      <div style="background:#0D1B2A;border:1px solid #1A2E4A;border-radius:14px;padding:6px 20px">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:15px 0;border-bottom:1px solid #1A2E4A"><span style="font-size:22px;color:#E6F1FF;font-family:Georgia,serif;font-weight:700">Heading</span><span style="font-family:Consolas,monospace;font-size:12px;color:#8892B0">#E6F1FF</span></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:15px 0;border-bottom:1px solid #1A2E4A"><span style="font-size:17px;color:#CCD6F6">Body copy</span><span style="font-family:Consolas,monospace;font-size:12px;color:#8892B0">#CCD6F6</span></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:15px 0"><span style="font-size:15px;color:#8892B0">Muted / captions</span><span style="font-family:Consolas,monospace;font-size:12px;color:#8892B0">#8892B0</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ TYPOGRAPHY ============ -->
+  <div style="font-family:Consolas,monospace;font-size:9px;letter-spacing:4px;color:#00C2CB;text-transform:uppercase;margin:48px 0 20px">02 · Typography</div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:12px">
+    <div style="background:#0D1B2A;border:1px solid #1A2E4A;border-radius:14px;padding:24px;box-shadow:0 3px 12px rgba(0,0,0,0.25)">
+      <div style="font-family:Consolas,monospace;font-size:9px;letter-spacing:4px;color:#00C2CB;text-transform:uppercase;margin-bottom:16px">Headings</div>
+      <div style="font-family:Georgia,serif;font-weight:700;font-size:34px;color:#E6F1FF;line-height:1.1">Aa Georgia</div>
+      <div style="font-size:13.5px;color:#8892B0;margin-top:14px;line-height:1.5">Georgia, serif, <strong style="color:#CCD6F6">bold</strong>. Diagram titles &amp; layer names.</div>
+    </div>
+    <div style="background:#0D1B2A;border:1px solid #1A2E4A;border-radius:14px;padding:24px;box-shadow:0 3px 12px rgba(0,0,0,0.25)">
+      <div style="font-family:Consolas,monospace;font-size:9px;letter-spacing:4px;color:#00C2CB;text-transform:uppercase;margin-bottom:16px">Labels</div>
+      <div style="font-family:Calibri,system-ui,sans-serif;font-weight:500;font-size:34px;color:#E6F1FF;line-height:1.1">Aa Calibri</div>
+      <div style="font-size:13.5px;color:#8892B0;margin-top:14px;line-height:1.5">Calibri / system-ui, <strong style="color:#CCD6F6">medium</strong>. Component &amp; UI labels.</div>
+    </div>
+    <div style="background:#0D1B2A;border:1px solid #1A2E4A;border-radius:14px;padding:24px;box-shadow:0 3px 12px rgba(0,0,0,0.25)">
+      <div style="font-family:Consolas,monospace;font-size:9px;letter-spacing:4px;color:#00C2CB;text-transform:uppercase;margin-bottom:16px">Code / Mono</div>
+      <div style="font-family:Consolas,monospace;font-size:32px;color:#E6F1FF;line-height:1.1">Aa Consolas</div>
+      <div style="font-size:13.5px;color:#8892B0;margin-top:14px;line-height:1.5">Consolas / monospace. Kickers, hex, tool calls, specs.</div>
+    </div>
+  </div>
+
+  <!-- ============ PRIMITIVES ============ -->
+  <div style="font-family:Consolas,monospace;font-size:9px;letter-spacing:4px;color:#00C2CB;text-transform:uppercase;margin:48px 0 20px">03 · Primitives</div>
+  <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-bottom:34px">
+
+    <!-- component card -->
+    <div style="background:#0D1B2A;border:1px solid #1A2E4A;border-radius:14px;padding:26px;box-shadow:0 3px 12px rgba(0,0,0,0.25)">
+      <div style="font-family:Consolas,monospace;font-size:9px;letter-spacing:4px;color:#00C2CB;text-transform:uppercase;margin-bottom:20px">Component card</div>
+      <div style="display:flex;gap:14px">
+        <div style="flex:1;background:#112240;border:1px solid #1A2E4A;border-radius:14px;padding:16px;box-shadow:0 3px 12px rgba(0,0,0,0.25)">
+          <div style="font-family:Calibri,system-ui,sans-serif;font-size:15px;color:#E6F1FF;font-weight:600">Agent Router</div>
+          <div style="font-family:Consolas,monospace;font-size:11px;color:#8892B0;margin-top:6px">orchestration.router</div>
+        </div>
+        <div style="flex:1;background:#112240;border:1px solid #1A2E4A;border-radius:14px;padding:16px;box-shadow:0 3px 12px rgba(0,0,0,0.25)">
+          <div style="font-family:Calibri,system-ui,sans-serif;font-size:15px;color:#E6F1FF;font-weight:600">Safety Eval</div>
+          <div style="font-family:Consolas,monospace;font-size:11px;color:#8892B0;margin-top:6px">risk · scope</div>
+        </div>
+      </div>
+      <div style="font-family:Consolas,monospace;font-size:11px;color:#8892B0;margin-top:18px;line-height:1.6">radius 14px · border 0.5px #1A2E4A<br>fill #112240 · shadow 0 3 12 rgba(0,0,0,.25)</div>
+    </div>
+
+    <!-- data flow arrows -->
+    <div style="background:#0D1B2A;border:1px solid #1A2E4A;border-radius:14px;padding:26px;box-shadow:0 3px 12px rgba(0,0,0,0.25)">
+      <div style="font-family:Consolas,monospace;font-size:9px;letter-spacing:4px;color:#00C2CB;text-transform:uppercase;margin-bottom:20px">Data-flow arrows</div>
+      <svg width="100%" height="120" viewBox="0 0 480 120" fill="none">
+        <defs>
+          <marker id="ah" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9z" fill="#00C2CB"/></marker>
+          <marker id="ahR" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9z" fill="#FF6B6B"/></marker>
+        </defs>
+        <rect x="8" y="20" width="120" height="46" rx="12" fill="#112240" stroke="#1A2E4A"/>
+        <text x="68" y="47" fill="#CCD6F6" font-family="Calibri" font-size="13" text-anchor="middle">Intent</text>
+        <rect x="188" y="20" width="120" height="46" rx="12" fill="#112240" stroke="#1A2E4A"/>
+        <text x="248" y="47" fill="#CCD6F6" font-family="Calibri" font-size="13" text-anchor="middle">Router</text>
+        <rect x="360" y="20" width="112" height="46" rx="12" fill="#112240" stroke="#1A2E4A"/>
+        <text x="416" y="47" fill="#CCD6F6" font-family="Calibri" font-size="13" text-anchor="middle">Tool</text>
+        <path d="M128 43 L182 43" stroke="#00C2CB" stroke-width="2" marker-end="url(#ah)"/>
+        <path d="M308 43 L354 43" stroke="#00C2CB" stroke-width="2" marker-end="url(#ah)"/>
+        <path d="M248 66 L248 96 L68 96 L68 70" stroke="#FF6B6B" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#ahR)"/>
+        <text x="150" y="112" fill="#FF6B6B" font-family="Consolas" font-size="10">blocked / retry path</text>
+      </svg>
+      <div style="font-family:Consolas,monospace;font-size:11px;color:#8892B0;margin-top:8px;line-height:1.6">2px #00C2CB solid · arrowhead<br>rose dashed = blocked / error path</div>
+    </div>
+  </div>
+
+  <!-- kicker + markers row -->
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:34px">
+    <div style="background:#0D1B2A;border:1px solid #1A2E4A;border-radius:14px;padding:24px;box-shadow:0 3px 12px rgba(0,0,0,0.25)">
+      <div style="font-family:Consolas,monospace;font-size:9px;letter-spacing:4px;color:#00C2CB;text-transform:uppercase;margin-bottom:16px">Section kicker</div>
+      <div style="font-family:Consolas,monospace;font-size:9px;letter-spacing:4px;color:#00C2CB;text-transform:uppercase">Orchestration Layer</div>
+      <div style="font-family:Consolas,monospace;font-size:11px;color:#8892B0;margin-top:14px">9px · tracking 4px · #00C2CB</div>
+    </div>
+    <div style="background:#0D1B2A;border:1px solid #1A2E4A;border-radius:14px;padding:24px;box-shadow:0 3px 12px rgba(0,0,0,0.25)">
+      <div style="font-family:Consolas,monospace;font-size:9px;letter-spacing:4px;color:#00C2CB;text-transform:uppercase;margin-bottom:16px">Phase marker</div>
+      <span style="display:inline-flex;align-items:center;gap:7px;background:rgba(255,179,71,0.12);border:1px solid rgba(255,179,71,0.4);border-radius:100px;padding:6px 13px;font-family:Consolas,monospace;font-size:11px;color:#FFB347">◆ PHASE 2</span>
+      <div style="font-family:Consolas,monospace;font-size:11px;color:#8892B0;margin-top:14px">amber · roadmap</div>
+    </div>
+    <div style="background:#0D1B2A;border:1px solid #1A2E4A;border-radius:14px;padding:24px;box-shadow:0 3px 12px rgba(0,0,0,0.25)">
+      <div style="font-family:Consolas,monospace;font-size:9px;letter-spacing:4px;color:#00C2CB;text-transform:uppercase;margin-bottom:16px">Blocked state</div>
+      <span style="display:inline-flex;align-items:center;gap:7px;background:rgba(255,107,107,0.1);border:1px solid rgba(255,107,107,0.4);border-radius:100px;padding:6px 13px;font-family:Consolas,monospace;font-size:11px;color:#FF6B6B">✕ REFUSED</span>
+      <div style="font-family:Consolas,monospace;font-size:11px;color:#8892B0;margin-top:14px">rose · error / no capability</div>
+    </div>
+  </div>
+
+  <!-- ============ APPLIED: LAYER STACK ============ -->
+  <div style="font-family:Consolas,monospace;font-size:9px;letter-spacing:4px;color:#00C2CB;text-transform:uppercase;margin:48px 0 8px">04 · Applied — layer stack</div>
+  <div style="font-size:14px;color:#8892B0;margin-bottom:22px">Full-width layer blocks, 72px tall, 2px vertical gap. Each carries its layer identity color and holds component cards. Teal arrow shows top-down intent flow.</div>
+
+  <div style="position:relative;background:#0D1B2A;border:1px solid #1A2E4A;border-radius:14px;padding:22px 22px 22px 22px;box-shadow:0 3px 12px rgba(0,0,0,0.25)">
+    <div style="display:flex;flex-direction:column;gap:2px">
+
+      <!-- UI -->
+      <div style="height:72px;display:flex;align-items:center;gap:16px;background:rgba(124,58,237,0.13);border:1px solid #1A2E4A;border-left:4px solid #7C3AED;border-radius:14px;padding:0 20px">
+        <div style="width:150px;flex-shrink:0"><div style="font-family:Georgia,serif;font-weight:700;font-size:16px;color:#E6F1FF">UI Surface</div><div style="font-family:Consolas,monospace;font-size:9px;letter-spacing:3px;color:#7C3AED;text-transform:uppercase;margin-top:3px">Layer 5</div></div>
+        <div style="display:flex;gap:10px;flex:1">
+          <div style="background:#112240;border:1px solid #1A2E4A;border-radius:14px;padding:9px 15px;font-family:Calibri,system-ui,sans-serif;font-size:13.5px;color:#CCD6F6">Intent Bar</div>
+          <div style="background:#112240;border:1px solid #1A2E4A;border-radius:14px;padding:9px 15px;font-family:Calibri,system-ui,sans-serif;font-size:13.5px;color:#CCD6F6">Output Renderer</div>
+          <div style="background:#112240;border:1px solid #1A2E4A;border-radius:14px;padding:9px 15px;font-family:Calibri,system-ui,sans-serif;font-size:13.5px;color:#CCD6F6">Activity Log</div>
+        </div>
+      </div>
+
+      <!-- Orch -->
+      <div style="height:72px;display:flex;align-items:center;gap:16px;background:rgba(8,145,178,0.13);border:1px solid #1A2E4A;border-left:4px solid #0891B2;border-radius:14px;padding:0 20px">
+        <div style="width:150px;flex-shrink:0"><div style="font-family:Georgia,serif;font-weight:700;font-size:16px;color:#E6F1FF">Orchestration</div><div style="font-family:Consolas,monospace;font-size:9px;letter-spacing:3px;color:#22B8D9;text-transform:uppercase;margin-top:3px">Layer 4</div></div>
+        <div style="display:flex;gap:10px;flex:1">
+          <div style="background:#112240;border:1px solid #1A2E4A;border-radius:14px;padding:9px 15px;font-family:Calibri,system-ui,sans-serif;font-size:13.5px;color:#CCD6F6">Intent Parser</div>
+          <div style="background:#112240;border:1px solid #1A2E4A;border-radius:14px;padding:9px 15px;font-family:Calibri,system-ui,sans-serif;font-size:13.5px;color:#CCD6F6">Agent Router</div>
+          <div style="background:#112240;border:1px solid #1A2E4A;border-radius:14px;padding:9px 15px;font-family:Calibri,system-ui,sans-serif;font-size:13.5px;color:#CCD6F6">Safety Evaluator</div>
+          <div style="background:#112240;border:1px solid #1A2E4A;border-radius:14px;padding:9px 15px;font-family:Calibri,system-ui,sans-serif;font-size:13.5px;color:#CCD6F6">Tool Registry</div>
+          <div style="background:#112240;border:1px solid #1A2E4A;border-radius:14px;padding:9px 15px;font-family:Calibri,system-ui,sans-serif;font-size:13.5px;color:#CCD6F6">ScheduledIntentScheduler</div>
+        </div>
+      </div>
+
+      <!-- AI -->
+      <div style="height:72px;display:flex;align-items:center;gap:16px;background:rgba(13,148,136,0.13);border:1px solid #1A2E4A;border-left:4px solid #0D9488;border-radius:14px;padding:0 20px">
+        <div style="width:150px;flex-shrink:0"><div style="font-family:Georgia,serif;font-weight:700;font-size:16px;color:#E6F1FF">AI Runtime</div><div style="font-family:Consolas,monospace;font-size:9px;letter-spacing:3px;color:#14B8A6;text-transform:uppercase;margin-top:3px">Layer 3</div></div>
+        <div style="display:flex;gap:10px;flex:1">
+          <div style="background:#112240;border:1px solid #1A2E4A;border-radius:14px;padding:9px 15px;font-family:Calibri,system-ui,sans-serif;font-size:13.5px;color:#CCD6F6">Qwen2-VL-2B</div>
+          <div style="background:#112240;border:1px solid #1A2E4A;border-radius:14px;padding:9px 15px;font-family:Calibri,system-ui,sans-serif;font-size:13.5px;color:#CCD6F6">Whisper Tiny</div>
+          <div style="background:#112240;border:1px solid #1A2E4A;border-radius:14px;padding:9px 15px;font-family:Calibri,system-ui,sans-serif;font-size:13.5px;color:#CCD6F6">Piper TTS</div>
+          <div style="background:#112240;border:1px solid #1A2E4A;border-radius:14px;padding:9px 15px;font-family:Calibri,system-ui,sans-serif;font-size:13.5px;color:#CCD6F6">MiniLM</div>
+        </div>
+      </div>
+
+      <!-- Native -->
+      <div style="height:72px;display:flex;align-items:center;gap:16px;background:rgba(55,65,81,0.35);border:1px solid #1A2E4A;border-left:4px solid #374151;border-radius:14px;padding:0 20px">
+        <div style="width:150px;flex-shrink:0"><div style="font-family:Georgia,serif;font-weight:700;font-size:16px;color:#E6F1FF">Native Caps</div><div style="font-family:Consolas,monospace;font-size:9px;letter-spacing:3px;color:#8892B0;text-transform:uppercase;margin-top:3px">Layer 2</div></div>
+        <div style="display:flex;gap:10px;flex:1">
+          <div style="background:#112240;border:1px solid #1A2E4A;border-radius:14px;padding:9px 15px;font-family:Calibri,system-ui,sans-serif;font-size:13.5px;color:#CCD6F6">Telephony/SMS</div>
+          <div style="background:#112240;border:1px solid #1A2E4A;border-radius:14px;padding:9px 15px;font-family:Calibri,system-ui,sans-serif;font-size:13.5px;color:#CCD6F6">Camera/OCR</div>
+          <div style="background:#112240;border:1px solid #1A2E4A;border-radius:14px;padding:9px 15px;font-family:Calibri,system-ui,sans-serif;font-size:13.5px;color:#CCD6F6">Sensors</div>
+          <div style="background:#112240;border:1px solid #1A2E4A;border-radius:14px;padding:9px 15px;font-family:Calibri,system-ui,sans-serif;font-size:13.5px;color:#CCD6F6">Maps (OSM)</div>
+        </div>
+      </div>
+
+      <!-- HW -->
+      <div style="height:72px;display:flex;align-items:center;gap:16px;background:rgba(31,41,55,0.5);border:1px solid #1A2E4A;border-left:4px solid #1F2937;border-radius:14px;padding:0 20px">
+        <div style="width:150px;flex-shrink:0"><div style="font-family:Georgia,serif;font-weight:700;font-size:16px;color:#E6F1FF">Hardware</div><div style="font-family:Consolas,monospace;font-size:9px;letter-spacing:3px;color:#8892B0;text-transform:uppercase;margin-top:3px">Layer 1</div></div>
+        <div style="display:flex;gap:10px;flex:1">
+          <div style="background:#112240;border:1px solid #1A2E4A;border-radius:14px;padding:9px 15px;font-family:Calibri,system-ui,sans-serif;font-size:13.5px;color:#CCD6F6">2× Cortex-A78</div>
+          <div style="background:#112240;border:1px solid #1A2E4A;border-radius:14px;padding:9px 15px;font-family:Calibri,system-ui,sans-serif;font-size:13.5px;color:#CCD6F6">APU 3.0 NPU</div>
+          <div style="background:#112240;border:1px solid #1A2E4A;border-radius:14px;padding:9px 15px;font-family:Calibri,system-ui,sans-serif;font-size:13.5px;color:#CCD6F6">8GB LPDDR4X</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- flow arrow -->
+    <svg width="30" height="330" viewBox="0 0 30 330" fill="none" style="position:absolute;right:30px;top:34px">
+      <defs><marker id="flow" markerWidth="10" markerHeight="10" refX="7" refY="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#00C2CB"/></marker></defs>
+      <path d="M15 4 L15 316" stroke="#00C2CB" stroke-width="2" stroke-dasharray="2 7" marker-end="url(#flow)"/>
+    </svg>
+  </div>
+
+  <div style="font-family:Consolas,monospace;font-size:11px;color:#8892B0;margin-top:28px;text-align:center;letter-spacing:0.04em">AgentOS Architecture Diagram System · v1.0 · canvas 1280×900</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280}}"></script>
+</body>
+</html>

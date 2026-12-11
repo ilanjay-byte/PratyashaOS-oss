@@ -1,0 +1,86 @@
+[
+ {
+  "i": 1,
+  "n": 14,
+  "conf": 0.8868,
+  "text": "GREEN PARK CLiniC, Bangalore"
+ },
+ {
+  "i": 2,
+  "n": 14,
+  "conf": 0.9626,
+  "text": "Dr. Suresh Kumar, MBBS, MD (Cardiology)"
+ },
+ {
+  "i": 3,
+  "n": 14,
+  "conf": 0.9862,
+  "text": "Reg. No. KMC-65120"
+ },
+ {
+  "i": 4,
+  "n": 14,
+  "conf": 0.9808,
+  "text": "Patient: Kavita Joshi"
+ },
+ {
+  "i": 5,
+  "n": 14,
+  "conf": 0.975,
+  "text": "Age/Sex: 58/F"
+ },
+ {
+  "i": 6,
+  "n": 14,
+  "conf": 0.9982,
+  "text": "Phone: 9871234567"
+ },
+ {
+  "i": 7,
+  "n": 14,
+  "conf": 0.9979,
+  "text": "Date: 16/09/2026"
+ },
+ {
+  "i": 8,
+  "n": 14,
+  "conf": 0.9978,
+  "text": "Diagnosis: Essential Hypertension"
+ },
+ {
+  "i": 9,
+  "n": 14,
+  "conf": 0.9824,
+  "text": "Vitals: BP 152/94 Pulse 80"
+ },
+ {
+  "i": 10,
+  "n": 14,
+  "conf": 0.996,
+  "text": "Rx"
+ },
+ {
+  "i": 11,
+  "n": 14,
+  "conf": 0.9229,
+  "text": "1. Tab.Amlodipine 5mg -0-0-1 (OD)× 90 days"
+ },
+ {
+  "i": 12,
+  "n": 14,
+  "conf": 0.9308,
+  "text": "2.Tab. Telmisartan 40mg -1-0-0 (OD)× 90 days"
+ },
+ {
+  "i": 13,
+  "n": 14,
+  "conf": 0.9119,
+  "text": "Advice: Reduce salt intake, monitor BP weekly, review after 90 days."
+ },
+ {
+  "i": 14,
+  "n": 14,
+  "conf": 0.945,
+  "text": "Dr.S. Kumar"
+ }
+]

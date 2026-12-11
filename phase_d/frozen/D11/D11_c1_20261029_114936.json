@@ -1,0 +1,20 @@
+{
+ "doc": "D11",
+ "capture": 1,
+ "build": "f1f56f0",
+ "time": "2026-10-29 11:49:36.100",
+ "condition": "clean",
+ "photo_device_file": "1793254776102_3e41e683-55b2-40d4-ae5b-2023b309a019.jpg",
+ "doc_confidence": 0.8597925,
+ "gate_tau": 0.87,
+ "gate_passed": false,
+ "outcome": "gate_rejected",
+ "gemma_raw": null,
+ "backstop_dropped": [],
+ "proposed_count": null,
+ "final_cards": [],
+ "gemma_attribution": "sequential",
+ "notes": [
+  "sheet writes Metformin as '0-0-1 (BD)' (self-contradictory; mock 1-0-1 BD): Metformin frequency excluded from frequency scoring"
+ ]
+}

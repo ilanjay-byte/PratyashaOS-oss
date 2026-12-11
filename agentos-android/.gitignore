@@ -1,0 +1,32 @@
+*.iml
+.gradle/
+/local.properties
+/.idea/
+.DS_Store
+build/
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+# Gemma GGUF model asset (~278MB) — too large for a normal git push (GitHub
+# blocks >100MB without Git LFS). Re-download before building; see
+# app/src/main/assets/models/download-model.sh.
+*.gguf
+# Whisper Tiny (English) ONNX model assets (~103MB total) — same "redownload
+# via script, don't commit heavy model binaries" pattern; see
+# app/src/main/assets/models/whisper-tiny-en/download-model.sh.
+app/src/main/assets/models/whisper-tiny-en/*.onnx
+app/src/main/assets/models/whisper-tiny-en/*.txt
+# Piper "en_US-amy-low" TTS voice (~21MB, 397 files incl. espeak-ng-data/
+# phoneme dicts) — same pattern; see
+# app/src/main/assets/models/piper-amy-low/download-model.sh.
+app/src/main/assets/models/piper-amy-low/*
+!app/src/main/assets/models/piper-amy-low/download-model.sh
+# all-MiniLM-L6-v2 embeddings (~90MB) — Context DB Tier 3, same pattern; see
+# app/src/main/assets/models/all-minilm-l6-v2/download-model.sh.
+app/src/main/assets/models/all-minilm-l6-v2/*.onnx
+app/src/main/assets/models/all-minilm-l6-v2/*.json
+# PP-OCRv5 mobile det/rec (~21MB) — read_prescription only, same pattern; see
+# app/src/main/assets/models/ppocr-v5-mobile/download-model.sh.
+app/src/main/assets/models/ppocr-v5-mobile/*.onnx
+app/src/main/assets/models/ppocr-v5-mobile/dict.txt

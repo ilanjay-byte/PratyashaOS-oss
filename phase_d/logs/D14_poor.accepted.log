@@ -1,0 +1,4 @@
+09-24 11:26:23.917 I/ReadPrescriptionExecutor(24996): ocrConfidence=0.72 ocrText=Model Location: Global (US EAST)\n| GREEN PARK CLINIC, Bangalore\nDy. Sunesh Kumasi -\nPationt : Fatima Sheikh — Age[Sex: 28[E\nDate: 26/09/2026.\nDiagmesis : UTL.\nRy: 1. Cap: Ni n\nin X5 doy\nHere's your ” image!\nLet us know if this is the image you are looking to generate. If there are any changes to be made,
+09-24 11:26:37.830 I/PrescriptionParser(24996): Gemma raw output: [{"name": "AVAS", "dose": "10mg", "timesPerDay": 1, "durationDays": 90}]
+09-24 11:26:37.831 W/PrescriptionParser(24996): dropped 1 fabricated medication(s): [AVAS]
+09-24 11:26:37.831 I/MedicineScheduleMemory(24996): propose: 0 medication(s) extracted

@@ -1,0 +1,110 @@
+[
+ {
+  "i": 1,
+  "n": 18,
+  "conf": 0.9105,
+  "text": "HORAMAVU HEALTH CENTER, Bangalore"
+ },
+ {
+  "i": 2,
+  "n": 18,
+  "conf": 0.9734,
+  "text": "Dr. Meena lyer"
+ },
+ {
+  "i": 3,
+  "n": 18,
+  "conf": 0.8238,
+  "text": "Patient: dAKSHMT P1∠LA1"
+ },
+ {
+  "i": 4,
+  "n": 18,
+  "conf": 0.8681,
+  "text": "Age/sex: 61/F"
+ },
+ {
+  "i": 5,
+  "n": 18,
+  "conf": 0.0876,
+  "text": "6"
+ },
+ {
+  "i": 6,
+  "n": 18,
+  "conf": 0.9087,
+  "text": "Date: 20/0912026"
+ },
+ {
+  "i": 7,
+  "n": 18,
+  "conf": 0.1006,
+  "text": "?"
+ },
+ {
+  "i": 8,
+  "n": 18,
+  "conf": 0.9067,
+  "text": "Diagnosis: OSTEOARTHRITIS CKNEE)"
+ },
+ {
+  "i": 9,
+  "n": 18,
+  "conf": 0.8834,
+  "text": "vitals:BP 124/80"
+ },
+ {
+  "i": 10,
+  "n": 18,
+  "conf": 0.8837,
+  "text": "1.TAB"
+ },
+ {
+  "i": 11,
+  "n": 18,
+  "conf": 0.9755,
+  "text": "Rx"
+ },
+ {
+  "i": 12,
+  "n": 18,
+  "conf": 0.9417,
+  "text": "SHELCAL 500mg"
+ },
+ {
+  "i": 13,
+  "n": 18,
+  "conf": 0.6449,
+  "text": "g-1-0-0（0D)"
+ },
+ {
+  "i": 14,
+  "n": 18,
+  "conf": 0.8795,
+  "text": "x60 days"
+ },
+ {
+  "i": 15,
+  "n": 18,
+  "conf": 0.6721,
+  "text": "2.TAB AcECLOFENAC 1OM-1-O-1CBD)"
+ },
+ {
+  "i": 16,
+  "n": 18,
+  "conf": 0.7897,
+  "text": "× 10 days"
+ },
+ {
+  "i": 17,
+  "n": 18,
+  "conf": 0.9275,
+  "text": "ADUICE . LIGHT EXERCISE"
+ },
+ {
+  "i": 18,
+  "n": 18,
+  "conf": 0.8139,
+  "text": "M.Iyer"
+ }
+]

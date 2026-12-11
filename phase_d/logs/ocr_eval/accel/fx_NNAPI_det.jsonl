@@ -1,0 +1,1 @@
+{"run":"fx_NNAPI_det","config":"OCR_BENCH","capture_id":"D14_c1_20261029_115742","rep":1,"ocr_source":"paddle_bench","rec":"mobile","accel":"NNAPI","fixed":"det","ocr_text":"","ocr_conf":0,"ocr_ms":4799,"load_ms":2938,"det_ms":1856,"rec_ms":3,"crops":0,"rss_kb":569100,"lines":[],"error":null}

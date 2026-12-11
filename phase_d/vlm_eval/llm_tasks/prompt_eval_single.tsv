@@ -1,0 +1,41 @@
+id	category	utterance	domain	action	slots
+p01	indirect	I need to speak with my mother right now	TELEPHONY	make_call	target~mother
+p02	indirect	let Ravi know I'm stuck in traffic	MESSAGING	send_sms	target~ravi;message~traffic
+p03	indirect	I have to be up by 6 tomorrow	CLOCK	set_alarm	hour=6
+p04	indirect	is my schedule free this afternoon	CALENDAR	calendar_read	
+p05	indirect	pin down where I am	LOCATION	get_location	
+p06	indirect	anything new come in on my phone	NOTIFICATIONS	read_notifications	
+p07	indirect	I'd like to hear some old Ilayaraja melodies	MEDIA	play_archive_media	composer~ilayaraja
+p08	indirect	get rid of all those alerts	NOTIFICATIONS	clear_notifications	
+p09	indirect	put the dentist on my calendar for tuesday	CALENDAR	calendar_write	title~dentist
+p10	indirect	how active have I been today	FITNESS	fitness_insights	
+s01	details	set an alarm for half past seven	CLOCK	set_alarm	hour=7;minute=30
+s02	details	alarm for quarter to nine at night	CLOCK	set_alarm	hour=20;minute=45
+s03	details	wake me at noon	CLOCK	set_alarm	hour=12;minute=0
+s04	details	text 9845012345 that the parcel has arrived	MESSAGING	send_sms	target~9845012345;message~parcel
+s05	details	message Dr. Rao: running ten minutes late	MESSAGING	send_sms	target~rao;message~late
+s06	details	call Anand Kumar on his mobile	TELEPHONY	make_call	target~anand
+s07	details	play Hindi devotional songs	MEDIA	play_archive_media	language~hindi
+s08	details	watch BBC on live TV	MEDIA	play_iptv_media	channelName~bbc
+s09	details	find Lakshmi's number	CONTACTS	read_contacts	query~lakshmi
+s10	details	what did the doctor say about my blood pressure	MEMORY	memory_search	query~blood pressure
+n01	negation	don't call mom, text her that I'm busy	MESSAGING	send_sms	target~mom;message~busy
+n02	negation	set an alarm for 7, no wait, make it 8	CLOCK	set_alarm	hour=8
+n03	negation	not jazz, play some classical	MEDIA	play_archive_media	category~classical
+n04	negation	don't play music, just tell me my steps	FITNESS	fitness_insights	
+n05	negation	I don't want to call Ravi, message him instead saying call me later	MESSAGING	send_sms	target~ravi
+n06	negation	cancel the alarm, don't set a new one	CLOCK	cancel_alarm	
+r01	asr	cole mom	TELEPHONY	make_call	target~mom
+r02	asr	sent a massage to priya saying hi	MESSAGING	send_sms	target~priya
+r03	asr	wake me up at seven thirty a m	CLOCK	set_alarm	hour=7;minute=30
+r04	asr	play tamil sons	MEDIA	play_archive_media	language~tamil
+r05	asr	whats on my calender	CALENDAR	calendar_read	
+r06	asr	clear my notification's	NOTIFICATIONS	clear_notifications	
+r07	asr	were am i	LOCATION	get_location	
+r08	asr	how many stepps today	FITNESS	fitness_insights	
+m01	mixed	amma ko call karo	TELEPHONY	make_call	target~amma
+m02	mixed	kal subah 6 baje alarm laga do	CLOCK	set_alarm	hour=6
+m03	mixed	Priya ko message bhejo ki main late hoon	MESSAGING	send_sms	target~priya
+m04	mixed	tamil paatu podu	MEDIA	play_archive_media	language~tamil
+m05	mixed	appa ku phone pannu	TELEPHONY	make_call	target~appa
+m06	mixed	mera location batao	LOCATION	get_location	

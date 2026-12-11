@@ -1,0 +1,4 @@
+09-24 14:01:48.773 I/ReadPrescriptionExecutor(24863): ocrConfidence=0.8931126 ocrText=29m: Maverick-\nbox\nC\n●小\nq\n0\nThu 24Se\n□\nimage_d3fddb46.jpg\nQQ田\n8\n四\ni\n山\nQr Search\nG\nh\n日\n=□ Aav\n四\nGREEN PARK CLINIC, Bangalore\nDr. Suresh Kumar\nReg. No. KMC-65120\nPatient: Mohammed Farhan\nAge/Sex: 46/M\nPhone:\n9900556677\nDate: 19/09/2026\nDiagnosis: Type 2 Diabetes Mellitus\nVitals: BP 130/84 mmHg\nR:\n1.Tab.Glpi1-)\nReview after 30 days.\nDr.S.Kumar\n20\nctv\nA\n6\n0\n8
+09-24 14:02:02.729 I/PrescriptionParser(24863): Gemma raw output: [{"name": "ZolvaX", "dose": "10mg", "timesPerDay": 1, "durationDays": 90}]
+09-24 14:02:02.733 W/PrescriptionParser(24863): dropped 1 fabricated medication(s): [ZolvaX]
+09-24 14:02:02.815 I/MedicineScheduleMemory(24863): propose: 0 medication(s) extracted

@@ -1,0 +1,68 @@
+[
+ {
+  "i": 1,
+  "n": 11,
+  "conf": 0.9153,
+  "text": "HORAMAVU HEALTH CENTER, Bangalore"
+ },
+ {
+  "i": 2,
+  "n": 11,
+  "conf": 0.9591,
+  "text": "Dr. Meena lyer"
+ },
+ {
+  "i": 3,
+  "n": 11,
+  "conf": 0.7866,
+  "text": "Patient: Swresh Balrr"
+ },
+ {
+  "i": 4,
+  "n": 11,
+  "conf": 0.9105,
+  "text": "Age/sex: 60/m"
+ },
+ {
+  "i": 5,
+  "n": 11,
+  "conf": 0.9705,
+  "text": "Phone: 9845667788"
+ },
+ {
+  "i": 6,
+  "n": 11,
+  "conf": 0.9018,
+  "text": "Date: 27109/2026"
+ },
+ {
+  "i": 7,
+  "n": 11,
+  "conf": 0.5377,
+  "text": "DignosDaet,pelpdmia，ebe"
+ },
+ {
+  "i": 8,
+  "n": 11,
+  "conf": 0.9349,
+  "text": "vitals: BP148192"
+ },
+ {
+  "i": 9,
+  "n": 11,
+  "conf": 0.6375,
+  "text": "Review after 90days"
+ },
+ {
+  "i": 10,
+  "n": 11,
+  "conf": 0.9464,
+  "text": "Rx"
+ },
+ {
+  "i": 11,
+  "n": 11,
+  "conf": 0.6634,
+  "text": "M. Tya"
+ }
+]

@@ -1,0 +1,11 @@
+{
+ "load_s": 4.2268149852752686,
+ "mem_available_before_kb": 2617460,
+ "pid": "23778",
+ "after_load_rss_kb": 1234604,
+ "after_load_hwm_kb": 1234636,
+ "end_rss_kb": 1271064,
+ "end_hwm_kb": 1290980,
+ "mem_available_end_kb": 1806808,
+ "model": "qwen3"
+}

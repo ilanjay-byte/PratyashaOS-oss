@@ -1,0 +1,18 @@
+{
+ "load_s": 7.498424768447876,
+ "mem_available_before_kb": 2936528,
+ "mem_available_after_load_kb": 2194700,
+ "pid": "18495",
+ "after_load_rss_kb": 1822876,
+ "after_load_hwm_kb": 1860472,
+ "mem_available_end_kb": 2224412,
+ "end_rss_kb": 1851372,
+ "end_hwm_kb": 1860472,
+ "run": "sweep_base_t8",
+ "variant": "base",
+ "set": "h64",
+ "threads": 8,
+ "n": 5,
+ "wall_median_s": 7.9551780223846436,
+ "wall_total_s": 51.22985243797302
+}

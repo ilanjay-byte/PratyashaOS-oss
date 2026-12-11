@@ -1,0 +1,74 @@
+[
+ {
+  "i": 1,
+  "n": 12,
+  "conf": 0.8739,
+  "text": "SUNRISE FAMiLY CLiNiC, Bangalore"
+ },
+ {
+  "i": 2,
+  "n": 12,
+  "conf": 0.9773,
+  "text": "Dr. Arvind Rao"
+ },
+ {
+  "i": 3,
+  "n": 12,
+  "conf": 0.9235,
+  "text": "Patient: ANITHA REDDY"
+ },
+ {
+  "i": 4,
+  "n": 12,
+  "conf": 0.8041,
+  "text": "Age/sex: 24/F"
+ },
+ {
+  "i": 5,
+  "n": 12,
+  "conf": 0.9781,
+  "text": "Phone: 9845998877"
+ },
+ {
+  "i": 6,
+  "n": 12,
+  "conf": 0.9425,
+  "text": "Date: 22/09/2026"
+ },
+ {
+  "i": 7,
+  "n": 12,
+  "conf": 0.8697,
+  "text": "Diagnosis: CommON COLD"
+ },
+ {
+  "i": 8,
+  "n": 12,
+  "conf": 0.9897,
+  "text": "Vitals:"
+ },
+ {
+  "i": 9,
+  "n": 12,
+  "conf": 0.7894,
+  "text": "TEMP 99.0 F"
+ },
+ {
+  "i": 10,
+  "n": 12,
+  "conf": 0.5154,
+  "text": ". Tn CE-()y"
+ },
+ {
+  "i": 11,
+  "n": 12,
+  "conf": 0.9824,
+  "text": "Rx"
+ },
+ {
+  "i": 12,
+  "n": 12,
+  "conf": 0.8432,
+  "text": "S. Kemar"
+ }
+]

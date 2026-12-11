@@ -1,0 +1,75 @@
+AgentOS
+Copyright 2026 Ilan Jayaraman
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+It includes or depends on the third-party software and models listed below, each under
+its own license. Those licenses, not Apache-2.0, govern the listed components.
+
+------------------------------------------------------------------------------
+IMPORTANT: GPL-3.0 COMPONENT IN BUILT APKs
+------------------------------------------------------------------------------
+Piper text-to-speech runs through sherpa-onnx, which includes espeak-ng
+(GPL-3.0-or-later), and the app ships espeak-ng's phoneme data as an asset. An APK
+built from this repository with Piper TTS enabled is therefore a combined work that
+must be distributed under GPL-3.0 terms. The AgentOS source code itself remains
+Apache-2.0, which is compatible with GPL-3.0.
+
+------------------------------------------------------------------------------
+Source code vendored or committed in this repository
+------------------------------------------------------------------------------
+- llama.cpp / ggml (release b9995), agentos-android/llama/src/main/cpp/llama.cpp/
+  MIT License. https://github.com/ggml-org/llama.cpp
+  Third-party code that llama.cpp vendors is under
+  agentos-android/llama/src/main/cpp/llama.cpp/vendor/ with its own license notices.
+  A local patch is described in agentos-android/llama/README.md.
+
+- sherpa-onnx 1.13.4 (static-link AAR), agentos-android/app/libs/
+  Apache License 2.0. https://github.com/k2-fsa/sherpa-onnx
+  Bundles ONNX Runtime (MIT) and espeak-ng (GPL-3.0-or-later,
+  https://github.com/espeak-ng/espeak-ng).
+
+- Tesseract English trained data, agentos-android/app/src/main/assets/tessdata/
+  Apache License 2.0. https://github.com/tesseract-ocr/tessdata
+
+- Background images, agentos-android/app/src/main/assets/backgrounds/
+  Sources and licenses listed in CREDITS.md in that folder.
+
+------------------------------------------------------------------------------
+Libraries fetched by Gradle at build time
+------------------------------------------------------------------------------
+- AndroidX (Activity, Compose, Core, Lifecycle, Room, WorkManager, CameraX, Test),
+  Jetpack Media3 / ExoPlayer: Apache License 2.0
+- Kotlin and kotlinx.coroutines: Apache License 2.0
+- ONNX Runtime for Android: MIT License
+- Tesseract4Android: Apache License 2.0
+- ZXing core: Apache License 2.0
+- Gson: Apache License 2.0
+- osmdroid: Apache License 2.0
+- org.json: see https://github.com/stleary/JSON-java
+- sentence-embeddings (io.gitlab.shubham0204): see
+  https://github.com/shubham0204/Sentence-Embeddings-Android
+- Spotify Android Auth: see https://github.com/spotify/android-auth; use of the Spotify
+  service is subject to the Spotify Developer Terms
+- Spotify App Remote SDK 0.8.0 (optional, not included; downloaded separately into
+  agentos-android/app/libs/): https://github.com/spotify/android-sdk; use is subject to
+  the Spotify Developer Terms
+- Google Play services Location: proprietary, under the Android Software Development
+  Kit License Agreement. Not open source.
+
+------------------------------------------------------------------------------
+Models downloaded by the scripts under agentos-android/app/src/main/assets/models/
+(not included in this repository)
+------------------------------------------------------------------------------
+- Qwen2-VL-2B-Instruct (GGUF, via ggml-org): Apache License 2.0
+- Whisper tiny.en (OpenAI, ONNX export via sherpa-onnx): MIT License
+- all-MiniLM-L6-v2 (sentence-transformers): Apache License 2.0
+- PP-OCRv5 mobile (PaddleOCR, ONNX export): Apache License 2.0
+- Piper voice en_US-amy-low (via sherpa-onnx): see the voice's MODEL_CARD and its
+  training dataset, https://github.com/MycroftAI/mimic3-voices
+
+------------------------------------------------------------------------------
+Web services used by optional connectors
+------------------------------------------------------------------------------
+Spotify, Jamendo, Pixabay, TomTom, OpenStreetMap Nominatim, OSRM and archive.org are
+used under their own terms of service. No API keys are included in this repository.

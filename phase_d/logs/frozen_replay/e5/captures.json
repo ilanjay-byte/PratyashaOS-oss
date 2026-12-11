@@ -1,0 +1,770 @@
+[
+ {
+  "id": "D02_c1_20261029_110943",
+  "doc": "D02",
+  "doc_conf": 0.9474,
+  "rx_lines": [
+   [
+    0.9183,
+    "1. Cap. Pantoprazole 40mg -1-0-0 (OD)× 14 days"
+   ]
+  ],
+  "rx_min": 0.9183,
+  "adequate": true,
+  "names_found": 1,
+  "names_total": 1
+ },
+ {
+  "id": "D01_c4_20261029_111014",
+  "doc": "D01",
+  "doc_conf": 0.9595,
+  "rx_lines": [
+   [
+    0.9349,
+    "1. Tab. Metformin 500mg — 1-0-1 (BD) × 90 days"
+   ],
+   [
+    0.9482,
+    "2. Tab. Atorvastatin 10mg — 0-0-1 (OD) × 90 days"
+   ]
+  ],
+  "rx_min": 0.9349,
+  "adequate": true,
+  "names_found": 2,
+  "names_total": 2
+ },
+ {
+  "id": "D01_c5_20261029_111111",
+  "doc": "D01",
+  "doc_conf": 0.9182,
+  "rx_lines": [
+   [
+    0.9272,
+    "1.Tab. Metformin 500mg - 1-0-1 (BD)× 90 days"
+   ],
+   [
+    0.9247,
+    "2.Tab. Atorvastatin 10mg -0-0-1 (OD)× 90 days"
+   ]
+  ],
+  "rx_min": 0.9247,
+  "adequate": true,
+  "names_found": 2,
+  "names_total": 2
+ },
+ {
+  "id": "D01_c6_20261029_111133",
+  "doc": "D01",
+  "doc_conf": 0.9566,
+  "rx_lines": [
+   [
+    0.9508,
+    "1. Tab. Metformin 500mg — 1-0-1 (BD) × 90 days"
+   ],
+   [
+    0.9458,
+    "2. Tab. Atorvastatin 10mg — 0-0-1 (OD) × 90 days"
+   ]
+  ],
+  "rx_min": 0.9458,
+  "adequate": true,
+  "names_found": 2,
+  "names_total": 2
+ },
+ {
+  "id": "D02_c2_20261029_111301",
+  "doc": "D02",
+  "doc_conf": 0.9622,
+  "rx_lines": [
+   [
+    0.9424,
+    "1. Cap. Pantoprazole 40mg —1-0-0 (OD) × 14 days"
+   ]
+  ],
+  "rx_min": 0.9424,
+  "adequate": true,
+  "names_found": 1,
+  "names_total": 1
+ },
+ {
+  "id": "D02_c3_20261029_111325",
+  "doc": "D02",
+  "doc_conf": 0.9617,
+  "rx_lines": [
+   [
+    0.9368,
+    "1. Cap. Pantoprazole 40mg — 1-0-0 (OD) × 14 days"
+   ]
+  ],
+  "rx_min": 0.9368,
+  "adequate": true,
+  "names_found": 1,
+  "names_total": 1
+ },
+ {
+  "id": "D02_c4_20261029_111615",
+  "doc": "D02",
+  "doc_conf": 0.9652,
+  "rx_lines": [
+   [
+    0.9307,
+    "1. Cap. Pantoprazole 40mg — 1-0-0 (OD) × 14 days"
+   ]
+  ],
+  "rx_min": 0.9307,
+  "adequate": true,
+  "names_found": 1,
+  "names_total": 1
+ },
+ {
+  "id": "D02_c5_20261029_111639",
+  "doc": "D02",
+  "doc_conf": 0.9556,
+  "rx_lines": [
+   [
+    0.9316,
+    "1. Cap. Pantoprazole 40mg -1-0-0 (OD)× 14 days"
+   ]
+  ],
+  "rx_min": 0.9316,
+  "adequate": true,
+  "names_found": 1,
+  "names_total": 1
+ },
+ {
+  "id": "D02_c6_20261029_111815",
+  "doc": "D02",
+  "doc_conf": 0.9662,
+  "rx_lines": [
+   [
+    0.9453,
+    "1. Cap. Pantoprazole 40mg —1-0-0 (OD) × 14 days"
+   ]
+  ],
+  "rx_min": 0.9453,
+  "adequate": true,
+  "names_found": 1,
+  "names_total": 1
+ },
+ {
+  "id": "D02_c7_20261029_111838",
+  "doc": "D02",
+  "doc_conf": 0.9392,
+  "rx_lines": [
+   [
+    0.9081,
+    "1. Cap. Pantoprazole 40mg-1-0-0(OD)×14 days"
+   ]
+  ],
+  "rx_min": 0.9081,
+  "adequate": true,
+  "names_found": 1,
+  "names_total": 1
+ },
+ {
+  "id": "D03_c1_20261029_112609",
+  "doc": "D03",
+  "doc_conf": 0.8845,
+  "rx_lines": [
+   [
+    0.7375,
+    "1.Tab.Aiti)"
+   ],
+   [
+    0.6929,
+    "2.Tab.Cetii-0-0-1()5"
+   ]
+  ],
+  "rx_min": 0.6929,
+  "adequate": false,
+  "names_found": 0,
+  "names_total": 2
+ },
+ {
+  "id": "D03_c2_20261029_112639",
+  "doc": "D03",
+  "doc_conf": 0.9196,
+  "rx_lines": [
+   [
+    0.8609,
+    "1.Tab.Azithromycin 500mg-1-0-0(OD)×3days"
+   ],
+   [
+    0.7749,
+    "2.Tab.Cctirizine 1mg-0-0-1 (OD)×5dys"
+   ]
+  ],
+  "rx_min": 0.7749,
+  "adequate": true,
+  "names_found": 2,
+  "names_total": 2
+ },
+ {
+  "id": "D03_c3_20261029_112715",
+  "doc": "D03",
+  "doc_conf": 0.9422,
+  "rx_lines": [
+   [
+    0.9112,
+    "1. Tab.Azithromycin 50mg-1-0-0(OD)×3 days"
+   ],
+   [
+    0.908,
+    "2.Tab.Cetirizine 10mg-0-0-1 (OD)×5 days"
+   ]
+  ],
+  "rx_min": 0.908,
+  "adequate": true,
+  "names_found": 2,
+  "names_total": 2
+ },
+ {
+  "id": "D04_c1_20261029_112900",
+  "doc": "D04",
+  "doc_conf": 0.9495,
+  "rx_lines": [
+   [
+    0.9229,
+    "1. Tab.Amlodipine 5mg -0-0-1 (OD)× 90 days"
+   ],
+   [
+    0.9308,
+    "2.Tab. Telmisartan 40mg -1-0-0 (OD)× 90 days"
+   ]
+  ],
+  "rx_min": 0.9229,
+  "adequate": true,
+  "names_found": 2,
+  "names_total": 2
+ },
+ {
+  "id": "D04_c2_20261029_112952",
+  "doc": "D04",
+  "doc_conf": 0.9357,
+  "rx_lines": [
+   [
+    0.8583,
+    "1.Tab. Amlodipine 5mg-0-0-1(OD)×90 days"
+   ],
+   [
+    0.8864,
+    "2.Tab. Telmisartan 40mg-1-0-0 (OD)×90 days"
+   ]
+  ],
+  "rx_min": 0.8583,
+  "adequate": true,
+  "names_found": 2,
+  "names_total": 2
+ },
+ {
+  "id": "D04_c3_20261029_113034",
+  "doc": "D04",
+  "doc_conf": 0.955,
+  "rx_lines": [
+   [
+    0.915,
+    "1. Tab. Amlodipine 5mg - 0-0-1 (0D) × 90 days"
+   ],
+   [
+    0.9323,
+    "2. Tab. Telmisartan 40mg —1-0-0 (OD) × 90 days"
+   ]
+  ],
+  "rx_min": 0.915,
+  "adequate": true,
+  "names_found": 2,
+  "names_total": 2
+ },
+ {
+  "id": "D05_c1_20261029_113143",
+  "doc": "D05",
+  "doc_conf": 0.9456,
+  "rx_lines": [
+   [
+    0.8878,
+    "1.Tab. Paracetamol 650mg-1-0-1 (BD)×5 days"
+   ]
+  ],
+  "rx_min": 0.8878,
+  "adequate": true,
+  "names_found": 1,
+  "names_total": 1
+ },
+ {
+  "id": "D05_c2_20261029_113207",
+  "doc": "D05",
+  "doc_conf": 0.9389,
+  "rx_lines": [
+   [
+    0.9296,
+    "1.Tab. Paracetamol650mg-1-0-1 (BD)×5 days"
+   ]
+  ],
+  "rx_min": 0.9296,
+  "adequate": true,
+  "names_found": 1,
+  "names_total": 1
+ },
+ {
+  "id": "D05_c3_20261029_113236",
+  "doc": "D05",
+  "doc_conf": 0.9304,
+  "rx_lines": [
+   [
+    0.9244,
+    "1. Tab. Paracetamol 650mg -1-0-1 (BD) ×5 days"
+   ]
+  ],
+  "rx_min": 0.9244,
+  "adequate": true,
+  "names_found": 1,
+  "names_total": 1
+ },
+ {
+  "id": "D06_c1_20261029_113345",
+  "doc": "D06",
+  "doc_conf": 0.9567,
+  "rx_lines": [
+   [
+    0.9573,
+    "1. Tab. Montelukast/Levocetirizine 10mg — 0-0-1 (OD) × 15 days"
+   ]
+  ],
+  "rx_min": 0.9573,
+  "adequate": true,
+  "names_found": 2,
+  "names_total": 2
+ },
+ {
+  "id": "D06_c2_20261029_113409",
+  "doc": "D06",
+  "doc_conf": 0.9619,
+  "rx_lines": [
+   [
+    0.9699,
+    "1. Tab. Montelukast/Levocetirizine 10mg — 0-0-1 (OD) × 15 days"
+   ]
+  ],
+  "rx_min": 0.9699,
+  "adequate": true,
+  "names_found": 2,
+  "names_total": 2
+ },
+ {
+  "id": "D06_c3_20261029_113438",
+  "doc": "D06",
+  "doc_conf": 0.9074,
+  "rx_lines": [
+   [
+    0.7819,
+    "1.Tab.Montelukast/Levcetirine 1m-0--1 (D)×15dy"
+   ]
+  ],
+  "rx_min": 0.7819,
+  "adequate": false,
+  "names_found": 1,
+  "names_total": 2
+ },
+ {
+  "id": "D07_c1_20261029_113629",
+  "doc": "D07",
+  "doc_conf": 0.8968,
+  "rx_lines": [],
+  "rx_min": null,
+  "adequate": false,
+  "names_found": 0,
+  "names_total": 1
+ },
+ {
+  "id": "D07_c2_20261029_113657",
+  "doc": "D07",
+  "doc_conf": 0.876,
+  "rx_lines": [
+   [
+    0.6079,
+    "I. Tab EEg "
+   ],
+   [
+    0.8142,
+    "1-0-0(OD)"
+   ]
+  ],
+  "rx_min": 0.6079,
+  "adequate": false,
+  "names_found": 0,
+  "names_total": 1
+ },
+ {
+  "id": "D07_c3_20261029_113728",
+  "doc": "D07",
+  "doc_conf": 0.8925,
+  "rx_lines": [],
+  "rx_min": null,
+  "adequate": false,
+  "names_found": 0,
+  "names_total": 1
+ },
+ {
+  "id": "D08_c1_20261029_113911",
+  "doc": "D08",
+  "doc_conf": 0.8663,
+  "rx_lines": [
+   [
+    0.8523,
+    "1. TAB SHELCAL 5OOmg"
+   ],
+   [
+    0.7147,
+    "2. TAB ACECLOFENNC 10O--O-CBD"
+   ]
+  ],
+  "rx_min": 0.7147,
+  "adequate": true,
+  "names_found": 2,
+  "names_total": 2
+ },
+ {
+  "id": "D08_c2_20261029_113934",
+  "doc": "D08",
+  "doc_conf": 0.8509,
+  "rx_lines": [
+   [
+    0.8837,
+    "1.TAB"
+   ],
+   [
+    0.9417,
+    "SHELCAL 500mg"
+   ],
+   [
+    0.6449,
+    "g-1-0-0（0D)"
+   ],
+   [
+    0.6721,
+    "2.TAB AcECLOFENAC 1OM-1-O-1CBD)"
+   ]
+  ],
+  "rx_min": 0.6449,
+  "adequate": true,
+  "names_found": 2,
+  "names_total": 2
+ },
+ {
+  "id": "D08_c3_20261029_114002",
+  "doc": "D08",
+  "doc_conf": 0.8747,
+  "rx_lines": [
+   [
+    0.878,
+    "1. TAB SHELCAL 5OOmg"
+   ],
+   [
+    0.7507,
+    "-1-0-0(0D)"
+   ],
+   [
+    0.8245,
+    "2. TAB ACEC2OFENAC 1OOmG-1-O-1CBD)"
+   ]
+  ],
+  "rx_min": 0.7507,
+  "adequate": false,
+  "names_found": 1,
+  "names_total": 2
+ },
+ {
+  "id": "D09_c1_20261029_114234",
+  "doc": "D09",
+  "doc_conf": 0.8664,
+  "rx_lines": [
+   [
+    0.793,
+    "2. CAP AMOXICIIN SOOm"
+   ],
+   [
+    0.8437,
+    "1。 CAP PANTOPRAZOLE 4OMg"
+   ],
+   [
+    0.909,
+    "-1-0-0x14days"
+   ],
+   [
+    0.6603,
+    "1-1-1 x7dafs"
+   ]
+  ],
+  "rx_min": 0.6603,
+  "adequate": true,
+  "names_found": 2,
+  "names_total": 2
+ },
+ {
+  "id": "D09_c2_20261029_114305",
+  "doc": "D09",
+  "doc_conf": 0.8566,
+  "rx_lines": [
+   [
+    0.7472,
+    "2. CAP AMOXICILIN 5OO"
+   ],
+   [
+    0.8828,
+    "I. CAP PANTOPRAZOLE 40MG"
+   ],
+   [
+    0.9022,
+    "-1-0-0x14days"
+   ],
+   [
+    0.6747,
+    "1-1-1 x7 dafs"
+   ]
+  ],
+  "rx_min": 0.6747,
+  "adequate": true,
+  "names_found": 2,
+  "names_total": 2
+ },
+ {
+  "id": "D09_c3_20261029_114335",
+  "doc": "D09",
+  "doc_conf": 0.8432,
+  "rx_lines": [
+   [
+    0.7486,
+    "2。 CAP AMOXICI2LIN 50Omg"
+   ],
+   [
+    0.8389,
+    "l。 CAP PANTO PRA2OLE 4OMg"
+   ],
+   [
+    0.891,
+    "-1-0-0×14days"
+   ],
+   [
+    0.7264,
+    "1-1-1 x7daf"
+   ]
+  ],
+  "rx_min": 0.7264,
+  "adequate": false,
+  "names_found": 0,
+  "names_total": 2
+ },
+ {
+  "id": "D10_c1_20261029_114502",
+  "doc": "D10",
+  "doc_conf": 0.8754,
+  "rx_lines": [],
+  "rx_min": null,
+  "adequate": false,
+  "names_found": 0,
+  "names_total": 1
+ },
+ {
+  "id": "D10_c2_20261029_114529",
+  "doc": "D10",
+  "doc_conf": 0.8856,
+  "rx_lines": [],
+  "rx_min": null,
+  "adequate": false,
+  "names_found": 0,
+  "names_total": 1
+ },
+ {
+  "id": "D10_c3_20261029_114557",
+  "doc": "D10",
+  "doc_conf": 0.8902,
+  "rx_lines": [],
+  "rx_min": null,
+  "adequate": false,
+  "names_found": 0,
+  "names_total": 1
+ },
+ {
+  "id": "D11_c1_20261029_114936",
+  "doc": "D11",
+  "doc_conf": 0.8598,
+  "rx_lines": [],
+  "rx_min": null,
+  "adequate": false,
+  "names_found": 0,
+  "names_total": 3
+ },
+ {
+  "id": "D11_c2_20261029_114959",
+  "doc": "D11",
+  "doc_conf": 0.8536,
+  "rx_lines": [
+   [
+    0.7676,
+    "3.TAB LOSARTAN 5Omg"
+   ],
+   [
+    0.7461,
+    "g-1-0-0(0D)×90day"
+   ]
+  ],
+  "rx_min": 0.7461,
+  "adequate": false,
+  "names_found": 1,
+  "names_total": 3
+ },
+ {
+  "id": "D11_c3_20261029_115023",
+  "doc": "D11",
+  "doc_conf": 0.8634,
+  "rx_lines": [],
+  "rx_min": null,
+  "adequate": false,
+  "names_found": 0,
+  "names_total": 3
+ },
+ {
+  "id": "D12_c1_20261029_115212",
+  "doc": "D12",
+  "doc_conf": 0.8355,
+  "rx_lines": [
+   [
+    0.6075,
+    "1. TAB NAPRXEN250-1-0-D)×d"
+   ]
+  ],
+  "rx_min": 0.6075,
+  "adequate": true,
+  "names_found": 1,
+  "names_total": 1
+ },
+ {
+  "id": "D12_c2_20261029_115238",
+  "doc": "D12",
+  "doc_conf": 0.8846,
+  "rx_lines": [
+   [
+    0.6704,
+    "1. TAB NAPRoxEN 250g-1-O-1(BD)×day"
+   ]
+  ],
+  "rx_min": 0.6704,
+  "adequate": true,
+  "names_found": 1,
+  "names_total": 1
+ },
+ {
+  "id": "D12_c3_20261029_115303",
+  "doc": "D12",
+  "doc_conf": 0.8504,
+  "rx_lines": [
+   [
+    0.6309,
+    "1. TAB NArRxEN25-1--(D)×5day"
+   ]
+  ],
+  "rx_min": 0.6309,
+  "adequate": true,
+  "names_found": 1,
+  "names_total": 1
+ },
+ {
+  "id": "D13_c1_20261029_115436",
+  "doc": "D13",
+  "doc_conf": 0.9002,
+  "rx_lines": [],
+  "rx_min": null,
+  "adequate": false,
+  "names_found": 0,
+  "names_total": 1
+ },
+ {
+  "id": "D13_c2_20261029_115504",
+  "doc": "D13",
+  "doc_conf": 0.9004,
+  "rx_lines": [],
+  "rx_min": null,
+  "adequate": false,
+  "names_found": 0,
+  "names_total": 1
+ },
+ {
+  "id": "D13_c3_20261029_115531",
+  "doc": "D13",
+  "doc_conf": 0.8816,
+  "rx_lines": [],
+  "rx_min": null,
+  "adequate": false,
+  "names_found": 0,
+  "names_total": 1
+ },
+ {
+  "id": "D14_c1_20261029_115742",
+  "doc": "D14",
+  "doc_conf": 0.8718,
+  "rx_lines": [],
+  "rx_min": null,
+  "adequate": false,
+  "names_found": 0,
+  "names_total": 1
+ },
+ {
+  "id": "D14_c2_20261029_115807",
+  "doc": "D14",
+  "doc_conf": 0.8866,
+  "rx_lines": [],
+  "rx_min": null,
+  "adequate": false,
+  "names_found": 0,
+  "names_total": 1
+ },
+ {
+  "id": "D14_c3_20261029_115835",
+  "doc": "D14",
+  "doc_conf": 0.8862,
+  "rx_lines": [],
+  "rx_min": null,
+  "adequate": false,
+  "names_found": 0,
+  "names_total": 1
+ },
+ {
+  "id": "D15_c1_20261029_120039",
+  "doc": "D15",
+  "doc_conf": 0.8235,
+  "rx_lines": [],
+  "rx_min": null,
+  "adequate": false,
+  "names_found": 0,
+  "names_total": 3
+ },
+ {
+  "id": "D15_c2_20261029_120159",
+  "doc": "D15",
+  "doc_conf": 0.8023,
+  "rx_lines": [
+   [
+    0.6416,
+    "2。 Tab Auas 10mg-0-0-1(0D)xo days"
+   ],
+   [
+    0.5419,
+    "3. Tab Aoem--(a)×0day"
+   ]
+  ],
+  "rx_min": 0.5419,
+  "adequate": false,
+  "names_found": 1,
+  "names_total": 3
+ },
+ {
+  "id": "D15_c3_20261029_120222",
+  "doc": "D15",
+  "doc_conf": 0.8244,
+  "rx_lines": [],
+  "rx_min": null,
+  "adequate": false,
+  "names_found": 0,
+  "names_total": 3
+ }
+]

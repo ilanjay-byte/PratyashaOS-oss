@@ -1,0 +1,74 @@
+[
+ {
+  "i": 1,
+  "n": 12,
+  "conf": 0.8397,
+  "text": "SUNRisE FAMiLY CLINiC, Bangalore"
+ },
+ {
+  "i": 2,
+  "n": 12,
+  "conf": 0.9724,
+  "text": "Dr. Arvind Rao"
+ },
+ {
+  "i": 3,
+  "n": 12,
+  "conf": 0.8018,
+  "text": "Paien: Ganesh Jer"
+ },
+ {
+  "i": 4,
+  "n": 12,
+  "conf": 0.8757,
+  "text": "Agesex: 331m"
+ },
+ {
+  "i": 5,
+  "n": 12,
+  "conf": 0.973,
+  "text": "Phone: 9900123456"
+ },
+ {
+  "i": 6,
+  "n": 12,
+  "conf": 0.8981,
+  "text": "Date: 2510912026"
+ },
+ {
+  "i": 7,
+  "n": 12,
+  "conf": 0.9326,
+  "text": "Diagnosis:  URT"
+ },
+ {
+  "i": 8,
+  "n": 12,
+  "conf": 0.9961,
+  "text": "Vitals:"
+ },
+ {
+  "i": 9,
+  "n": 12,
+  "conf": 0.9627,
+  "text": "Temp 99.8"
+ },
+ {
+  "i": 10,
+  "n": 12,
+  "conf": 0.9362,
+  "text": "Rx"
+ },
+ {
+  "i": 11,
+  "n": 12,
+  "conf": 0.4472,
+  "text": ".Ta A"
+ },
+ {
+  "i": 12,
+  "n": 12,
+  "conf": 0.7892,
+  "text": "A. Raa"
+ }
+]

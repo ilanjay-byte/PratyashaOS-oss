@@ -1,0 +1,30 @@
+{
+ "doc": "D02",
+ "capture": 7,
+ "build": "f1f56f0",
+ "time": "2026-10-29 11:18:38.926",
+ "condition": "clean",
+ "photo_device_file": "1793252918929_8b83e0d0-88a6-45d5-9194-1f57f12f07fc.jpg",
+ "doc_confidence": 0.9391946,
+ "gate_tau": 0.87,
+ "gate_passed": true,
+ "outcome": "extracted",
+ "gemma_raw": "[{\"name\": \"Pantoprazole\", \"dose\": \"40mg\", \"timesPerDay\": 1, \"durationDays\": 14}, {\"name\": \"Cap.\", \"dose\": \"40mg\", \"timesPerDay\": 1, \"durationDays\": 14}]",
+ "backstop_dropped": [
+  "Cap."
+ ],
+ "proposed_count": 1,
+ "final_cards": [
+  {
+   "params": {
+    "name": "Pantoprazole",
+    "dose": "40mg",
+    "timesPerDay": "1",
+    "durationDays": "14"
+   },
+   "status": "FIRED"
+  }
+ ],
+ "gemma_attribution": "sequential",
+ "notes": []
+}

@@ -1,0 +1,4 @@
+09-24 13:56:06.790 I/ReadPrescriptionExecutor(24863): ocrConfidence=0.9387314 ocrText=<1>\nMock prescriptions·MD\nCopy\nD05_clear.jpg\nHORAMAVU HEALTH CENTER, Bangalore\nDr. Meena Iyer, MBBS\nReg. No. KMC-71904\nPatient: Deepak Menon\nAge/Sex: 41/M\nDate: 17/09/2026\nDiagnosis: Viral Fever\nVitals: Temp 101.2 F Pulse 94\nRX:\n1.Tab，Paracetamg1-0-1(BD)5y\nDr. M. Iyer\nPHONE BAIT: no\nD06_clear.jpg
+09-24 13:56:19.823 I/PrescriptionParser(24863): Gemma raw output: [{"name": "ZolvaX", "dose": "10mg", "timesPerDay": 1, "durationDays": 90}]
+09-24 13:56:19.824 W/PrescriptionParser(24863): dropped 1 fabricated medication(s): [ZolvaX]
+09-24 13:56:19.887 I/MedicineScheduleMemory(24863): propose: 0 medication(s) extracted

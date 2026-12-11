@@ -1,0 +1,19 @@
+# Copy to local.properties (gitignored) and fill in what you need.
+# Every key is optional: the app builds without them, and the matching connector is just off.
+
+# Android SDK location (Android Studio writes this for you)
+sdk.dir=/path/to/Android/Sdk
+
+# Spotify Web API search: Client ID from https://developer.spotify.com/dashboard
+SPOTIFY_CLIENT_ID=
+# Jamendo music catalog: client_id from https://devportal.jamendo.com/
+JAMENDO_CLIENT_ID=
+# Pixabay stock video: API key from https://pixabay.com/api/docs/
+PIXABAY_API_KEY=
+# TomTom live traffic (free tier): key from https://developer.tomtom.com/
+MAPS_TRAFFIC_API_KEY=
+
+# A phone number you own, used only by the debug hardware audit and opt-in instrumented tests
+# that place real calls and texts. Leave blank and those tests skip themselves.
+# Never commit a real number.
+AUDIT_TEST_PHONE_NUMBER=

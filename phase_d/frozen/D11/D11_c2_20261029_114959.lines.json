@@ -1,0 +1,98 @@
+[
+ {
+  "i": 1,
+  "n": 16,
+  "conf": 0.9094,
+  "text": "HORAMAVU HEALTH CENTER, Bangalore"
+ },
+ {
+  "i": 2,
+  "n": 16,
+  "conf": 0.9622,
+  "text": "Dr. Meena lyer"
+ },
+ {
+  "i": 3,
+  "n": 16,
+  "conf": 0.9137,
+  "text": "Patient: VIKRAM SINGH"
+ },
+ {
+  "i": 4,
+  "n": 16,
+  "conf": 0.9062,
+  "text": "Age/sex: 55/m"
+ },
+ {
+  "i": 5,
+  "n": 16,
+  "conf": 0.9531,
+  "text": "Phone: 9811223344"
+ },
+ {
+  "i": 6,
+  "n": 16,
+  "conf": 0.9282,
+  "text": "Date: 2310912026"
+ },
+ {
+  "i": 7,
+  "n": 16,
+  "conf": 0.7964,
+  "text": "Diagnosis: HYPERTENSION，TYPE2 DABETES，DYSIPDEMA"
+ },
+ {
+  "i": 8,
+  "n": 16,
+  "conf": 0.8396,
+  "text": "vitals: BP 144/90 PULSE 82"
+ },
+ {
+  "i": 9,
+  "n": 16,
+  "conf": 0.5932,
+  "text": "T A"
+ },
+ {
+  "i": 10,
+  "n": 16,
+  "conf": 0.4375,
+  "text": " AA"
+ },
+ {
+  "i": 11,
+  "n": 16,
+  "conf": 0.7676,
+  "text": "3.TAB LOSARTAN 5Omg"
+ },
+ {
+  "i": 12,
+  "n": 16,
+  "conf": 0.8644,
+  "text": "ADUICE: DIET CONTROL,R"
+ },
+ {
+  "i": 13,
+  "n": 16,
+  "conf": 0.9904,
+  "text": "Rx"
+ },
+ {
+  "i": 14,
+  "n": 16,
+  "conf": 0.9115,
+  "text": "REVIEW AFTER 9DDAYS"
+ },
+ {
+  "i": 15,
+  "n": 16,
+  "conf": 0.7461,
+  "text": "g-1-0-0(0D)×90day"
+ },
+ {
+  "i": 16,
+  "n": 16,
+  "conf": 0.604,
+  "text": "m.Ign"
+ }
+]

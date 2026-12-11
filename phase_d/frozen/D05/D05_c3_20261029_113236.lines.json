@@ -1,0 +1,74 @@
+[
+ {
+  "i": 1,
+  "n": 12,
+  "conf": 0.9252,
+  "text": "HORAMAVU HEALTH CENTER, Bangalore"
+ },
+ {
+  "i": 2,
+  "n": 12,
+  "conf": 0.9361,
+  "text": "Dr. Meena Iyer, MBBS"
+ },
+ {
+  "i": 3,
+  "n": 12,
+  "conf": 0.9748,
+  "text": "Reg. No. KMC-71904"
+ },
+ {
+  "i": 4,
+  "n": 12,
+  "conf": 0.9972,
+  "text": "Patient: Deepak Menon"
+ },
+ {
+  "i": 5,
+  "n": 12,
+  "conf": 0.9816,
+  "text": "Age/Sex: 41/M"
+ },
+ {
+  "i": 6,
+  "n": 12,
+  "conf": 0.9948,
+  "text": "Date: 17/09/2026"
+ },
+ {
+  "i": 7,
+  "n": 12,
+  "conf": 0.9771,
+  "text": "Diagnosis: Viral Fever"
+ },
+ {
+  "i": 8,
+  "n": 12,
+  "conf": 0.9912,
+  "text": "Vitals: Temp 101.2 F Pulse 94"
+ },
+ {
+  "i": 9,
+  "n": 12,
+  "conf": 0.9701,
+  "text": "Rx"
+ },
+ {
+  "i": 10,
+  "n": 12,
+  "conf": 0.9244,
+  "text": "1. Tab. Paracetamol 650mg -1-0-1 (BD) ×5 days"
+ },
+ {
+  "i": 11,
+  "n": 12,
+  "conf": 0.8193,
+  "text": "Advice: Rest, hydration, review iffever persists beyonddys."
+ },
+ {
+  "i": 12,
+  "n": 12,
+  "conf": 0.9433,
+  "text": "Dr. M.lyer"
+ }
+]

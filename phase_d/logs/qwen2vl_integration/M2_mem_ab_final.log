@@ -1,0 +1,27 @@
+== ub512 (--ei ubatch 512): 126s, peak anon 2053 MB, min MemAvailable 1077 MB, samples not in front: 0
+I AgentOsGgml: load_tensors:   CPU_Mapped model buffer size =   927.31 MiB
+I AgentOsGgml: load_tensors:   CPU_REPACK model buffer size =   934.14 MiB
+I AgentOsGgml: llama_context:        CPU  output buffer size =     2.32 MiB
+I AgentOsGgml: llama_kv_cache:        CPU KV buffer size =   168.00 MiB
+I AgentOsGgml: sched_reserve:        CPU compute buffer size =   302.75 MiB
+I AgentOsGgml: reserve_compute_meta:        CPU compute buffer size =     7.07 MiB
+I Qwen2VlEngine: vision projector unloaded
+I HandwritingReader: re-read 8 of 16 lines in 77810ms, 0 fell back to OCR
+I Qwen2VlEngine: EXTRACT: prompt=782 reused=0 generated=100 load=0ms generate=43798ms
+I Qwen2VlEngine: vision projector unloaded
+I HandwritingReader: re-read 3 of 10 lines in 23277ms, 0 fell back to OCR
+I Qwen2VlEngine: EXTRACT: prompt=679 reused=577 generated=36 load=0ms generate=9584ms
+
+== new (): 138s, peak anon 2062 MB, min MemAvailable 730 MB, samples not in front: 0
+I AgentOsGgml: load_tensors:   CPU_Mapped model buffer size =   927.31 MiB
+I AgentOsGgml: load_tensors:   CPU_REPACK model buffer size =   934.14 MiB
+I AgentOsGgml: llama_context:        CPU  output buffer size =     2.32 MiB
+I AgentOsGgml: llama_kv_cache:        CPU KV buffer size =   168.00 MiB
+I AgentOsGgml: sched_reserve:        CPU compute buffer size =    75.69 MiB
+I AgentOsGgml: reserve_compute_meta:        CPU compute buffer size =     7.07 MiB
+I Qwen2VlEngine: vision projector unloaded
+I HandwritingReader: re-read 8 of 16 lines in 90819ms, 0 fell back to OCR
+I Qwen2VlEngine: EXTRACT: prompt=782 reused=0 generated=100 load=0ms generate=43553ms
+I Qwen2VlEngine: vision projector unloaded
+I HandwritingReader: re-read 3 of 10 lines in 23063ms, 0 fell back to OCR
+I Qwen2VlEngine: EXTRACT: prompt=679 reused=577 generated=36 load=0ms generate=9544ms

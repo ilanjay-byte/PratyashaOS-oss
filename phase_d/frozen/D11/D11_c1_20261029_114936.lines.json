@@ -1,0 +1,80 @@
+[
+ {
+  "i": 1,
+  "n": 13,
+  "conf": 0.9361,
+  "text": "HORAMAVU HEALTH CENTER, Bangalore"
+ },
+ {
+  "i": 2,
+  "n": 13,
+  "conf": 0.974,
+  "text": "Dr. Meena lyer"
+ },
+ {
+  "i": 3,
+  "n": 13,
+  "conf": 0.9182,
+  "text": "Patient: VIKRAM SINGH"
+ },
+ {
+  "i": 4,
+  "n": 13,
+  "conf": 0.898,
+  "text": "Agersex: 55/m"
+ },
+ {
+  "i": 5,
+  "n": 13,
+  "conf": 0.9008,
+  "text": "Phone:  9811223344"
+ },
+ {
+  "i": 6,
+  "n": 13,
+  "conf": 0.9118,
+  "text": "Date: 2310912026"
+ },
+ {
+  "i": 7,
+  "n": 13,
+  "conf": 0.8275,
+  "text": "Diagnosi5 HYPERTENSION, TPE 2 DIABETES,DYSLIPIDEMIA"
+ },
+ {
+  "i": 8,
+  "n": 13,
+  "conf": 0.8339,
+  "text": "vitals: BP 144190 PU2sE 82"
+ },
+ {
+  "i": 9,
+  "n": 13,
+  "conf": 0.4034,
+  "text": "SND"
+ },
+ {
+  "i": 10,
+  "n": 13,
+  "conf": 0.4324,
+  "text": " M"
+ },
+ {
+  "i": 11,
+  "n": 13,
+  "conf": 0.6033,
+  "text": "Tn A"
+ },
+ {
+  "i": 12,
+  "n": 13,
+  "conf": 0.9022,
+  "text": "Rx"
+ },
+ {
+  "i": 13,
+  "n": 13,
+  "conf": 0.5854,
+  "text": "m. Iyen"
+ }
+]

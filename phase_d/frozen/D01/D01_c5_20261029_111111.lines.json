@@ -1,0 +1,86 @@
+[
+ {
+  "i": 1,
+  "n": 14,
+  "conf": 0.8685,
+  "text": "SUNRIsE FAMiLY CLINIC, Bangalore"
+ },
+ {
+  "i": 2,
+  "n": 14,
+  "conf": 0.9622,
+  "text": "Dr. Arvind Rao, MBBS, MD (Gen. Medicine)"
+ },
+ {
+  "i": 3,
+  "n": 14,
+  "conf": 0.9793,
+  "text": "Reg. No. KMC-88213"
+ },
+ {
+  "i": 4,
+  "n": 14,
+  "conf": 0.9739,
+  "text": "Patient: Ramesh Sharma"
+ },
+ {
+  "i": 5,
+  "n": 14,
+  "conf": 0.9604,
+  "text": "Age/Sex: 52/M"
+ },
+ {
+  "i": 6,
+  "n": 14,
+  "conf": 0.9985,
+  "text": "Phone: 9845112233"
+ },
+ {
+  "i": 7,
+  "n": 14,
+  "conf": 0.9979,
+  "text": "Date: 12/09/2026"
+ },
+ {
+  "i": 8,
+  "n": 14,
+  "conf": 0.6169,
+  "text": "DiagnosisyeDiaetesMelitusHperipiema"
+ },
+ {
+  "i": 9,
+  "n": 14,
+  "conf": 0.9811,
+  "text": "Vitals: BP 138/86 Pulse 78 Temp 98.4 F"
+ },
+ {
+  "i": 10,
+  "n": 14,
+  "conf": 0.9862,
+  "text": "Rx"
+ },
+ {
+  "i": 11,
+  "n": 14,
+  "conf": 0.9272,
+  "text": "1.Tab. Metformin 500mg - 1-0-1 (BD)× 90 days"
+ },
+ {
+  "i": 12,
+  "n": 14,
+  "conf": 0.9247,
+  "text": "2.Tab. Atorvastatin 10mg -0-0-1 (OD)× 90 days"
+ },
+ {
+  "i": 13,
+  "n": 14,
+  "conf": 0.9622,
+  "text": "Advice: Low sugar/fat diet, review after 90 days."
+ },
+ {
+  "i": 14,
+  "n": 14,
+  "conf": 0.8691,
+  "text": "Dr. A. Rao"
+ }
+]

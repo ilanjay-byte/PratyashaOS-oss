@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  AGENTOS_WEB_AND_ANSWERS_PLAN.md Part A, decided 2026-12-10: AgentOS's browser may open
+  plain-HTTP sites after a warning. WebView follows the app's cleartext setting, and that
+  setting is app-wide and static, so it is permitted here for the whole app. What keeps
+  everything else on HTTPS:
+    1. The browser asks before every top-level http:// page (web/BrowserSession.kt).
+    2. HTTP pieces inside HTTPS pages stay blocked (MIXED_CONTENT_NEVER_ALLOW).
+    3. NoPlainHttpOutsideBrowserTest fails the build if code outside web/ uses "http://".
+  Only system certificate authorities are trusted (no user-added CAs).
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

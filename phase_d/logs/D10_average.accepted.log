@@ -1,0 +1,30 @@
+09-24 11:00:34.476 I/ReadPrescriptionExecutor(24996): ocrConfidence=0.57 ocrText=Preview Fle Et View Go Toos Window We pli La =\n®®® [DM image 17f9dcorjpg a a a - i i; ; a. wv a Thu 24 Sep 17:0¢\nBEESNGENNG- ® 9. = @ =- 0 0 a @\n\nGREEN PARK CLINIC, Bangalore\n\nDr. Suresh Kumar, MBBS, MD | ),\nPatient: Anitha Reddy Age/Sex: 24/F Date: 22/09/2026 =\nDiagnosis: Common Cold =~ Es\nVitals: Temp 99-0 F y.\n1. Tab. Cehinizine 1omg — 0-0-1 (0DX 5 days =\n: : “Da. S. Kumasi i\ngre mafEmnwa0@B8 PELOIDT OU
+09-24 11:02:02.349 I/PrescriptionParser(24996): Gemma raw output: [{"name": "Tab. Cehinizine 1omg — 0-0-1 (0DX 5 days =", "dose": "500mg", "timesPerDay": 3, "durationDays": 10}, {"name": "Gre mafEmnwa0@B8 PELOIDT OU", "dose": "9. = @ =- 0 0 a @}]} 100000000} 100000000} 100000000} 100000000} 100000000} 100000000} 100000000} 100000000} 100000000} 100000000} 100000000} 100000000} 100000000} 100000000} 100000000} 
+09-24 11:02:02.352 E/PrescriptionParser(24996): Prescription parsing failed, proposing nothing
+09-24 11:02:02.352 E/PrescriptionParser(24996): org.json.JSONException: Unterminated string at character 346 of [{"name": "Tab. Cehinizine 1omg — 0-0-1 (0DX 5 days =", "dose": "500mg", "timesPerDay": 3, "durationDays": 10}, {"name": "Gre mafEmnwa0@B8 PELOIDT OU", "dose": "9. = @ =- 0 0 a @}]} 100000000} 100000000} 100000000} 100000000} 100000000} 100000000} 100000000} 100000000} 100000000} 100000000} 100000000} 100000000} 100000000} 100000000} 100000000}
+09-24 11:02:02.352 E/PrescriptionParser(24996): 	at org.json.JSONTokener.syntaxError(JSONTokener.java:469)
+09-24 11:02:02.352 E/PrescriptionParser(24996): 	at org.json.JSONTokener.nextString(JSONTokener.java:239)
+09-24 11:02:02.352 E/PrescriptionParser(24996): 	at org.json.JSONTokener.nextValue(JSONTokener.java:111)
+09-24 11:02:02.352 E/PrescriptionParser(24996): 	at org.json.JSONTokener.readObject(JSONTokener.java:403)
+09-24 11:02:02.352 E/PrescriptionParser(24996): 	at org.json.JSONTokener.nextValue(JSONTokener.java:104)
+09-24 11:02:02.352 E/PrescriptionParser(24996): 	at org.json.JSONTokener.readArray(JSONTokener.java:449)
+09-24 11:02:02.352 E/PrescriptionParser(24996): 	at org.json.JSONTokener.nextValue(JSONTokener.java:107)
+09-24 11:02:02.352 E/PrescriptionParser(24996): 	at org.json.JSONArray.<init>(JSONArray.java:94)
+09-24 11:02:02.352 E/PrescriptionParser(24996): 	at org.json.JSONArray.<init>(JSONArray.java:110)
+09-24 11:02:02.352 E/PrescriptionParser(24996): 	at com.agentos.app.ai.PrescriptionParserKt.parsePrescriptionMedications(PrescriptionParser.kt:32)
+09-24 11:02:02.352 E/PrescriptionParser(24996): 	at com.agentos.app.ai.PrescriptionParser.parse(PrescriptionParser.kt:122)
+09-24 11:02:02.352 E/PrescriptionParser(24996): 	at com.agentos.app.ai.PrescriptionParser$parse$1.invokeSuspend(PrescriptionParser.kt:15)
+09-24 11:02:02.352 E/PrescriptionParser(24996): 	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+09-24 11:02:02.352 E/PrescriptionParser(24996): 	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+09-24 11:02:02.352 E/PrescriptionParser(24996): 	at androidx.compose.ui.platform.AndroidUiDispatcher.performTrampolineDispatch(AndroidUiDispatcher.android.kt:81)
+09-24 11:02:02.352 E/PrescriptionParser(24996): 	at androidx.compose.ui.platform.AndroidUiDispatcher.access$performTrampolineDispatch(AndroidUiDispatcher.android.kt:41)
+09-24 11:02:02.352 E/PrescriptionParser(24996): 	at androidx.compose.ui.platform.AndroidUiDispatcher$dispatchCallback$1.run(AndroidUiDispatcher.android.kt:57)
+09-24 11:02:02.352 E/PrescriptionParser(24996): 	at android.os.Handler.handleCallback(Handler.java:995)
+09-24 11:02:02.352 E/PrescriptionParser(24996): 	at android.os.Handler.dispatchMessage(Handler.java:103)
+09-24 11:02:02.352 E/PrescriptionParser(24996): 	at android.os.Looper.loopOnce(Looper.java:273)
+09-24 11:02:02.352 E/PrescriptionParser(24996): 	at android.os.Looper.loop(Looper.java:363)
+09-24 11:02:02.352 E/PrescriptionParser(24996): 	at android.app.ActivityThread.main(ActivityThread.java:10060)
+09-24 11:02:02.352 E/PrescriptionParser(24996): 	at java.lang.reflect.Method.invoke(Native Method)
+09-24 11:02:02.352 E/PrescriptionParser(24996): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:632)
+09-24 11:02:02.352 E/PrescriptionParser(24996): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:975)
+09-24 11:02:02.353 I/MedicineScheduleMemory(24996): propose: 0 medication(s) extracted

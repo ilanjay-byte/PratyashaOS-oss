@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<style>
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:#0A0E1A;color:#E6F1FF;font-family:Calibri, system-ui, sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  ::selection{background:rgba(0,194,203,0.28);color:#fff}
+  a{color:inherit}
+  @keyframes caret{0%,49%{opacity:1}50%,100%{opacity:0}}
+  @keyframes wv{0%,100%{transform:scaleY(0.18)}50%{transform:scaleY(1)}}
+  @keyframes pulseDot{0%,100%{opacity:0.35}50%{opacity:1}}
+  @keyframes floatUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes ringOut{0%{transform:scale(0.75);opacity:0.65}100%{transform:scale(1.7);opacity:0}}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes glowP{0%,100%{box-shadow:0 0 0 0 var(--accGlow,rgba(0,194,203,0.25))}50%{box-shadow:0 0 26px 1px var(--accGlow,rgba(0,194,203,0.25))}}
+  @keyframes driftY{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+</style>
+</helmet>
+<div style="max-width:100%;overflow-x:hidden">
+
+  <!-- ===== HEADER ===== -->
+  <header style="position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(8,9,11,0.72);border-bottom:1px solid rgba(255,255,255,0.06)">
+    <div style="max-width:1180px;margin:0 auto;padding:15px 32px;display:flex;align-items:center;justify-content:space-between">
+      <div style="display:flex;align-items:center;gap:10px">
+        <span style="width:9px;height:9px;border-radius:50%;background:var(--acc,#00C2CB);box-shadow:0 0 12px var(--accGlow,rgba(0,194,203,0.5))"></span>
+        <span style="font-family:Georgia, serif;font-weight:600;letter-spacing:-0.01em;font-size:16px">AgentOS</span>
+      </div>
+      <nav style="display:flex;align-items:center;gap:28px;font-size:13.5px;color:rgba(136,146,176,0.55)">
+        <a href="#problem" style="text-decoration:none">Problem</a>
+        <a href="#demo" style="text-decoration:none">See it think</a>
+        <a href="#architecture" style="text-decoration:none">Architecture</a>
+        <a href="#roadmap" style="text-decoration:none">Roadmap</a>
+      </nav>
+      <span style="font-family:Consolas, monospace;font-size:11.5px;letter-spacing:0.06em;color:rgba(136,146,176,0.4)">v0.3 · F34 HARDWARE-VERIFIED</span>
+    </div>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section style="position:relative;max-width:1180px;margin:0 auto;padding:120px 32px 96px;text-align:center">
+    <div style="display:inline-flex;align-items:center;gap:9px;padding:7px 14px;border:1px solid rgba(255,255,255,0.1);border-radius:100px;font-family:Consolas, monospace;font-size:11.5px;letter-spacing:0.1em;color:rgba(136,146,176,0.6);margin-bottom:38px">
+      <span style="width:6px;height:6px;border-radius:50%;background:var(--acc,#00C2CB);animation:pulseDot 2.2s ease-in-out infinite"></span>
+      RUNNING ON A REAL DEVICE · GALAXY F34 5G · 108 TOOLS · NO CLOUD
+    </div>
+    <h1 style="font-family:Georgia, serif;font-weight:500;font-size:clamp(40px,6.4vw,82px);line-height:1.02;letter-spacing:-0.035em;margin:0 auto;max-width:15ch">The phone that listens, understands, and <span style="color:var(--acc,#00C2CB)">acts</span>.</h1>
+    <p style="max-width:56ch;margin:30px auto 0;font-size:clamp(16px,1.7vw,19px);line-height:1.6;color:rgba(136,146,176,0.62)">An intent-driven operating system that replaces apps with on-device AI agents and API orchestration. No menus. No searching. No cloud. Just say what you want.</p>
+
+    <div style="max-width:560px;margin:48px auto 0;display:flex;align-items:center;gap:14px;padding:14px 16px 14px 22px;background:#112240;border:1px solid rgba(255,255,255,0.1);border-radius:18px;box-shadow:0 24px 60px -30px rgba(0,0,0,0.8)">
+      <span style="font-family:Consolas, monospace;font-size:12px;color:var(--acc,#00C2CB);letter-spacing:0.08em">›</span>
+      <span style="flex:1;text-align:left;font-size:17px;color:#E6F1FF">{{ heroText }}<span style="display:inline-block;width:2px;height:19px;background:var(--acc,#00C2CB);vertical-align:-3px;margin-left:2px;animation:caret 1s step-end infinite"></span></span>
+      <span style="width:42px;height:42px;border-radius:50%;background:var(--accSoft,rgba(0,194,203,0.12));display:flex;align-items:center;justify-content:center;flex-shrink:0">
+        <span style="width:11px;height:18px;border-radius:6px;background:var(--acc,#00C2CB)"></span>
+      </span>
+    </div>
+    <div style="margin-top:20px;font-family:Consolas, monospace;font-size:11.5px;letter-spacing:0.08em;color:rgba(136,146,176,0.36)">↓ &nbsp;WATCH ONE INTENT BECOME ACTION</div>
+  </section>
+
+  <!-- ===== PROBLEM ===== -->
+  <section id="problem" style="border-top:1px solid rgba(255,255,255,0.06);background:#0C1220">
+    <div style="max-width:1180px;margin:0 auto;padding:110px 32px">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start">
+        <div>
+          <div style="font-family:Consolas, monospace;font-size:12px;letter-spacing:0.18em;color:var(--acc,#00C2CB);text-transform:uppercase;margin-bottom:22px">The Problem</div>
+          <h2 style="font-family:Georgia, serif;font-weight:500;font-size:clamp(34px,4.4vw,54px);line-height:1.05;letter-spacing:-0.03em;margin:0">Why do phones still work like 2007?</h2>
+          <div style="margin-top:36px;padding:26px;border:1px solid var(--accLine,rgba(0,194,203,0.3));border-radius:16px;background:var(--accSoft,rgba(0,194,203,0.06))">
+            <div style="font-family:Georgia, serif;font-size:44px;font-weight:600;letter-spacing:-0.02em;color:var(--acc,#00C2CB);line-height:1">80+ <span style="font-size:20px;color:rgba(136,146,176,0.5);font-weight:400">apps installed</span></div>
+            <div style="margin-top:8px;font-size:15px;color:rgba(136,146,176,0.62)">The average user has more than 80 apps — and opens only <strong style="color:#E6F1FF;font-weight:600">9</strong> regularly. The rest is friction.</div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <sc-for list="{{ problems }}" as="p" hint-placeholder-count="4">
+            <div style="padding:22px 24px;background:#112240;border:1px solid rgba(255,255,255,0.08);border-radius:14px">
+              <div style="display:flex;align-items:baseline;gap:12px">
+                <span style="font-family:Consolas, monospace;font-size:12px;color:var(--acc,#00C2CB)">{{ p.k }}</span>
+                <span style="font-family:Georgia, serif;font-size:18px;font-weight:500">{{ p.t }}</span>
+              </div>
+              <div style="margin-top:8px;font-size:14.5px;line-height:1.55;color:rgba(136,146,176,0.58)">{{ p.d }}</div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== VISION ===== -->
+  <section style="max-width:1180px;margin:0 auto;padding:110px 32px">
+    <div style="text-align:center;margin-bottom:60px">
+      <div style="font-family:Consolas, monospace;font-size:12px;letter-spacing:0.18em;color:var(--acc,#00C2CB);text-transform:uppercase;margin-bottom:20px">The Vision</div>
+      <h2 style="font-family:Georgia, serif;font-weight:500;font-size:clamp(32px,4.2vw,52px);line-height:1.06;letter-spacing:-0.03em;margin:0 auto;max-width:18ch">A phone that understands what you want — and does it.</h2>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px">
+      <sc-for list="{{ vision }}" as="v" hint-placeholder-count="3">
+        <div style="padding:32px 28px;background:#112240;border:1px solid rgba(255,255,255,0.08);border-radius:18px">
+          <div style="width:38px;height:38px;border-radius:10px;background:var(--accSoft,rgba(0,194,203,0.12));display:flex;align-items:center;justify-content:center;font-family:Consolas, monospace;font-size:14px;color:var(--acc,#00C2CB)">{{ v.n }}</div>
+          <div style="margin-top:20px;font-family:Georgia, serif;font-size:21px;font-weight:500;letter-spacing:-0.01em">{{ v.t }}</div>
+          <div style="margin-top:10px;font-size:15px;line-height:1.55;color:rgba(136,146,176,0.58)">{{ v.d }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- ===== INTERACTIVE DEMO ===== -->
+  <section id="demo" style="border-top:1px solid rgba(255,255,255,0.06);background:radial-gradient(120% 80% at 50% 0%,#0C1A33 0%,#0A0E1A 62%)">
+    <div style="max-width:1180px;margin:0 auto;padding:110px 32px">
+      <div style="text-align:center;margin-bottom:14px">
+        <div style="font-family:Consolas, monospace;font-size:12px;letter-spacing:0.18em;color:var(--acc,#00C2CB);text-transform:uppercase">See it think · Live</div>
+        <h2 style="font-family:Georgia, serif;font-weight:500;font-size:clamp(32px,4.2vw,52px);line-height:1.06;letter-spacing:-0.03em;margin:16px auto 0;max-width:16ch">Intent in. Action out.</h2>
+        <p style="max-width:52ch;margin:18px auto 0;font-size:16.5px;line-height:1.6;color:rgba(136,146,176,0.6)">Pick an intent and watch the full on-device loop — capture, classify, plan, safety-gate, and execute.</p>
+      </div>
+
+      <!-- controls -->
+      <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:40px 0 46px">
+        <sc-for list="{{ chips }}" as="c" hint-placeholder-count="3">
+          <button onClick="{{ c.onClick }}" style="cursor:pointer;font-family:Calibri, system-ui, sans-serif;font-size:14px;color:#E6F1FF;background:#112240;border:1px solid rgba(255,255,255,0.12);border-radius:100px;padding:11px 20px;transition:all .15s" style-hover="border-color:var(--accLine,rgba(0,194,203,0.5));background:var(--accSoft,rgba(0,194,203,0.1))">{{ c.chip }}</button>
+        </sc-for>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:52px;align-items:center;justify-content:center">
+        <!-- pipeline rail -->
+        <div style="width:210px;flex-shrink:0">{{ pipeline }}</div>
+        <!-- phone -->
+        <div style="flex-shrink:0">{{ screen }}</div>
+        <!-- annotation -->
+        <div style="width:230px;flex-shrink:0">
+          <div style="font-family:Consolas, monospace;font-size:11px;letter-spacing:0.16em;color:rgba(136,146,176,0.4);text-transform:uppercase">Now</div>
+          <div style="margin-top:10px;font-family:Georgia, serif;font-size:24px;font-weight:500;color:var(--acc,#00C2CB);min-height:32px">{{ phaseLabel }}</div>
+          <div style="margin-top:6px;font-size:14.5px;line-height:1.5;color:rgba(136,146,176,0.58);min-height:44px">{{ phaseDesc }}</div>
+          <div style="margin-top:24px;padding-top:20px;border-top:1px solid rgba(255,255,255,0.08);display:flex;flex-direction:column;gap:12px">
+            <div>
+              <div style="font-family:Consolas, monospace;font-size:10.5px;letter-spacing:0.14em;color:rgba(136,146,176,0.4)">LATENCY</div>
+              <div style="font-family:Consolas, monospace;font-size:22px;color:#E6F1FF;margin-top:2px">{{ latencyText }}</div>
+            </div>
+            <div>
+              <div style="font-family:Consolas, monospace;font-size:10.5px;letter-spacing:0.14em;color:rgba(136,146,176,0.4)">RESOLVED VIA</div>
+              <div style="font-family:Consolas, monospace;font-size:13px;color:rgba(136,146,176,0.72);margin-top:2px">{{ pathText }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HOW IT WORKS ===== -->
+  <section style="max-width:1180px;margin:0 auto;padding:110px 32px">
+    <div style="font-family:Consolas, monospace;font-size:12px;letter-spacing:0.18em;color:var(--acc,#00C2CB);text-transform:uppercase;margin-bottom:20px">How it works</div>
+    <h2 style="font-family:Georgia, serif;font-weight:500;font-size:clamp(30px,3.6vw,44px);line-height:1.08;letter-spacing:-0.03em;margin:0 0 48px">Six stages, every intent.</h2>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.07);border-radius:18px;overflow:hidden">
+      <sc-for list="{{ steps }}" as="s" hint-placeholder-count="6">
+        <div style="background:#0C1220;padding:30px 28px">
+          <div style="font-family:Georgia, serif;font-size:14px;font-weight:600;color:var(--acc,#00C2CB)">{{ s.k }}</div>
+          <div style="margin-top:16px;font-family:Georgia, serif;font-size:19px;font-weight:500">{{ s.t }}</div>
+          <div style="margin-top:10px;font-size:14.5px;line-height:1.55;color:rgba(136,146,176,0.56)">{{ s.d }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- ===== ARCHITECTURE ===== -->
+  <section id="architecture" style="border-top:1px solid rgba(255,255,255,0.06);background:#0C1220">
+    <div style="max-width:1180px;margin:0 auto;padding:110px 32px">
+      <div style="text-align:center;margin-bottom:52px">
+        <div style="font-family:Consolas, monospace;font-size:12px;letter-spacing:0.18em;color:var(--acc,#00C2CB);text-transform:uppercase;margin-bottom:18px">Architecture</div>
+        <h2 style="font-family:Georgia, serif;font-weight:500;font-size:clamp(30px,3.8vw,46px);line-height:1.08;letter-spacing:-0.03em;margin:0">Five layers. One intent.</h2>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;max-width:920px;margin:0 auto">
+        <sc-for list="{{ layers }}" as="l" hint-placeholder-count="5">
+          <div style="display:grid;grid-template-columns:200px 1fr;gap:24px;align-items:center;padding:24px 28px;background:#112240;border:1px solid rgba(255,255,255,0.08);border-radius:14px">
+            <div>
+              <div style="font-family:Georgia, serif;font-size:18px;font-weight:500">{{ l.t }}</div>
+              <div style="font-family:Consolas, monospace;font-size:10.5px;letter-spacing:0.1em;color:var(--acc,#00C2CB);margin-top:4px;text-transform:uppercase">{{ l.tag }}</div>
+            </div>
+            <div style="font-family:Consolas, monospace;font-size:13px;line-height:1.7;color:rgba(136,146,176,0.62)">{{ l.items }}</div>
+          </div>
+        </sc-for>
+        <div style="text-align:center;font-family:Consolas, monospace;font-size:12px;color:rgba(136,146,176,0.4);margin-top:8px;line-height:1.7">Galaxy F34 5G (SM-E346B) · Exynos 1280 · 6GB · Device-Owner kiosk mode · CPU-only inference (no NNAPI backend)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DIFFERENTIATION ===== -->
+  <section style="max-width:1180px;margin:0 auto;padding:110px 32px">
+    <div style="font-family:Consolas, monospace;font-size:12px;letter-spacing:0.18em;color:var(--acc,#00C2CB);text-transform:uppercase;margin-bottom:20px">Differentiation</div>
+    <h2 style="font-family:Georgia, serif;font-weight:500;font-size:clamp(30px,3.6vw,44px);line-height:1.08;letter-spacing:-0.03em;margin:0 0 48px">What makes AgentOS different.</h2>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px">
+      <sc-for list="{{ diffs }}" as="d" hint-placeholder-count="6">
+        <div style="padding:28px;background:#112240;border:1px solid rgba(255,255,255,0.08);border-radius:16px">
+          <div style="width:8px;height:8px;border-radius:50%;background:var(--acc,#00C2CB);box-shadow:0 0 10px var(--accGlow,rgba(0,194,203,0.5))"></div>
+          <div style="margin-top:18px;font-family:Georgia, serif;font-size:19px;font-weight:500;letter-spacing:-0.01em">{{ d.t }}</div>
+          <div style="margin-top:10px;font-size:14.5px;line-height:1.55;color:rgba(136,146,176,0.58)">{{ d.d }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- ===== ACTIVITY LOG ===== -->
+  <section style="border-top:1px solid rgba(255,255,255,0.06);background:#0C1220">
+    <div style="max-width:920px;margin:0 auto;padding:110px 32px">
+      <div style="font-family:Consolas, monospace;font-size:12px;letter-spacing:0.18em;color:var(--acc,#00C2CB);text-transform:uppercase;margin-bottom:20px">Auditable activity log</div>
+      <h2 style="font-family:Georgia, serif;font-weight:500;font-size:clamp(30px,3.6vw,44px);line-height:1.08;letter-spacing:-0.03em;margin:0 0 14px">Nothing is hidden.</h2>
+      <p style="font-size:16px;line-height:1.6;color:rgba(136,146,176,0.6);margin:0 0 40px;max-width:60ch">Every action the OS takes is logged and inspectable — every tool call, every risk score. Tap an entry to expand what actually ran.</p>
+      <div style="display:flex;flex-direction:column">{{ logList }}</div>
+    </div>
+  </section>
+
+  <!-- ===== ROADMAP ===== -->
+  <section id="roadmap" style="max-width:1180px;margin:0 auto;padding:110px 32px">
+    <div style="font-family:Consolas, monospace;font-size:12px;letter-spacing:0.18em;color:var(--acc,#00C2CB);text-transform:uppercase;margin-bottom:20px">Roadmap</div>
+    <h2 style="font-family:Georgia, serif;font-weight:500;font-size:clamp(30px,3.6vw,44px);line-height:1.08;letter-spacing:-0.03em;margin:0 0 48px">Three phases. One platform.</h2>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px">
+      <sc-for list="{{ phases }}" as="ph" hint-placeholder-count="3">
+        <div style="padding:30px 26px;background:#112240;border:1px solid rgba(255,255,255,0.08);border-radius:18px;display:flex;flex-direction:column;height:100%">
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <span style="font-family:Consolas, monospace;font-size:11.5px;letter-spacing:0.12em;color:var(--acc,#00C2CB)">{{ ph.k }}</span>
+            <span style="font-family:Consolas, monospace;font-size:11.5px;color:rgba(136,146,176,0.42)">{{ ph.weeks }}</span>
+          </div>
+          <div style="margin-top:14px;font-family:Georgia, serif;font-size:24px;font-weight:600;letter-spacing:-0.01em">{{ ph.t }}</div>
+          <div style="margin-top:4px;font-size:13.5px;color:rgba(136,146,176,0.5)">{{ ph.hw }}</div>
+          <div style="margin-top:20px;display:flex;flex-direction:column;gap:9px;flex:1">
+            <sc-for list="{{ ph.bullets }}" as="b" hint-placeholder-count="4">
+              <div style="display:flex;gap:10px;font-size:13.5px;line-height:1.45;color:rgba(136,146,176,0.66)"><span style="color:var(--acc,#00C2CB)">→</span><span>{{ b }}</span></div>
+            </sc-for>
+          </div>
+          <div style="margin-top:20px;padding-top:16px;border-top:1px solid rgba(255,255,255,0.08);display:flex;gap:8px;font-size:13.5px;color:#E6F1FF"><span style="color:#64FFDA">✓</span><span>{{ ph.win }}</span></div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- ===== OPPORTUNITY ===== -->
+  <section style="border-top:1px solid rgba(255,255,255,0.06);background:#0C1220">
+    <div style="max-width:1180px;margin:0 auto;padding:110px 32px">
+      <div style="display:grid;grid-template-columns:0.9fr 1.1fr;gap:56px;align-items:start">
+        <div>
+          <div style="font-family:Consolas, monospace;font-size:12px;letter-spacing:0.18em;color:var(--acc,#00C2CB);text-transform:uppercase;margin-bottom:20px">Opportunity</div>
+          <h2 style="font-family:Georgia, serif;font-weight:500;font-size:clamp(32px,4vw,50px);line-height:1.04;letter-spacing:-0.03em;margin:0 0 40px">The app paradigm is breaking.</h2>
+          <div style="display:flex;flex-direction:column;gap:20px">
+            <sc-for list="{{ stats }}" as="st" hint-placeholder-count="3">
+              <div style="display:flex;align-items:baseline;gap:18px;padding-bottom:18px;border-bottom:1px solid rgba(255,255,255,0.08)">
+                <span style="font-family:Georgia, serif;font-size:40px;font-weight:600;letter-spacing:-0.02em;color:var(--acc,#00C2CB);min-width:130px">{{ st.n }}</span>
+                <span style="font-size:15px;color:rgba(136,146,176,0.6);line-height:1.45">{{ st.d }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+        <div>
+          <div style="font-family:Consolas, monospace;font-size:11px;letter-spacing:0.14em;color:rgba(136,146,176,0.4);text-transform:uppercase;margin-bottom:16px">Who else is in this space</div>
+          <div style="display:flex;flex-direction:column;gap:1px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.07);border-radius:14px;overflow:hidden">
+            <sc-for list="{{ competitors }}" as="cp" hint-placeholder-count="6">
+              <div style="display:grid;grid-template-columns:150px 1fr;gap:16px;padding:16px 22px;background:{{ cp.bg }}">
+                <span style="font-family:Georgia, serif;font-size:15px;font-weight:500;color:{{ cp.name_color }}">{{ cp.name }}</span>
+                <span style="font-size:13.5px;color:{{ cp.desc_color }};line-height:1.4">{{ cp.desc }}</span>
+              </div>
+            </sc-for>
+          </div>
+          <div style="margin-top:20px;padding:20px 24px;border:1px solid var(--accLine,rgba(0,194,203,0.3));border-radius:14px;background:var(--accSoft,rgba(0,194,203,0.06));font-size:15px;line-height:1.5;color:#E6F1FF"><strong style="color:var(--acc,#00C2CB)">Lesson:</strong> hardware bets fail. The winning move is the orchestration layer — not the device.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CLOSING ===== -->
+  <section style="position:relative;text-align:center;padding:150px 32px 130px;border-top:1px solid rgba(255,255,255,0.06);background:radial-gradient(100% 90% at 50% 40%,#112240 0%,#0A0E1A 60%)">
+    <h2 style="font-family:Georgia, serif;font-weight:500;font-size:clamp(36px,5.4vw,72px);line-height:1.05;letter-spacing:-0.035em;margin:0 auto;max-width:16ch">The phone of the next decade doesn't have apps. It has <span style="color:var(--acc,#00C2CB)">intent</span>.</h2>
+    <div style="margin-top:44px;font-family:Consolas, monospace;font-size:12.5px;letter-spacing:0.08em;color:rgba(136,146,176,0.45)">AGENTOS · REAL HARDWARE, F34 5G · 2026</div>
+  </section>
+
+  <footer style="border-top:1px solid rgba(255,255,255,0.06);padding:30px 32px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;max-width:1180px;margin:0 auto;font-family:Consolas, monospace;font-size:11.5px;color:rgba(136,146,176,0.38)">
+    <span>Document version v0.3 · Updated September 2026</span>
+    <span>Living document — updated as real hardware verification lands</span>
+  </footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;100%&quot;},&quot;accent&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#00C2CB&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Theme&quot;},&quot;startScenario&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;ride&quot;,&quot;options&quot;:[&quot;ride&quot;,&quot;call&quot;,&quot;remind&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Demo&quot;},&quot;ambientMotion&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Theme&quot;}}">
+const ACC = 'var(--acc,#00C2CB)';
+const C = {
+  screen:'#0A0E1A', line:'rgba(255,255,255,0.09)', line2:'rgba(255,255,255,0.16)',
+  txt:'#E6F1FF', t2:'rgba(136,146,176,0.62)', t3:'rgba(136,146,176,0.4)',
+  acc: ACC, green:'#64FFDA', red:'#FF6B6B'
+};
+const SCENARIOS = {
+  ride: {
+    chip:'Book a ride to the airport', transcript:'Book a ride to the airport',
+    domain:'Mobility', path:'LLM path', latency:'1.42s',
+    nodes:[
+      {t:'resolve_location', s:'home · current GPS'},
+      {t:'resolve_location', s:'airport · BLR T2'},
+      {t:'get_quotes', s:'rides connector · 3 options'},
+      {t:'select_option', s:'cheapest · \u20B9640'},
+      {t:'confirm_payment', s:'safety gate · biometric', safety:true},
+      {t:'book_ride', s:'dispatch driver'}
+    ],
+    safety:{title:'Confirm payment', detail:'Booking this ride will charge \u20B9640 to UPI · HDFC \u2022\u20224821.', risk:'Medium', reason:'Irreversible · payment · external service'},
+    result:{type:'map', title:'Ride booked', line1:'Driver arriving in 4 min', line2:'Toyota Etios · KA05 MJ 2841', foot:'Home \u2192 BLR Terminal 2 · 38 min · \u20B9640'}
+  },
+  call: {
+    chip:'Call Priya', transcript:'Call Priya',
+    domain:'Communication', path:'Fast path · rule classifier', latency:'38ms',
+    nodes:[
+      {t:'resolve_contact', s:'Priya Menon · mobile'},
+      {t:'place_call', s:'safety gate · biometric', safety:true}
+    ],
+    safety:{title:'Place call', detail:'Call Priya Menon on mobile, +91 98\u2022\u2022\u2022 \u2022\u2022210.', risk:'Low', reason:'Reversible · hang up anytime'},
+    result:{type:'call', title:'Calling Priya', line1:'mobile · +91 98\u2022\u2022\u2022 \u2022\u2022210', line2:'Connected · 00:03', foot:'Resolved in 38ms · no LLM · no network'}
+  },
+  remind: {
+    chip:'Remind me to take meds at 9pm', transcript:'Remind me to take meds at 9pm',
+    domain:'Alarm', path:'LLM path', latency:'1.12s',
+    nodes:[
+      {t:'parse_time', s:'today · 21:00'},
+      {t:'create_reminder', s:'\u201Ctake meds\u201D'}
+    ],
+    safety:null,
+    result:{type:'confirm', title:'Reminder set', line1:'Take meds', line2:'Today · 9:00 PM', foot:'No approval needed · low blast radius'}
+  }
+};
+const ORDER = ['ride','call','remind'];
+const PIPE = ['Capture','Classify','Task graph','Safety','Execute','Synthesize'];
+const PHASE_META = {
+  idle:    {label:'Idle', desc:'Tap an intent above. The screen stays a single input surface — no home screen, no app grid.', pipe:-1},
+  listening:{label:'Listening', desc:'Whisper Tiny transcribes your speech on-device in real time, under 200ms.', pipe:0},
+  thinking:{label:'Planning', desc:'Intent is classified, routed to capabilities, and compiled into a task graph of tool calls.', pipe:2},
+  safety:  {label:'Safety gate', desc:'A risky action is scored on reversibility and blast radius. High risk requires your biometric approval.', pipe:3},
+  result:  {label:'Done', desc:'Sub-agents executed the plan. The result is rendered as a typed card — and logged, auditable.', pipe:5}
+};
+
+class Component extends DCLogic {
+  state = { phase:'idle', scenario:'ride', tl:0, nodeIndex:-1, authed:false, pending:-1, heroText:'', openLog:-1 };
+  _t = [];
+  heroPhrases = ['Book a ride to the airport.','Call Priya.','Remind me to take meds at 9pm.','What does my day look like?','Text Arjun I\u2019m running late.'];
+
+  componentDidMount(){
+    this.setVars();
+    if (this.props.startScenario && SCENARIOS[this.props.startScenario]) this.setState({scenario:this.props.startScenario});
+    if (this.props.ambientMotion === false) { this.setState({heroText:this.heroPhrases[0]}); }
+    else this.startHero();
+  }
+  componentDidUpdate(){ this.setVars(); }
+  componentWillUnmount(){ this.clearT(); clearTimeout(this._h); }
+
+  setVars(){
+    const a = this.props.accent || '#00C2CB';
+    const r = document.documentElement.style;
+    r.setProperty('--acc', a);
+    r.setProperty('--accGlow', a+'55');
+    r.setProperty('--accSoft', a+'1E');
+    r.setProperty('--accLine', a+'5A');
+  }
+  clearT(){ this._t.forEach(clearTimeout); this._t = []; }
+
+  startHero(){
+    let p=0, i=0, dir=1;
+    const tick=()=>{
+      const full=this.heroPhrases[p];
+      i+=dir;
+      this.setState({heroText:full.slice(0,Math.max(0,i))});
+      let delay = dir>0 ? 52+Math.random()*45 : 26;
+      if (dir>0 && i>=full.length){ dir=-1; delay=1700; }
+      else if (dir<0 && i<=0){ dir=1; p=(p+1)%this.heroPhrases.length; delay=360; }
+      this._h=setTimeout(tick, delay);
+    };
+    tick();
+  }
+
+  run(key){
+    this.clearT();
+    this.setState({scenario:key, phase:'listening', tl:0, nodeIndex:-1, authed:false, pending:-1});
+    const sc=SCENARIOS[key];
+    let i=0;
+    const type=()=>{
+      i++; this.setState({tl:i});
+      if (i<sc.transcript.length) this._t.push(setTimeout(type, 40));
+      else this._t.push(setTimeout(()=>{ this.setState({phase:'thinking'}); this.reveal(); }, 480));
+    };
+    this._t.push(setTimeout(type, 320));
+  }
+  reveal(){
+    const sc=SCENARIOS[this.state.scenario];
+    const next=this.state.nodeIndex+1;
+    if (next>=sc.nodes.length){ this._t.push(setTimeout(()=>this.setState({phase:'result'}), 560)); return; }
+    const node=sc.nodes[next];
+    if (node.safety && !this.state.authed){ this.setState({phase:'safety', pending:next}); return; }
+    this.setState({nodeIndex:next});
+    this._t.push(setTimeout(()=>this.reveal(), 580));
+  }
+  authenticate(){
+    const p=this.state.pending;
+    this.setState({authed:true, phase:'thinking', nodeIndex:p});
+    this._t.push(setTimeout(()=>this.reveal(), 640));
+  }
+  goIdle(){ this.clearT(); this.setState({phase:'idle', tl:0, nodeIndex:-1, authed:false, pending:-1}); }
+
+  // ---------- rendered elements ----------
+  pipelineEl(){
+    const h=React.createElement;
+    const active = PHASE_META[this.state.phase].pipe;
+    const rows = PIPE.map((label,i)=>{
+      const done = active>i, isActive = active===i;
+      const col = done ? C.acc : isActive ? C.acc : C.t3;
+      return h('div',{key:i,style:{display:'flex',alignItems:'center',gap:14,padding:'9px 0',position:'relative'}},
+        h('div',{style:{width:11,height:11,borderRadius:'50%',flexShrink:0,
+          background: (done||isActive)? C.acc : 'transparent',
+          border: (done||isActive)? 'none' : '1.5px solid '+C.t3,
+          boxShadow: isActive? '0 0 12px var(--accGlow,rgba(0,194,203,0.6))':'none'}}),
+        h('span',{style:{fontFamily:"Consolas, monospace",fontSize:12.5,letterSpacing:'0.02em',
+          color: isActive? C.txt : done? C.t2 : C.t3, fontWeight:isActive?500:400}}, label)
+      );
+    });
+    return h('div',{style:{position:'relative'}},
+      h('div',{style:{position:'absolute',left:5,top:16,bottom:16,width:1,background:C.line}}),
+      h('div',{style:{fontFamily:"Consolas, monospace",fontSize:11,letterSpacing:'0.16em',color:C.t3,textTransform:'uppercase',marginBottom:10}},'Pipeline'),
+      ...rows
+    );
+  }
+
+  statusBar(){
+    const h=React.createElement;
+    return h('div',{style:{display:'flex',alignItems:'center',justifyContent:'space-between',padding:'0 4px',marginBottom:6}},
+      h('span',{style:{fontFamily:"Consolas, monospace",fontSize:12,color:C.t2}},'20:14'),
+      h('div',{style:{display:'flex',alignItems:'center',gap:6}},
+        h('span',{style:{width:6,height:6,borderRadius:'50%',background:C.acc}}),
+        h('span',{style:{fontFamily:"Georgia, serif",fontSize:12,fontWeight:600,letterSpacing:'-0.01em',color:C.t2}},'AgentOS')),
+      h('div',{style:{display:'flex',alignItems:'center',gap:4}},
+        h('span',{style:{fontFamily:"Consolas, monospace",fontSize:11,color:C.t3}},'offline'),
+        h('span',{style:{width:22,height:11,border:'1px solid '+C.line2,borderRadius:3,padding:1,display:'inline-flex'}},
+          h('span',{style:{width:'70%',background:C.t2,borderRadius:1}})) )
+    );
+  }
+
+  glyph(state){
+    const h=React.createElement;
+    if (state==='done') return h('span',{style:{width:18,height:18,borderRadius:'50%',background:C.acc,display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0}},
+      h('svg',{width:10,height:10,viewBox:'0 0 10 10'},h('polyline',{points:'1.5,5.5 4,8 8.5,2.5',fill:'none',stroke:'#0A0E1A',strokeWidth:1.6,strokeLinecap:'round',strokeLinejoin:'round'})));
+    if (state==='active') return h('span',{style:{width:18,height:18,borderRadius:'50%',border:'2px solid '+C.line2,borderTopColor:C.acc,animation:'spin 0.7s linear infinite',flexShrink:0,boxSizing:'border-box'}});
+    return h('span',{style:{width:18,height:18,borderRadius:'50%',border:'1.5px solid '+C.line2,flexShrink:0,boxSizing:'border-box'}});
+  }
+
+  contentEl(){
+    const h=React.createElement;
+    const st=this.state, sc=SCENARIOS[st.scenario];
+    const wrap=(kids)=>h('div',{key:st.phase,style:{flex:1,display:'flex',flexDirection:'column',animation:'floatUp 0.35s ease both'}},...kids);
+
+    if (st.phase==='idle'){
+      const amb = this.props.ambientMotion !== false;
+      return wrap([
+        h('div',{style:{flex:1}}),
+        h('div',{style:{fontFamily:"Consolas, monospace",fontSize:11,letterSpacing:'0.16em',color:C.t3,marginBottom:14}},'GOOD EVENING'),
+        h('div',{style:{fontFamily:"Georgia, serif",fontSize:29,fontWeight:500,lineHeight:1.12,letterSpacing:'-0.02em',color:C.txt}},'What would you like to do?'),
+        h('div',{style:{flex:1}}),
+        h('div',{style:{display:'flex',flexDirection:'column',gap:8,marginBottom:16}},
+          ...ORDER.map(k=>h('button',{key:k,onClick:()=>this.run(k),style:{cursor:'pointer',textAlign:'left',width:'100%',fontFamily:"Calibri, system-ui, sans-serif",fontSize:14,color:C.t2,background:'rgba(255,255,255,0.03)',border:'1px solid '+C.line,borderRadius:12,padding:'12px 15px'}},
+            h('span',{style:{color:C.acc,marginRight:9}},'\u203A'), SCENARIOS[k].chip))),
+        h('div',{style:{display:'flex',alignItems:'center',gap:12,padding:'13px 14px 13px 18px',background:'rgba(255,255,255,0.04)',border:'1px solid '+C.line2,borderRadius:16}},
+          h('span',{style:{flex:1,fontSize:15,color:C.t3}},'Say or type an intent\u2026'),
+          h('button',{onClick:()=>this.run(st.scenario),style:{cursor:'pointer',border:'none',width:44,height:44,borderRadius:'50%',background:C.acc,display:'flex',alignItems:'center',justifyContent:'center',animation:amb?'glowP 2.6s ease-in-out infinite':'none'}},
+            h('span',{style:{width:11,height:17,borderRadius:6,background:'#0A0E1A'}})) )
+      ]);
+    }
+
+    if (st.phase==='listening'){
+      const bars=Array.from({length:34},(_,i)=>h('span',{key:i,style:{width:3,height:52,borderRadius:2,background:C.acc,transformOrigin:'center',animation:`wv ${0.7+ (i%5)*0.12}s ease-in-out ${i*0.045}s infinite`}}));
+      const shown=sc.transcript.slice(0,st.tl);
+      return wrap([
+        h('div',{style:{flex:1}}),
+        h('div',{style:{display:'flex',alignItems:'center',gap:8,marginBottom:34}},
+          h('span',{style:{width:8,height:8,borderRadius:'50%',background:C.acc,animation:'pulseDot 1.1s ease-in-out infinite'}}),
+          h('span',{style:{fontFamily:"Consolas, monospace",fontSize:12,letterSpacing:'0.14em',color:C.acc}},'LISTENING')),
+        h('div',{style:{display:'flex',alignItems:'center',justifyContent:'center',gap:3,height:64,marginBottom:34}},...bars),
+        h('div',{style:{fontFamily:"Georgia, serif",fontSize:24,fontWeight:500,lineHeight:1.25,letterSpacing:'-0.015em',color:C.txt,minHeight:60}},
+          shown, h('span',{style:{display:'inline-block',width:2,height:24,background:C.acc,verticalAlign:'-4px',marginLeft:2,animation:'caret 1s step-end infinite'}})),
+        h('div',{style:{flex:1}}),
+        h('div',{style:{fontFamily:"Consolas, monospace",fontSize:11.5,color:C.t3}},'On-device · Whisper Tiny · <200ms')
+      ]);
+    }
+
+    if (st.phase==='thinking' || st.phase==='safety'){
+      const done = st.phase==='result';
+      const nodes = sc.nodes.map((n,i)=>{
+        const visible = i<=st.nodeIndex || (st.phase==='safety' && i===st.pending);
+        const state = i<st.nodeIndex ? 'done' : (i===st.nodeIndex ? 'active' : (st.phase==='safety'&&i===st.pending?'active':'pending'));
+        if (!visible) return null;
+        const gating = st.phase==='safety' && i===st.pending;
+        return h('div',{key:i,style:{display:'flex',alignItems:'flex-start',gap:12,opacity:1,animation:'floatUp 0.3s ease both'}},
+          h('div',{style:{display:'flex',flexDirection:'column',alignItems:'center',alignSelf:'stretch'}},
+            this.glyph(gating?'active':state),
+            i<sc.nodes.length-1 ? h('span',{style:{width:1.5,flex:1,minHeight:14,marginTop:3,background: i<st.nodeIndex? C.acc : C.line}}) : null),
+          h('div',{style:{paddingBottom:12}},
+            h('div',{style:{fontFamily:"Consolas, monospace",fontSize:13,color: n.safety? C.acc : C.txt}}, n.t),
+            h('div',{style:{fontFamily:"Consolas, monospace",fontSize:11,color:C.t3,marginTop:2}}, n.s)));
+      });
+      return wrap([
+        h('div',{style:{display:'inline-flex',alignSelf:'flex-start',gap:8,alignItems:'center',padding:'8px 13px',background:'rgba(255,255,255,0.04)',border:'1px solid '+C.line,borderRadius:10,marginBottom:16}},
+          h('span',{style:{color:C.acc,fontSize:12}},'\u201C'),
+          h('span',{style:{fontSize:13.5,color:C.t2}}, sc.transcript)),
+        h('div',{style:{display:'flex',gap:8,marginBottom:22,flexWrap:'wrap'}},
+          h('span',{style:{fontFamily:"Consolas, monospace",fontSize:11,padding:'4px 9px',borderRadius:6,background:'var(--accSoft,rgba(0,194,203,0.12))',color:C.acc}}, sc.domain),
+          h('span',{style:{fontFamily:"Consolas, monospace",fontSize:11,padding:'4px 9px',borderRadius:6,border:'1px solid '+C.line,color:C.t2}}, sc.path)),
+        h('div',{style:{fontFamily:"Consolas, monospace",fontSize:10.5,letterSpacing:'0.14em',color:C.t3,marginBottom:14}},'TASK GRAPH'),
+        h('div',{style:{display:'flex',flexDirection:'column'}}, ...nodes),
+        h('div',{style:{flex:1}})
+      ]);
+    }
+
+    if (st.phase==='result'){
+      const r=sc.result;
+      let card;
+      if (r.type==='map'){
+        card=h('div',{style:{marginTop:4}},
+          h('div',{style:{position:'relative',height:120,borderRadius:14,overflow:'hidden',border:'1px solid '+C.line,background:'repeating-linear-gradient(0deg,#16305A 0 22px,#0A0E1A 22px 44px),repeating-linear-gradient(90deg,#16305A 0 22px,#0A0E1A 22px 44px)'}},
+            h('svg',{width:'100%',height:'100%',viewBox:'0 0 300 120',style:{position:'absolute',inset:0}},
+              h('path',{d:'M40 92 C 110 92, 150 40, 250 30',fill:'none',stroke:C.acc,strokeWidth:2.5,strokeDasharray:'5 6',strokeLinecap:'round'})),
+            h('span',{style:{position:'absolute',left:34,top:86,width:12,height:12,borderRadius:'50%',background:C.green,border:'2px solid #0A0E1A'}}),
+            h('span',{style:{position:'absolute',left:244,top:22,width:14,height:14,borderRadius:'50% 50% 50% 0',transform:'rotate(45deg)',background:C.acc,border:'2px solid #0A0E1A'}})));
+      } else if (r.type==='call'){
+        card=h('div',{style:{display:'flex',alignItems:'center',gap:14,marginTop:6}},
+          h('div',{style:{width:56,height:56,borderRadius:'50%',background:'var(--accSoft,rgba(0,194,203,0.14))',border:'1px solid '+C.line2,display:'flex',alignItems:'center',justifyContent:'center',fontFamily:"Georgia, serif",fontSize:22,fontWeight:600,color:C.acc}},'P'),
+          h('div',{},
+            h('div',{style:{display:'flex',gap:5,marginBottom:4}},...Array.from({length:3},(_,i)=>h('span',{key:i,style:{width:6,height:6,borderRadius:'50%',background:C.green,animation:`pulseDot 1s ease-in-out ${i*0.2}s infinite`}}))),
+            h('div',{style:{fontSize:13,color:C.t2}},'secure · offline')));
+      } else {
+        card=h('div',{style:{marginTop:6,display:'flex',alignItems:'center',gap:12}},
+          h('span',{style:{width:34,height:34,borderRadius:'50%',background:C.green,display:'flex',alignItems:'center',justifyContent:'center'}},
+            h('svg',{width:16,height:16,viewBox:'0 0 16 16'},h('polyline',{points:'3,8.5 6.5,12 13,4',fill:'none',stroke:'#0A0E1A',strokeWidth:2,strokeLinecap:'round',strokeLinejoin:'round'}))));
+      }
+      return wrap([
+        h('div',{style:{display:'flex',alignItems:'center',gap:8,marginBottom:20}},
+          h('span',{style:{width:7,height:7,borderRadius:'50%',background:C.green}}),
+          h('span',{style:{fontFamily:"Consolas, monospace",fontSize:12,letterSpacing:'0.14em',color:C.green}},'DONE')),
+        h('div',{style:{fontFamily:"Georgia, serif",fontSize:26,fontWeight:600,letterSpacing:'-0.02em',color:C.txt}}, r.title),
+        card,
+        h('div',{style:{marginTop:16,paddingLeft:2}},
+          h('div',{style:{fontSize:15.5,color:C.txt,fontWeight:500}}, r.line1),
+          h('div',{style:{fontSize:14,color:C.t2,marginTop:3}}, r.line2)),
+        h('div',{style:{flex:1}}),
+        h('div',{style:{fontFamily:"Consolas, monospace",fontSize:11,color:C.t3,paddingTop:14,borderTop:'1px solid '+C.line,marginBottom:14}}, r.foot),
+        h('div',{style:{display:'flex',gap:10}},
+          h('button',{onClick:()=>this.goIdle(),style:{cursor:'pointer',flex:1,fontFamily:"Calibri, system-ui, sans-serif",fontSize:14,color:'#0A0E1A',fontWeight:600,background:C.acc,border:'none',borderRadius:12,padding:'12px'}},'New intent'),
+          h('button',{onClick:()=>this.run(st.scenario),style:{cursor:'pointer',fontFamily:"Calibri, system-ui, sans-serif",fontSize:14,color:C.t2,background:'transparent',border:'1px solid '+C.line2,borderRadius:12,padding:'12px 18px'}},'Replay'))
+      ]);
+    }
+    return null;
+  }
+
+  safetyOverlay(){
+    if (this.state.phase!=='safety') return null;
+    const h=React.createElement;
+    const sf=SCENARIOS[this.state.scenario].safety;
+    const riskCol = sf.risk==='Medium'? '#FFB347' : (sf.risk==='High'? C.red : C.green);
+    return h('div',{style:{position:'absolute',inset:0,background:'rgba(8,9,11,0.82)',backdropFilter:'blur(4px)',borderRadius:'inherit',display:'flex',flexDirection:'column',justifyContent:'flex-end',padding:22,animation:'floatUp 0.28s ease both'}},
+      h('div',{style:{background:C.screen,border:'1px solid '+C.line2,borderRadius:20,padding:22}},
+        h('div',{style:{display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:16}},
+          h('span',{style:{fontFamily:"Consolas, monospace",fontSize:11,letterSpacing:'0.14em',color:C.acc}},'SAFETY GATE'),
+          h('span',{style:{fontFamily:"Consolas, monospace",fontSize:11,padding:'3px 9px',borderRadius:100,border:'1px solid '+riskCol,color:riskCol}}, sf.risk+' risk')),
+        h('div',{style:{fontFamily:"Georgia, serif",fontSize:21,fontWeight:600,color:C.txt}}, sf.title),
+        h('div',{style:{fontSize:14,lineHeight:1.5,color:C.t2,marginTop:8}}, sf.detail),
+        h('div',{style:{fontFamily:"Consolas, monospace",fontSize:11,color:C.t3,marginTop:12,paddingTop:12,borderTop:'1px solid '+C.line}}, sf.reason),
+        h('div',{style:{display:'flex',flexDirection:'column',alignItems:'center',marginTop:20}},
+          h('button',{onClick:()=>this.authenticate(),style:{cursor:'pointer',position:'relative',width:66,height:66,borderRadius:'50%',border:'2px solid '+C.acc,background:'var(--accSoft,rgba(0,194,203,0.12))',display:'flex',alignItems:'center',justifyContent:'center'}},
+            h('span',{style:{position:'absolute',inset:-2,borderRadius:'50%',border:'2px solid '+C.acc,animation:'ringOut 1.8s ease-out infinite'}}),
+            h('span',{style:{width:22,height:26,borderRadius:'12px 12px 11px 11px',border:'2px solid '+C.acc,borderBottom:'none'}})),
+          h('div',{style:{fontSize:13,color:C.t2,marginTop:12}},'Tap to approve with biometrics')),
+        h('button',{onClick:()=>this.goIdle(),style:{cursor:'pointer',width:'100%',marginTop:14,fontFamily:"Calibri, system-ui, sans-serif",fontSize:13.5,color:C.t3,background:'transparent',border:'none',padding:6}},'Deny')));
+  }
+
+  screenEl(){
+    const h=React.createElement;
+    return h('div',{style:{position:'relative',width:378,height:786,borderRadius:46,background:C.screen,border:'1px solid '+C.line2,boxShadow:'0 50px 120px -40px rgba(0,0,0,0.9), inset 0 1px 0 rgba(255,255,255,0.05)',padding:'22px 22px 26px',display:'flex',flexDirection:'column',overflow:'hidden'}},
+      this.statusBar(),
+      this.contentEl(),
+      this.safetyOverlay());
+  }
+
+  logEl(){
+    const h=React.createElement;
+    const entries=[
+      {time:'20:14', intent:'Book a ride to the airport', domain:'Mobility', result:'Ride booked · \u20B9640', ok:true, calls:['resolve_location(home)','resolve_location(airport)','get_quotes(rides) → 3','select_option(cheapest)','confirm_payment ✓ biometric','book_ride → KA05 MJ 2841']},
+      {time:'19:02', intent:'Call Priya', domain:'Communication · fast path', result:'Call placed · 38ms', ok:true, calls:['resolve_contact(Priya) → mobile','place_call ✓ biometric']},
+      {time:'18:30', intent:'Remind me to take meds at 9pm', domain:'Alarm', result:'Reminder set', ok:true, calls:['parse_time → 21:00','create_reminder(\u201Ctake meds\u201D)']},
+      {time:'17:45', intent:'How stressed am I right now?', domain:'Health', result:'Refused — no capability', ok:false, calls:['lookup(stress_indicator) → empty','route → clear refusal','No reliable sensor signal exists on-device. Never a hallucinated answer.']}
+    ];
+    return h('div',{style:{display:'flex',flexDirection:'column'}},
+      ...entries.map((e,i)=>{
+        const open=this.state.openLog===i;
+        return h('div',{key:i,style:{borderBottom:'1px solid '+C.line}},
+          h('button',{onClick:()=>this.setState({openLog:open?-1:i}),style:{cursor:'pointer',width:'100%',textAlign:'left',background:'transparent',border:'none',padding:'20px 4px',display:'flex',alignItems:'center',gap:18,color:C.txt}},
+            h('span',{style:{fontFamily:"Consolas, monospace",fontSize:12.5,color:C.t3,width:44,flexShrink:0}}, e.time),
+            h('div',{style:{flex:1,minWidth:0}},
+              h('div',{style:{fontFamily:"Georgia, serif",fontSize:16.5,fontWeight:500,letterSpacing:'-0.01em'}}, e.intent),
+              h('div',{style:{fontFamily:"Consolas, monospace",fontSize:11.5,color:C.t3,marginTop:3}}, e.domain)),
+            h('span',{style:{fontFamily:"Consolas, monospace",fontSize:12.5,color: e.ok? C.green : C.red,whiteSpace:'nowrap',flexShrink:0}}, e.result),
+            h('span',{style:{color:C.t3,fontSize:13,transform:open?'rotate(90deg)':'none',transition:'transform .2s',flexShrink:0}},'\u203A')),
+          open ? h('div',{style:{padding:'0 4px 22px 66px',animation:'floatUp 0.25s ease both'}},
+            h('div',{style:{fontFamily:"Consolas, monospace",fontSize:10.5,letterSpacing:'0.14em',color:C.t3,marginBottom:10}},'TOOL CALLS'),
+            ...e.calls.map((c,j)=>h('div',{key:j,style:{display:'flex',gap:10,fontFamily:"Consolas, monospace",fontSize:12.5,color:C.t2,padding:'4px 0',lineHeight:1.5}},
+              h('span',{style:{color: e.ok? C.acc : C.red}}, e.ok?'→':'✕'), h('span',null,c)))) : null);
+      }));
+  }
+
+  renderVals(){
+    const meta=PHASE_META[this.state.phase];
+    const sc=SCENARIOS[this.state.scenario];
+    const showData = this.state.phase!=='idle';
+    const compBg='rgba(255,255,255,0.02)';
+    return {
+      heroText: this.state.heroText,
+      chips: ORDER.map(k=>({ chip:SCENARIOS[k].chip, onClick:()=>this.run(k) })),
+      pipeline: this.pipelineEl(),
+      screen: this.screenEl(),
+      logList: this.logEl(),
+      phaseLabel: meta.label,
+      phaseDesc: meta.desc,
+      latencyText: showData ? sc.latency : '—',
+      pathText: showData ? sc.path : 'awaiting intent',
+      problems:[
+        {k:'01',t:'App overload',d:'Users juggle dozens of siloed apps. Context switching is constant, friction is everywhere.'},
+        {k:'02',t:'Intent lost in UI',d:'You know what you want to do. The phone makes you figure out how — tap, search, navigate.'},
+        {k:'03',t:'No intelligence',d:'The phone has all your data but can\u2019t connect the dots. Calendar, maps, contacts — all isolated.'},
+        {k:'04',t:'Privacy tradeoffs',d:'Cloud AI assistants ship your data to remote servers. No control, no transparency.'}
+      ],
+      vision:[
+        {n:'01',t:'You speak your intent',d:'Natural language in. No menus, no searching, no tapping through screens.'},
+        {n:'02',t:'AI understands and plans',d:'On-device models parse intent, build a task graph, and select the right tools.'},
+        {n:'03',t:'Agents act on your behalf',d:'Sub-agents invoke APIs, native capabilities, and services to execute the plan.'}
+      ],
+      steps:[
+        {k:'01',t:'Capture intent',d:'Voice or text input. Whisper Tiny transcribes speech on-device in real time, under 200ms.'},
+        {k:'02',t:'Classify + route',d:'Rule classifier and domain sniffer run concurrently. 65% of intents resolve instantly, no LLM.'},
+        {k:'03',t:'Build task graph',d:'Intent becomes a DAG of tool calls. Parallel branches execute simultaneously.'},
+        {k:'04',t:'Evaluate safety',d:'Every action scored: reversibility, blast radius, auth scope. High risk requires biometrics.'},
+        {k:'05',t:'Execute agents',d:'Sub-agents call native APIs and MCP connectors — calendar, calls, rides, food, payments.'},
+        {k:'06',t:'Synthesize result',d:'Results render as typed cards: map, list, confirmation — or spoken via Piper TTS.'}
+      ],
+      layers:[
+        {t:'UI Surface',tag:'Layer 5',items:'Intent bar · Output renderer · Suggestions summary (SUGGEST-tier cards) · Confirm sheets'},
+        {t:'Orchestration Engine',tag:'Layer 4',items:'Intent parser · Agent router · Safety evaluator (SILENT→NOTIFY→CONFIRM→BLOCK, plus SUGGEST) · Tool registry · Scheduler · Context DB'},
+        {t:'On-Device AI Runtime',tag:'Layer 3',items:'Qwen2-VL-2B (classifier fallback + prescription reading) · Whisper · Piper TTS · MiniLM embeddings · PaddleOCR + Tesseract OCR'},
+        {t:'Native Capabilities',tag:'Layer 2',items:'Telephony (default-Dialer role) · SMS (default-SMS role) · Calendar · Sensors · Camera/OCR · Connectivity · OSM offline maps'},
+        {t:'Hardware',tag:'Layer 1',items:'2\u00D7 Cortex-A78 · 6\u00D7 Cortex-A55 · 6GB LPDDR4X — CPU-only inference, confirmed no working NNAPI backend on this SoC'}
+      ],
+      diffs:[
+        {t:'Fully offline',d:'Every AI model runs on-device — confirmed CPU-only on the real F34 hardware. No cloud subscription, no network required. Your data never leaves the phone.'},
+        {t:'Privacy by design',d:'On-device inference, real Android system roles held directly (default-Dialer, default-SMS-app) instead of routed through a third-party cloud service. Every risky action gated by a real confirm sheet.'},
+        {t:'Sub-second common tasks',d:'The rule classifier resolves most intents instantly — no LLM involved. Common tasks feel instantaneous.'},
+        {t:'Real tool registry',d:'108 tools, MCP-compatible ToolSpec/ToolExecutor split, real-hardware-verified — not a mock or a demo subset.'},
+        {t:'Proposes, never assumes',d:'The SUGGEST tier (day-ahead reminders, medicine schedules from a photographed prescription, frequent-destination routing) proposes real actions from real on-device signals — nothing executes without a tap.'},
+        {t:'No app paradigm',d:'Replace 80+ apps with one intent layer. You express what you want; the OS figures out how.'}
+      ],
+      phases:[
+        {k:'SHIPPED',weeks:'real hardware',t:'Device bring-up',hw:'Galaxy F34 5G (SM-E346B)',bullets:['Device-Owner kiosk mode — launcher takeover','Qwen2-VL-2B, GBNF-constrained','Rule classifier + LLM fallback','108 tools · 13 domains, real-hardware-verified','Default-Dialer + default-SMS-app system roles'],win:'\u201CCall Priya\u201D in <500ms, offline, on the real device'},
+        {k:'SHIPPED',weeks:'same device',t:'Proactive layer',hw:'Same Galaxy F34 5G — no new hardware',bullets:['SUGGEST tier — proposes, never auto-executes','Medicine schedule from a photographed prescription','Frequent-destination routing — real visit clustering','Nominatim/OSRM/TomTom — free, no Maps billing','Tesseract OCR, tessdata_best + Sauvola thresholding'],win:'Real recurring alarm created from a real prescription photo'},
+        {k:'OPEN',weeks:'real, not speculative',t:'Known gaps',hw:'Blocked on hardware or a 2nd device, not roadmap',bullets:['merge_calls — needs 2 genuinely simultaneous calls','Vitals/sleep read — blocked by an OS bug on this device','A real UI/voice surface to reverse an auto-mute','TomTom traffic key — user hasn’t registered one yet'],win:'Every gap here is documented with its real, verified cause'}
+      ],
+      stats:[
+        {n:'3.8B',d:'smartphones globally'},
+        {n:'$330B',d:'mobile app market, 2025'},
+        {n:'71%',d:'of users want AI to reduce app switching'}
+      ],
+      competitors:[
+        {name:'Rabbit R1',desc:'Failed — financial distress, 2025',bg:compBg,name_color:C.t2,desc_color:C.t3},
+        {name:'Humane AI Pin',desc:'Shut down — sold to HP for $116M',bg:compBg,name_color:C.t2,desc_color:C.t3},
+        {name:'Apple Intelligence',desc:'App-layer only — not OS-level',bg:compBg,name_color:C.t2,desc_color:C.t3},
+        {name:'Samsung Galaxy AI',desc:'Coordinator layer — still app-centric',bg:compBg,name_color:C.t2,desc_color:C.t3},
+        {name:'OpenAI phone',desc:'Rumoured — appless AI-first device',bg:compBg,name_color:C.t2,desc_color:C.t3},
+        {name:'AgentOS',desc:'On-device, offline, open architecture',bg:'var(--accSoft,rgba(0,194,203,0.1))',name_color:C.acc,desc_color:C.txt}
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#05070E;font-family:Calibri,'Segoe UI',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  ::selection{background:rgba(0,194,203,0.3);color:#fff}
+  button{font-family:inherit}
+  @keyframes sheetUp{from{transform:translateY(102%)}to{transform:translateY(0)}}
+  @keyframes dimIn{from{opacity:0}to{opacity:1}}
+  @keyframes fpGlow{0%,100%{opacity:0.55}50%{opacity:1}}
+  .opt{transition:transform .12s ease,border-color .15s ease,background .15s ease;cursor:pointer}
+  .opt:active{transform:scale(0.982)}
+  .opt:hover{border-color:rgba(0,194,203,0.45);background:rgba(0,194,203,0.06)}
+  .btn{transition:transform .12s ease,filter .15s ease,background .15s ease}
+  .btn:active{transform:scale(0.97)}
+  .lnk{transition:color .15s ease}
+  .lnk:hover{color:#E6F1FF}
+</style>
+</helmet>
+
+<div style="display:flex;flex-wrap:wrap;gap:64px;padding:56px;align-items:flex-start;background:#05070E">
+
+  <!-- ================= SHEET 1 ================= -->
+  <div id="s1" style="display:flex;flex-direction:column;gap:18px">
+    <div style="display:flex;align-items:center;gap:10px">
+      <span style="font-family:Consolas,monospace;font-size:12px;letter-spacing:0.14em;color:#0A0E1A;background:#00C2CB;padding:4px 10px;border-radius:6px;font-weight:700">SHEET 1</span>
+      <span style="font-family:Consolas,monospace;font-size:12px;letter-spacing:0.1em;color:#8892B0;text-transform:uppercase">Clarifying question</span>
+    </div>
+
+    <div style="position:relative;width:390px;height:844px;background:#0A0E1A;border-radius:44px;overflow:hidden;box-shadow:0 40px 120px -30px rgba(0,0,0,0.9),0 0 0 1px rgba(255,255,255,0.05)">
+
+      <!-- backdrop (main screen, dimmed) -->
+      <div style="position:absolute;inset:0;display:flex;flex-direction:column">
+        <div style="position:absolute;top:-120px;left:50%;transform:translateX(-50%);width:420px;height:260px;background:radial-gradient(50% 50% at 50% 50%,rgba(0,194,203,0.09),transparent 70%)"></div>
+        <div style="padding:34px 22px 12px">
+          <div style="font-family:Consolas,monospace;font-size:11px;letter-spacing:0.16em;color:#8892B0;text-transform:uppercase">Friday · 3 July</div>
+          <div style="font-family:Georgia,serif;font-size:26px;color:#E6F1FF;margin-top:5px">Good morning</div>
+        </div>
+        <div style="padding:8px 16px;display:flex;flex-direction:column;gap:12px">
+          <div style="background:#112240;border:1px solid rgba(255,255,255,0.06);border-radius:12px;padding:16px 17px">
+            <div style="font-family:Consolas,monospace;font-size:10.5px;letter-spacing:0.14em;color:#8892B0;margin-bottom:8px">ANSWER</div>
+            <div style="font-family:Georgia,serif;font-size:17px;line-height:1.5;color:#E6F1FF">It's 28° and clear in Bengaluru. Light rain after 6 PM.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- dim -->
+      <div style="position:absolute;inset:0;background:rgba(3,5,12,0.62);backdrop-filter:blur(3px);animation:dimIn .3s ease both"></div>
+
+      <!-- sheet -->
+      <div style="position:absolute;left:0;right:0;bottom:0;height:70%;background:#112240;border-top:1px solid rgba(255,255,255,0.09);border-radius:26px 26px 44px 44px;box-shadow:0 -24px 60px -20px rgba(0,0,0,0.7);padding:14px 24px 26px;display:flex;flex-direction:column;animation:sheetUp .42s cubic-bezier(.22,1,.36,1) both">
+        <div style="width:40px;height:4px;border-radius:4px;background:rgba(255,255,255,0.18);margin:0 auto 24px"></div>
+
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px">
+          <span style="width:7px;height:7px;border-radius:50%;background:#00C2CB"></span>
+          <span style="font-family:Consolas,monospace;font-size:11px;letter-spacing:0.16em;color:#00C2CB">NEED TO CLARIFY</span>
+        </div>
+        <div style="font-family:Georgia,serif;font-size:24px;line-height:1.3;letter-spacing:-0.01em;color:#E6F1FF;margin-bottom:26px">Did you mean Priya Sharma or Priya Iyer?</div>
+
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div class="opt" style="display:flex;align-items:center;gap:14px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.09);border-radius:16px;padding:16px">
+            <span style="width:46px;height:46px;border-radius:50%;background:linear-gradient(150deg,#1B3A63,#112240);border:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:19px;color:#E6F1FF;flex-shrink:0">PS</span>
+            <div style="flex:1;min-width:0">
+              <div style="font-family:Georgia,serif;font-size:18px;color:#E6F1FF">Priya Sharma</div>
+              <div style="font-family:Consolas,monospace;font-size:12px;color:#8892B0;margin-top:2px">Mobile · called Tuesday</div>
+            </div>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 5l7 7-7 7" stroke="#8892B0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="opt" style="display:flex;align-items:center;gap:14px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.09);border-radius:16px;padding:16px">
+            <span style="width:46px;height:46px;border-radius:50%;background:linear-gradient(150deg,#2A4A3E,#112240);border:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:19px;color:#E6F1FF;flex-shrink:0">PI</span>
+            <div style="flex:1;min-width:0">
+              <div style="font-family:Georgia,serif;font-size:18px;color:#E6F1FF">Priya Iyer</div>
+              <div style="font-family:Consolas,monospace;font-size:12px;color:#8892B0;margin-top:2px">Work · last called Mar</div>
+            </div>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 5l7 7-7 7" stroke="#8892B0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+
+        <div style="flex:1"></div>
+        <button class="lnk" style="align-self:center;background:transparent;border:none;font-family:Calibri,system-ui,sans-serif;font-size:14.5px;color:#8892B0;cursor:pointer;padding:10px">Neither, cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= SHEET 2 ================= -->
+  <div id="s2" style="display:flex;flex-direction:column;gap:18px">
+    <div style="display:flex;align-items:center;gap:10px">
+      <span style="font-family:Consolas,monospace;font-size:12px;letter-spacing:0.14em;color:#0A0E1A;background:#FFB347;padding:4px 10px;border-radius:6px;font-weight:700">SHEET 2</span>
+      <span style="font-family:Consolas,monospace;font-size:12px;letter-spacing:0.1em;color:#8892B0;text-transform:uppercase">Action confirmation · high-risk</span>
+    </div>
+
+    <div style="position:relative;width:390px;height:844px;background:#0A0E1A;border-radius:44px;overflow:hidden;box-shadow:0 40px 120px -30px rgba(0,0,0,0.9),0 0 0 1px rgba(255,255,255,0.05)">
+
+      <!-- backdrop -->
+      <div style="position:absolute;inset:0;display:flex;flex-direction:column">
+        <div style="position:absolute;top:-120px;left:50%;transform:translateX(-50%);width:420px;height:260px;background:radial-gradient(50% 50% at 50% 50%,rgba(0,194,203,0.09),transparent 70%)"></div>
+        <div style="padding:34px 22px 12px">
+          <div style="font-family:Consolas,monospace;font-size:11px;letter-spacing:0.16em;color:#8892B0;text-transform:uppercase">Friday · 3 July</div>
+          <div style="font-family:Georgia,serif;font-size:26px;color:#E6F1FF;margin-top:5px">Good morning</div>
+        </div>
+        <div style="padding:8px 16px;display:flex;flex-direction:column;gap:12px">
+          <div style="background:#112240;border:1px solid rgba(255,255,255,0.06);border-radius:12px;padding:15px 16px;display:flex;align-items:center;gap:14px">
+            <span style="width:46px;height:46px;border-radius:50%;background:linear-gradient(150deg,#1B3A63,#112240);border:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:19px;color:#E6F1FF">P</span>
+            <div><div style="font-family:Georgia,serif;font-size:18px;color:#E6F1FF">Priya Sharma</div><div style="font-family:Consolas,monospace;font-size:12px;color:#8892B0;margin-top:2px">+91 98••• ••210</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- dim -->
+      <div style="position:absolute;inset:0;background:rgba(3,5,12,0.62);backdrop-filter:blur(3px);animation:dimIn .3s ease both"></div>
+
+      <!-- sheet -->
+      <div style="position:absolute;left:0;right:0;bottom:0;height:70%;background:#112240;border-top:1px solid rgba(255,179,71,0.28);border-radius:26px 26px 44px 44px;box-shadow:0 -24px 60px -20px rgba(0,0,0,0.7);padding:14px 24px 26px;display:flex;flex-direction:column;animation:sheetUp .42s cubic-bezier(.22,1,.36,1) both">
+        <div style="width:40px;height:4px;border-radius:4px;background:rgba(255,255,255,0.18);margin:0 auto 22px"></div>
+
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:16px">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 3l9 16H3l9-16z" stroke="#FFB347" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 10v4" stroke="#FFB347" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="16.6" r="0.6" fill="#FFB347" stroke="#FFB347"/></svg>
+          <span style="font-family:Consolas,monospace;font-size:11px;letter-spacing:0.16em;color:#FFB347">HIGH-RISK ACTION</span>
+        </div>
+
+        <div style="font-family:Georgia,serif;font-size:26px;letter-spacing:-0.01em;color:#E6F1FF">Confirm action</div>
+        <div style="font-family:Calibri,system-ui,sans-serif;font-size:14.5px;color:#8892B0;margin-top:6px">AgentOS wants to:</div>
+
+        <div style="margin-top:18px;padding:18px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:14px">
+          <div style="font-family:Georgia,serif;font-size:19px;line-height:1.4;color:#E6F1FF">Call Priya Sharma on <span style="font-family:Consolas,monospace;font-size:16px;color:#00C2CB">+91 98765 43210</span></div>
+        </div>
+
+        <div style="margin-top:16px;display:flex;flex-direction:column">
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 2px;border-bottom:1px solid rgba(255,255,255,0.07)">
+            <span style="font-family:Consolas,monospace;font-size:12px;letter-spacing:0.06em;color:#8892B0">FROM</span>
+            <span style="font-family:Calibri,system-ui,sans-serif;font-size:14.5px;color:#E6F1FF">Your phone</span>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 2px">
+            <span style="font-family:Consolas,monospace;font-size:12px;letter-spacing:0.06em;color:#8892B0">REVERSIBLE</span>
+            <span style="font-family:Calibri,system-ui,sans-serif;font-size:14.5px;color:#FFB347;font-weight:600">No</span>
+          </div>
+        </div>
+
+        <div style="flex:1"></div>
+
+        <button class="btn" style="display:flex;align-items:center;justify-content:center;gap:11px;width:100%;height:56px;border:none;border-radius:14px;background:#64FFDA;color:#0A0E1A;font-family:Calibri,system-ui,sans-serif;font-size:16.5px;font-weight:700;cursor:pointer;box-shadow:0 10px 28px -10px rgba(100,255,218,0.6)">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" style="animation:fpGlow 2s ease-in-out infinite"><path d="M12 4.5c-3.6 0-6.5 2.6-6.5 6v2.5" stroke="#0A0E1A" stroke-width="1.5" stroke-linecap="round"/><path d="M18.5 13V10.5c0-3.4-2.9-6-6.5-6" stroke="#0A0E1A" stroke-width="1.5" stroke-linecap="round"/><path d="M8.5 11c0-2 1.6-3.5 3.5-3.5s3.5 1.5 3.5 3.5v3.5" stroke="#0A0E1A" stroke-width="1.5" stroke-linecap="round"/><path d="M12 11v4.5c0 1 .2 2 .6 3" stroke="#0A0E1A" stroke-width="1.5" stroke-linecap="round"/><path d="M8.6 14.5c.3 2 .1 3.5-.6 5M15.5 15v1.5c0 1.2.3 2.4.8 3.5" stroke="#0A0E1A" stroke-width="1.5" stroke-linecap="round"/></svg>
+          Allow with fingerprint
+        </button>
+        <button class="btn" style="width:100%;height:52px;margin-top:12px;background:transparent;border:1px solid rgba(255,255,255,0.16);border-radius:14px;color:#E6F1FF;font-family:Calibri,system-ui,sans-serif;font-size:15.5px;cursor:pointer">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= SHEET 3 ================= -->
+  <div id="s3" style="display:flex;flex-direction:column;gap:18px">
+    <div style="display:flex;align-items:center;gap:10px">
+      <span style="font-family:Consolas,monospace;font-size:12px;letter-spacing:0.14em;color:#0A0E1A;background:#64FFDA;padding:4px 10px;border-radius:6px;font-weight:700">SHEET 3</span>
+      <span style="font-family:Consolas,monospace;font-size:12px;letter-spacing:0.1em;color:#8892B0;text-transform:uppercase">Proactive suggestion · non-blocking</span>
+    </div>
+
+    <div style="position:relative;width:390px;height:844px;background:#0A0E1A;border-radius:44px;overflow:hidden;box-shadow:0 40px 120px -30px rgba(0,0,0,0.9),0 0 0 1px rgba(255,255,255,0.05)">
+
+      <!-- backdrop (NOT dimmed — SUGGEST is non-blocking, main screen stays fully interactive) -->
+      <div style="position:absolute;inset:0;display:flex;flex-direction:column">
+        <div style="position:absolute;top:-120px;left:50%;transform:translateX(-50%);width:420px;height:260px;background:radial-gradient(50% 50% at 50% 50%,rgba(0,194,203,0.09),transparent 70%)"></div>
+        <div style="padding:34px 22px 12px">
+          <div style="font-family:Consolas,monospace;font-size:11px;letter-spacing:0.16em;color:#8892B0;text-transform:uppercase">Friday · 3 July</div>
+          <div style="font-family:Georgia,serif;font-size:26px;color:#E6F1FF;margin-top:5px">Good morning</div>
+        </div>
+        <div style="padding:8px 16px;display:flex;flex-direction:column;gap:12px">
+          <div style="background:#112240;border:1px solid rgba(255,255,255,0.06);border-radius:12px;padding:16px 17px">
+            <div style="font-family:Consolas,monospace;font-size:10.5px;letter-spacing:0.14em;color:#8892B0;margin-bottom:8px">ANSWER</div>
+            <div style="font-family:Georgia,serif;font-size:17px;line-height:1.5;color:#E6F1FF">It's 28° and clear in Bengaluru. Light rain after 6 PM.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- inline suggestion card, docked bottom — no dim, no blur, no drag handle: it never blocks the screen -->
+      <div style="position:absolute;left:14px;right:14px;bottom:22px;background:#112240;border:1px solid rgba(100,255,218,0.28);border-radius:18px;box-shadow:0 -14px 40px -18px rgba(0,0,0,0.6);padding:18px 18px 16px;animation:sheetUp .42s cubic-bezier(.22,1,.36,1) both">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 3a6 6 0 00-3.5 10.9c.5.35.8.9.8 1.5V17h5.4v-1.6c0-.6.3-1.15.8-1.5A6 6 0 0012 3z" stroke="#64FFDA" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 20h4M10.6 22h2.8" stroke="#64FFDA" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span style="font-family:Consolas,monospace;font-size:11px;letter-spacing:0.16em;color:#64FFDA">SUGGESTION · NOT AN ACTION</span>
+        </div>
+        <div style="font-family:Georgia,serif;font-size:17.5px;line-height:1.4;color:#E6F1FF;margin-bottom:4px">Set a daily reminder for AVAS 10mg at 9:00 PM?</div>
+        <div style="font-family:Calibri,system-ui,sans-serif;font-size:13px;color:#8892B0;margin-bottom:16px">From your scanned prescription · dismiss 3× to mute this category</div>
+        <div style="display:flex;gap:10px">
+          <button class="btn" style="flex:1;height:44px;border:none;border-radius:12px;background:#64FFDA;color:#0A0E1A;font-family:Calibri,system-ui,sans-serif;font-size:14.5px;font-weight:700;cursor:pointer">Approve</button>
+          <button class="btn" style="flex:1;height:44px;background:transparent;border:1px solid rgba(255,255,255,0.16);border-radius:12px;color:#8892B0;font-family:Calibri,system-ui,sans-serif;font-size:14.5px;cursor:pointer">Dismiss</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:960,&quot;height&quot;:980}}"></script>
+</body>
+</html>

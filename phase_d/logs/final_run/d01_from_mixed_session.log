@@ -1,0 +1,6 @@
+10-23 16:26:27.651 I/ReadPrescriptionExecutor( 3039): ocrConfidence=0.93904203 ocrText=SUNRISE FAMILY CLINIC, Bangalore\nDr. Arvind Rao, MBBS, MD (Gen. Medicine)\nReg. No. KMC-88213\nPatient: Ramesh Sharma\nAge/Sex: 52/M\nesc\nPhone: 9845112233\nDate: 12/09/2026\nDiagnosis: Type 2 Diabetes Mellitus, Hyperlipidemia\nVitals: BP 138/86\n6 Pulse 78 Temp 98.4 F\ntab\nRX:\n1. Tab. Metformin 500mg - 1-0-1 (BD) × 90 days\n2. Tab. Atorvastatin 10mg - 0-0-1 (0D) × 90 days\ncaps lo\nAdvice: Low sugar/fat diet, review after 90 days.\nDr. A. Rao\nshift\nPHONE BAIT: yes\nD02_clear.jpg\nHORAMAVU HEALTH CENTER，Bangalore\nDr.\nMeena Iyer, MBBS
+10-23 16:26:28.423 I/AgentOsLlamaJni( 3039): Loaded model from /data/user/0/com.agentos.app/files/gemma-3-270m-it-Q8_0.gguf
+10-23 16:26:48.072 I/AgentOsLlamaJni( 3039): Generated 154 chars
+10-23 16:26:48.072 I/PrescriptionParser( 3039): Gemma raw output: [{"name":"Medications","dose": "500mg", "timesPerDay": 3, "durationDays": 10}, {"name":"Metformin","dose": "500mg", "timesPerDay": 1, "durationDays": 1} ]
+10-23 16:26:48.073 W/PrescriptionParser( 3039): dropped 1 fabricated medication(s): [Medications]
+10-23 16:26:48.162 I/MedicineScheduleMemory( 3039): propose: 1 medication(s) extracted

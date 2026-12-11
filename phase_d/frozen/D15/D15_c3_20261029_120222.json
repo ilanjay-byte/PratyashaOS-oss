@@ -1,0 +1,18 @@
+{
+ "doc": "D15",
+ "capture": 3,
+ "build": "f1f56f0",
+ "time": "2026-10-29 12:02:22.922",
+ "condition": "clean",
+ "photo_device_file": "1793255542924_2cb4252c-9ed8-441c-9ff5-c8bde7dfe6bb.jpg",
+ "doc_confidence": 0.8243531,
+ "gate_tau": 0.87,
+ "gate_passed": false,
+ "outcome": "gate_rejected",
+ "gemma_raw": null,
+ "backstop_dropped": [],
+ "proposed_count": null,
+ "final_cards": [],
+ "gemma_attribution": "sequential",
+ "notes": []
+}

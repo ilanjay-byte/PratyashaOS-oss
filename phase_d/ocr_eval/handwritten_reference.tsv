@@ -1,0 +1,75 @@
+doc	style	text
+D07	print	MOHAMMED FARHAN
+D07	print	46/M
+D07	print	9900556677
+D07	print	19/09/2026
+D07	print	TYPE 2 DIABETES MELLITUS
+D07	print	BP 130/84
+D07	mixed	1. Tab GLIMEPIRIDE 2mg - 1-0-0 (OD)
+D07	cursive	x 30 days
+D07	cursive	Review after 30 days
+D08	print	LAKSHMI PILLAI
+D08	print	61/F
+D08	print	20/09/2026
+D08	print	OSTEOARTHRITIS (KNEE)
+D08	print	BP 124/80
+D08	mixed	1. TAB SHELCAL 500mg - 1-0-0 (OD)
+D08	cursive	x 60 days
+D08	mixed	2. TAB ACECLOFENAC 100mg - 1-0-1 (BD)
+D08	cursive	x 10 days
+D08	print	ADVICE: LIGHT EXERCISE
+D09	print	RAJESH GUPTA
+D09	print	39/M
+D09	print	9845998877
+D09	print	ACID REFLUX, SKIN INFECTION
+D09	print	TEMP 99.6 F
+D09	mixed	1. CAP PANTOPRAZOLE 40mg - 1-0-0 x 14 days
+D09	mixed	2. CAP AMOXICILLIN 500mg - 1-1-1 x 7 days
+D09	print	ADVICE: ELEVATE LEG, REVIEW in 5 DAYS
+D10	print	ANITHA REDDY
+D10	print	24/F
+D10	print	9845998877
+D10	print	22/09/2026
+D10	print	COMMON COLD
+D10	print	TEMP 99.0 F
+D10	mixed	1. TaB CETIRIZINE 10mg - 0-0-1 (OD) x 5 days
+D11	print	VIKRAM SINGH
+D11	print	55/M
+D11	print	9811223344
+D11	print	23/09/2026
+D11	print	HYPERTENSION, TYPE 2 DIABETES, DYSLIPIDEMIA
+D11	print	BP 144/90 PULSE 82
+D11	mixed	1. TAB AVAS 10mg - 0-0-1 (OD) x 90 days
+D11	mixed	2. TAB METFORMIN 500mg - 0-0-1 (BD) x 90 days
+D11	mixed	3. TAB LOSARTAN 50mg - 1-0-0 (OD) x 90 days
+D11	print	ADVICE: DIET CONTROL, REVIEW AFTER 90 DAYS
+D12	print	NEHA KAPOOR
+D12	print	31/F
+D12	print	24/09/2026
+D12	print	MIGRAINE
+D12	print	BP 116/74
+D12	mixed	1. TAB NAPROXEN 250mg - 1-0-1 (BD) x 5 days
+D12	print	ADVICE: AVOID TRIGGERS, ADEQUATE SLEEP
+D13	cursive	Ganesh Iyer
+D13	print	33/M
+D13	print	9900123456
+D13	print	25/09/2026
+D13	print	URTI
+D13	cursive	Temp 99.8
+D13	cursive	1. Tab Azithromycin 500mg - 1-0-0 (OD) x 3 days
+D14	cursive	Fatima Sheikh
+D14	print	28/F
+D14	print	26/09/2026
+D14	print	UTI
+D14	cursive	Temp 99.2
+D14	cursive	1. Cap Nitrofurantoin 100mg - 1-0-1 (BD) x 5 days
+D15	cursive	Suresh Babu
+D15	print	60/M
+D15	print	9845667788
+D15	print	27/09/2026
+D15	cursive	Diabetes, Hyperlipidaemia, Hypertension
+D15	print	BP 148/92
+D15	cursive	1. Tab Metformin 500mg - 1-0-1 (BD) x 90 days
+D15	cursive	2. Tab Avas 10mg - 0-0-1 (OD) x 90 days
+D15	cursive	3. Tab Amlodipine 5mg - 0-0-1 (OD) x 90 days
+D15	cursive	Review after 90 days

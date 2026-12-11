@@ -1,0 +1,4 @@
+{"id": "w4.5", "task": "workout", "model": "qwen3", "output": "<think>\n\n</think>\n\nRest today.", "wall_s": 0.973090410232544, "prompt_n": 54, "prompt_ms": 522.382, "predicted_n": 8, "predicted_ms": 349.701}
+{"id": "w5.8", "task": "workout", "model": "qwen3", "output": "<think>\n\n</think>\n\nRest or keep today's activity light.", "wall_s": 1.1118173599243164, "prompt_n": 54, "prompt_ms": 511.972, "predicted_n": 13, "predicted_ms": 585.195}
+{"id": "w7.5", "task": "workout", "model": "qwen3", "output": "<think>\n\n</think>\n\nToday, you can start your workout with a 30-minute session.", "wall_s": 1.4531128406524658, "prompt_n": 50, "prompt_ms": 498.514, "predicted_n": 20, "predicted_ms": 931.46}
+{"id": "w8.2", "task": "workout", "model": "qwen3", "output": "<think>\n\n</think>\n\nToday, you can start a light to moderate workout.", "wall_s": 1.2248289585113525, "prompt_n": 50, "prompt_ms": 496.472, "predicted_n": 16, "predicted_ms": 710.071}

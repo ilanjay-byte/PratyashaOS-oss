@@ -1,0 +1,14 @@
+{"id": "b01", "output": "[{\"domain\": \"TELEPHONY\", \"action\": \"make_call\", \"slots\": {\"target\": \"mom\"}, \"confidence\": 0.9}]", "wall_s": 6.427934885025024, "prompt_n": 1359, "predicted_n": 34}
+{"id": "b02", "output": "[{\"domain\": \"TELEPHONY\", \"action\": \"make_call\", \"slots\": {\"target\": \"Mom\"}, \"confidence\": 0.9}]", "wall_s": 1.563307523727417, "prompt_n": 16, "predicted_n": 34}
+{"id": "b03", "output": "[{\"domain\": \"CAMERA\", \"action\": \"camera_ocr\", \"slots\": {\"category\": \"camera\"}, \"confidence\": 0.9}]", "wall_s": 1.5641117095947266, "prompt_n": 18, "predicted_n": 33}
+{"id": "b04", "output": "[{\"domain\": \"TELEPHONY\", \"action\": \"make_call\", \"slots\": {\"target\": \"Sarah\"}, \"confidence\": 0.9}]", "wall_s": 1.594285488128662, "prompt_n": 16, "predicted_n": 34}
+{"id": "b05", "output": "[{\"domain\": \"TELEPHONY\", \"action\": \"make_call\", \"slots\": {\"target\": \"Sarah\"}, \"confidence\": 0.9}]", "wall_s": 1.5714492797851562, "prompt_n": 20, "predicted_n": 34}
+{"id": "b06", "output": "[{\"domain\": \"TELEPHONY\", \"action\": \"make_call\", \"slots\": {\"target\": \"Priya\"}, \"confidence\": 0.9}]", "wall_s": 1.6436753273010254, "prompt_n": 19, "predicted_n": 35}
+{"id": "b07", "output": "[{\"domain\": \"CAMERA\", \"action\": \"camera_ocr\", \"slots\": {\"target\": \"my_phone\"}, \"confidence\": 0.9}]", "wall_s": 1.5917093753814697, "prompt_n": 13, "predicted_n": 35}
+{"id": "b08", "output": "[{\"domain\": \"TELEPHONY\", \"action\": \"make_call\", \"slots\": {\"target\": \"budget review\", \"confidence\": \").} ] [{\"}, \"confidence\": 0.9} ]", "wall_s": 2.8065907955169678, "prompt_n": 22, "predicted_n": 47}
+{"id": "b09", "output": "[{\"domain\": \"TELEPHONY\", \"action\": \"make_call\", \"slots\": {\"target\": \"Meena\"}, \"confidence\": 0.9}]", "wall_s": 1.6155526638031006, "prompt_n": 18, "predicted_n": 35}
+{"id": "b10", "output": "[{\"domain\": \"TELEPHONY\", \"action\": \"make_call\", \"slots\": {\"target\": \"mom\"}, \"confidence\": 0.9}]", "wall_s": 1.6005873680114746, "prompt_n": 16, "predicted_n": 34}
+{"id": "b11", "output": "[{\"domain\": \"TELEPHONY\", \"action\": \"make_call\", \"slots\": {\"target\": \"dad\"}, \"confidence\": 0.9}]", "wall_s": 1.5517983436584473, "prompt_n": 8, "predicted_n": 34}
+{"id": "b12", "output": "[{\"domain\": \"CALENDAR\", \"action\": \"calendar_read\", \"slots\": {\"title\": \"What's on my calendar\"}, \"confidence\": 0.9}]", "wall_s": 1.7429194450378418, "prompt_n": 12, "predicted_n": 39}
+{"id": "b13", "output": "[{\"domain\": \"TELEPHONY\", \"action\": \"make_call\", \"slots\": {\"target\": \"Sarah\"}, \"confidence\": 0.9}]", "wall_s": 1.5992062091827393, "prompt_n": 14, "predicted_n": 34}
+{"id": "b14", "output": "[{\"domain\": \"TELEPHONY\", \"action\": \"make_call\", \"slots\": {\"target\": \"mom\"}, \"confidence\": 0.9}]", "wall_s": 1.5444538593292236, "prompt_n": 12, "predicted_n": 34}

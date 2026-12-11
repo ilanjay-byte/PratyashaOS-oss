@@ -1,0 +1,4 @@
+09-24 10:44:03.262 I/ReadPrescriptionExecutor(24996): ocrConfidence=0.87 ocrText=& Copy\nPHONE BAIT: yes\nDOS _clear.jpg\nHORAMAVU HEALTH CENTER, Bangalore Q\nDr. Meena Iyer, MBBS\nReg. No. KMC-71904\nPatient: Deepak Menon Age/Sex: 41/M\nDate: 17/09/2026\nDiagnosis: Viral Fever\n. Vitals: Temp 101.2 F Pulse 94\nRx:\n1. Tab. Paracetamol 650mg — 1-0-1 (BD) x 5 days\n: 3\nAdvice: Rest, hydration, review if fever persists beyond 3 days.\nDr. M. Iyer\nPHONE BAIT: no\nDO6_clear.jpg\nSUNRISE FAMILY CLINIC, Bangalore
+09-24 10:44:17.441 I/PrescriptionParser(24996): Gemma raw output: [{"name": "AVAS", "dose": "10mg", "timesPerDay": 1, "durationDays": 90}]
+09-24 10:44:17.441 W/PrescriptionParser(24996): dropped 1 fabricated medication(s): [AVAS]
+09-24 10:44:17.442 I/MedicineScheduleMemory(24996): propose: 0 medication(s) extracted

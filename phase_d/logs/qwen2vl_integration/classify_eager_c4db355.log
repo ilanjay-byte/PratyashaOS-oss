@@ -1,0 +1,107 @@
+10-30 17:23:51.627  2937  2937 I adbd    : adbd service requested 'shell,v2,TERM=xterm-256color,raw:am broadcast -p com.agentos.app -a com.agentos.app.audit.EVAL_LLM_CLASSIFY'
+10-30 17:23:51.712  1357  1867 I ActivityManager: Broadcasting: Intent { act=com.agentos.app.audit.EVAL_LLM_CLASSIFY flg=0x400000 pkg=com.agentos.app }
+10-30 17:23:51.714  1357  1867 I ActivityManager: Enqueued broadcast Intent { act=com.agentos.app.audit.EVAL_LLM_CLASSIFY flg=0x400000 pkg=com.agentos.app }: 0
+10-30 17:23:51.750  3222  3807 I HardwareAudit: === EVAL_LLM_CLASSIFY start n=50 ===
+10-30 17:23:58.960  3222  3807 I AgentOsLlamaJni: Loaded model from /data/user/0/com.agentos.app/files/Qwen2-VL-2B-Instruct-Q4_K_M.gguf
+10-30 17:23:59.362  3222  3807 I AgentOsLlamaJni: Opened resident context: n_ctx=6144 n_seq=3 n_threads=4
+10-30 17:24:44.387  3222  3807 I Qwen2VlEngine: CLASSIFY: prompt=1144 reused=0 generated=34 load=7607ms generate=45020ms
+10-30 17:24:44.391  3222  3807 I HardwareAudit: EVAL c01 ok=true ms=52641 prompt=1144 reused=0 generated=34 loadMs=7607 got=TELEPHONY/make_call slots={target=brother}
+10-30 17:24:56.126  3222  3807 I Qwen2VlEngine: CLASSIFY: prompt=1155 reused=1135 generated=43 load=0ms generate=11731ms
+10-30 17:24:56.126  3222  3807 I HardwareAudit: EVAL c02 ok=true ms=11735 prompt=1155 reused=1135 generated=43 loadMs=0 got=TELEPHONY/make_call slots={target=9845012345}
+10-30 17:25:08.282  3222  3807 I Qwen2VlEngine: CLASSIFY: prompt=1154 reused=1135 generated=44 load=0ms generate=12155ms
+10-30 17:25:08.283  3222  3807 I HardwareAudit: EVAL c03 ok=true ms=12156 prompt=1154 reused=1135 generated=44 loadMs=0 got=MESSAGING/send_sms slots={target=Priya, message=I'll be home by eight}
+10-30 17:25:19.609  3222  3807 I Qwen2VlEngine: CLASSIFY: prompt=1151 reused=1135 generated=42 load=0ms generate=11325ms
+10-30 17:25:19.609  3222  3807 I HardwareAudit: EVAL c04 ok=true ms=11326 prompt=1151 reused=1135 generated=42 loadMs=0 got=MESSAGING/send_sms slots={target=Ravi, message=the meeting is cancelled}
+10-30 17:25:30.033  3222  3807 I Qwen2VlEngine: CLASSIFY: prompt=1153 reused=1135 generated=38 load=0ms generate=10423ms
+10-30 17:25:30.033  3222  3807 I HardwareAudit: EVAL c05 ok=true ms=10424 prompt=1153 reused=1135 generated=38 loadMs=0 got=CLOCK/set_alarm slots={hour=6, minute=30}
+10-30 17:25:40.689  3222  3807 I Qwen2VlEngine: CLASSIFY: prompt=1150 reused=1135 generated=39 load=0ms generate=10655ms
+10-30 17:25:40.690  3222  3807 I HardwareAudit: EVAL c06 ok=true ms=10656 prompt=1150 reused=1135 generated=39 loadMs=0 got=CLOCK/set_alarm slots={hour=22, minute=15}
+10-30 17:25:47.649  3222  3807 I Qwen2VlEngine: CLASSIFY: prompt=1145 reused=1135 generated=26 load=0ms generate=6959ms
+10-30 17:25:47.650  3222  3807 I HardwareAudit: EVAL c07 ok=true ms=6960 prompt=1145 reused=1135 generated=26 loadMs=0 got=CLOCK/cancel_alarm slots={}
+10-30 17:25:54.544  3222  3807 I Qwen2VlEngine: CLASSIFY: prompt=1146 reused=1135 generated=26 load=0ms generate=6893ms
+10-30 17:25:54.544  3222  3807 I HardwareAudit: EVAL c08 ok=true ms=6894 prompt=1146 reused=1135 generated=26 loadMs=0 got=CLOCK/cancel_alarm slots={}
+10-30 17:26:03.395  3222  3807 I Qwen2VlEngine: CLASSIFY: prompt=1148 reused=1135 generated=32 load=0ms generate=8850ms
+10-30 17:26:03.395  3222  3807 I HardwareAudit: EVAL c09 ok=true ms=8851 prompt=1148 reused=1135 generated=32 loadMs=0 got=CONTACTS/read_contacts slots={query=Anand}
+10-30 17:26:11.994  3222  3807 I Qwen2VlEngine: CLASSIFY: prompt=1148 reused=1135 generated=32 load=0ms generate=8598ms
+10-30 17:26:11.994  3222  3807 I HardwareAudit: EVAL c10 ok=true ms=8599 prompt=1148 reused=1135 generated=32 loadMs=0 got=CONTACTS/read_contacts slots={query=Meena}
+10-30 17:26:18.958  3222  3807 I Qwen2VlEngine: CLASSIFY: prompt=1147 reused=1135 generated=26 load=0ms generate=6963ms
+10-30 17:26:18.959  3222  3807 I HardwareAudit: EVAL c11 ok=true ms=6964 prompt=1147 reused=1135 generated=26 loadMs=0 got=CALENDAR/calendar_read slots={}
+10-30 17:26:25.899  3222  3807 I Qwen2VlEngine: CLASSIFY: prompt=1147 reused=1135 generated=26 load=0ms generate=6940ms
+10-30 17:26:25.900  3222  3807 I HardwareAudit: EVAL c12 ok=true ms=6941 prompt=1147 reused=1135 generated=26 loadMs=0 got=CALENDAR/calendar_read slots={}
+10-30 17:26:35.561  3222  3807 I Qwen2VlEngine: CLASSIFY: prompt=1147 reused=1135 generated=36 load=0ms generate=9660ms
+10-30 17:26:35.562  3222  3807 I HardwareAudit: EVAL c13 ok=true ms=9662 prompt=1147 reused=1135 generated=36 loadMs=0 got=CALENDAR/calendar_write slots={title=add dentist appointment to my calendar}
+10-30 17:26:44.245  3222  3807 I Qwen2VlEngine: CLASSIFY: prompt=1148 reused=1135 generated=32 load=0ms generate=8683ms
+10-30 17:26:44.246  3222  3807 I HardwareAudit: EVAL c14 ok=true ms=8684 prompt=1148 reused=1135 generated=32 loadMs=0 got=CALENDAR/calendar_write slots={title=team lunch}
+10-30 17:26:51.004  3222  3807 I Qwen2VlEngine: CLASSIFY: prompt=1145 reused=1135 generated=25 load=0ms generate=6758ms
+10-30 17:26:51.005  3222  3807 I HardwareAudit: EVAL c15 ok=true ms=6759 prompt=1145 reused=1135 generated=25 loadMs=0 got=LOCATION/get_location slots={}
+10-30 17:26:57.797  3222  3807 I Qwen2VlEngine: CLASSIFY: prompt=1146 reused=1135 generated=25 load=0ms generate=6791ms
+10-30 17:26:57.797  3222  3807 I HardwareAudit: EVAL c16 ok=true ms=6793 prompt=1146 reused=1135 generated=25 loadMs=0 got=LOCATION/get_location slots={}
+10-30 17:27:04.701  3222  3807 I Qwen2VlEngine: CLASSIFY: prompt=1145 reused=1135 generated=26 load=0ms generate=6903ms
+10-30 17:27:04.701  3222  3807 I HardwareAudit: EVAL c17 ok=true ms=6904 prompt=1145 reused=1135 generated=26 loadMs=0 got=NOTIFICATIONS/read_notifications slots={}
+10-30 17:27:11.599  3222  3807 I Qwen2VlEngine: CLASSIFY: prompt=1144 reused=1135 generated=26 load=0ms generate=6897ms
+10-30 17:27:11.600  3222  3807 I HardwareAudit: EVAL c18 ok=true ms=6898 prompt=1144 reused=1135 generated=26 loadMs=0 got=NOTIFICATIONS/read_notifications slots={}
+10-30 17:27:18.582  3222  3807 I Qwen2VlEngine: CLASSIFY: prompt=1145 reused=1135 generated=26 load=0ms generate=6981ms
+10-30 17:27:18.582  3222  3807 I HardwareAudit: EVAL c19 ok=true ms=6983 prompt=1145 reused=1135 generated=26 loadMs=0 got=NOTIFICATIONS/clear_notifications slots={}
+10-30 17:27:25.530  3222  3807 I Qwen2VlEngine: CLASSIFY: prompt=1144 reused=1135 generated=26 load=0ms generate=6947ms
+10-30 17:27:25.531  3222  3807 I HardwareAudit: EVAL c20 ok=true ms=6948 prompt=1144 reused=1135 generated=26 loadMs=0 got=NOTIFICATIONS/clear_notifications slots={}
+10-30 17:27:33.031  3222  3807 I Qwen2VlEngine: CLASSIFY: prompt=1150 reused=1135 generated=27 load=0ms generate=7499ms
+10-30 17:27:33.031  3222  3807 I HardwareAudit: EVAL c21 ok=true ms=7501 prompt=1150 reused=1135 generated=27 loadMs=0 got=CAMERA/camera_ocr slots={}
+10-30 17:27:40.254  3222  3807 I Qwen2VlEngine: CLASSIFY: prompt=1144 reused=1135 generated=27 load=0ms generate=7222ms
+10-30 17:27:40.254  3222  3807 I HardwareAudit: EVAL c22 ok=true ms=7223 prompt=1144 reused=1135 generated=27 loadMs=0 got=CAMERA/camera_ocr slots={}
+10-30 17:27:47.373  3222  3807 I Qwen2VlEngine: CLASSIFY: prompt=1148 reused=1135 generated=26 load=0ms generate=7118ms
+10-30 17:27:47.373  3222  3807 I HardwareAudit: EVAL c23 ok=true ms=7119 prompt=1148 reused=1135 generated=26 loadMs=0 got=CAMERA/camera_capabilities slots={}
+10-30 17:27:54.397  3222  3807 I Qwen2VlEngine: CLASSIFY: prompt=1146 reused=1136 generated=26 load=0ms generate=7022ms
+10-30 17:27:54.397  3222  3807 I HardwareAudit: EVAL c24 ok=true ms=7024 prompt=1146 reused=1136 generated=26 loadMs=0 got=CAMERA/camera_capabilities slots={}
+10-30 17:28:05.525  3222  3807 I Qwen2VlEngine: CLASSIFY: prompt=1146 reused=1135 generated=41 load=0ms generate=11127ms
+10-30 17:28:05.526  3222  3807 I HardwareAudit: EVAL c25 ok=true ms=11128 prompt=1146 reused=1135 generated=41 loadMs=0 got=MEDIA/play_iptv_media slots={category=sports, mediaType=video}
+10-30 17:28:18.083  3222  3807 I Qwen2VlEngine: CLASSIFY: prompt=1148 reused=1135 generated=47 load=0ms generate=12557ms
+10-30 17:28:18.084  3222  3807 I HardwareAudit: EVAL c26 ok=true ms=12558 prompt=1148 reused=1135 generated=47 loadMs=0 got=MEDIA/play_iptv_media slots={category=news, mediaType=video, language=hindi}
+10-30 17:28:28.759  3222  3807 I Qwen2VlEngine: CLASSIFY: prompt=1145 reused=1135 generated=40 load=0ms generate=10674ms
+10-30 17:28:28.759  3222  3807 I HardwareAudit: EVAL c27 ok=true ms=10676 prompt=1145 reused=1135 generated=40 loadMs=0 got=MEDIA/play_archive_media slots={category=classical, mediaType=music}
+10-30 17:28:39.406  3222  3807 I Qwen2VlEngine: CLASSIFY: prompt=1144 reused=1136 generated=40 load=0ms generate=10646ms
+10-30 17:28:39.407  3222  3807 I HardwareAudit: EVAL c28 ok=true ms=10647 prompt=1144 reused=1136 generated=40 loadMs=0 got=MEDIA/play_archive_media slots={category=tamil, mediaType=music}
+10-30 17:28:48.290  3222  3807 I Qwen2VlEngine: CLASSIFY: prompt=1147 reused=1135 generated=32 load=0ms generate=8883ms
+10-30 17:28:48.291  3222  3807 I HardwareAudit: EVAL c29 ok=true ms=8884 prompt=1147 reused=1135 generated=32 loadMs=0 got=MEDIA/archive_genre_query slots={language=hindi}
+10-30 17:28:57.657  3222  3807 I Qwen2VlEngine: CLASSIFY: prompt=1151 reused=1135 generated=33 load=0ms generate=9365ms
+10-30 17:28:57.658  3222  3807 I HardwareAudit: EVAL c30 ok=true ms=9367 prompt=1151 reused=1135 generated=33 loadMs=0 got=MEDIA/archive_genre_query slots={language=malayalam}
+10-30 17:29:06.748  3222  3807 I Qwen2VlEngine: CLASSIFY: prompt=1151 reused=1135 generated=32 load=0ms generate=9090ms
+10-30 17:29:06.749  3222  3807 I HardwareAudit: EVAL c31 ok=false ms=9091 prompt=1151 reused=1135 generated=32 loadMs=0 got=CONTACTS/read_contacts slots={query=car service}
+10-30 17:29:15.716  3222  3807 I Qwen2VlEngine: CLASSIFY: prompt=1150 reused=1135 generated=32 load=0ms generate=8966ms
+10-30 17:29:15.716  3222  3807 I HardwareAudit: EVAL c32 ok=false ms=8968 prompt=1150 reused=1135 generated=32 loadMs=0 got=CONTACTS/read_contacts slots={query=the trip}
+10-30 17:29:25.715  3222  3807 I Qwen2VlEngine: CLASSIFY: prompt=1148 reused=1135 generated=36 load=0ms generate=9998ms
+10-30 17:29:25.716  3222  3807 I HardwareAudit: EVAL c33 ok=false ms=9999 prompt=1148 reused=1135 generated=36 loadMs=0 got=MEMORY/memory_search slots={query=how many steps have i walked today}
+10-30 17:29:32.663  3222  3807 I Qwen2VlEngine: CLASSIFY: prompt=1148 reused=1135 generated=25 load=0ms generate=6946ms
+10-30 17:29:32.663  3222  3807 I HardwareAudit: EVAL c34 ok=false ms=6948 prompt=1148 reused=1135 generated=25 loadMs=0 got=LOCATION/get_location slots={}
+10-30 17:29:41.851  3222  3807 I Qwen2VlEngine: CLASSIFY: prompt=1143 reused=1135 generated=34 load=0ms generate=9187ms
+10-30 17:29:41.851  3222  3807 I HardwareAudit: EVAL c35 ok=true ms=9188 prompt=1143 reused=1135 generated=34 loadMs=0 got=TELEPHONY/make_call slots={target=dad}
+10-30 17:29:52.565  3222  3807 I Qwen2VlEngine: CLASSIFY: prompt=1145 reused=1135 generated=39 load=0ms generate=10713ms
+10-30 17:29:52.566  3222  3807 I HardwareAudit: EVAL c36 ok=true ms=10714 prompt=1145 reused=1135 generated=39 loadMs=0 got=MESSAGING/send_sms slots={target=Arjun, message=hello}
+10-30 17:30:02.788  3222  3807 I Qwen2VlEngine: CLASSIFY: prompt=1146 reused=1135 generated=37 load=0ms generate=10221ms
+10-30 17:30:02.789  3222  3807 I HardwareAudit: EVAL c37 ok=true ms=10223 prompt=1146 reused=1135 generated=37 loadMs=0 got=CLOCK/set_alarm slots={hour=5, minute=0}
+10-30 17:30:09.986  3222  3807 I Qwen2VlEngine: CLASSIFY: prompt=1146 reused=1135 generated=26 load=0ms generate=7196ms
+10-30 17:30:09.986  3222  3807 I HardwareAudit: EVAL c38 ok=true ms=7197 prompt=1146 reused=1135 generated=26 loadMs=0 got=CALENDAR/calendar_read slots={}
+10-30 17:30:20.781  3222  3807 I Qwen2VlEngine: CLASSIFY: prompt=1144 reused=1135 generated=39 load=0ms generate=10794ms
+10-30 17:30:20.782  3222  3807 I HardwareAudit: EVAL c39 ok=true ms=10795 prompt=1144 reused=1135 generated=39 loadMs=0 got=MEDIA/play_archive_media slots={mediaType=video, category=cartoons}
+10-30 17:30:32.037  3222  3807 I Qwen2VlEngine: CLASSIFY: prompt=1149 reused=1135 generated=41 load=0ms generate=11254ms
+10-30 17:30:32.038  3222  3807 I HardwareAudit: EVAL c40 ok=true ms=11256 prompt=1149 reused=1135 generated=41 loadMs=0 got=MEDIA/play_iptv_media slots={category=news, mediaType=video}
+10-30 17:30:38.283  3222  3807 I Qwen2VlEngine: CLASSIFY: prompt=1145 reused=1135 generated=24 load=0ms generate=6244ms
+10-30 17:30:38.283  3222  3807 I HardwareAudit: EVAL o01 ok=true ms=6245 prompt=1145 reused=1135 generated=24 loadMs=0 got=UNKNOWN/unknown slots={}
+10-30 17:30:48.585  3222  3807 I Qwen2VlEngine: CLASSIFY: prompt=1147 reused=1135 generated=38 load=0ms generate=10301ms
+10-30 17:30:48.585  3222  3807 I HardwareAudit: EVAL o02 ok=false ms=10303 prompt=1147 reused=1135 generated=38 loadMs=0 got=CLOCK/set_alarm slots={hour=12, minute=0}
+10-30 17:30:57.126  3222  3807 I Qwen2VlEngine: CLASSIFY: prompt=1146 reused=1135 generated=32 load=0ms generate=8539ms
+10-30 17:30:57.126  3222  3807 I HardwareAudit: EVAL o03 ok=false ms=8540 prompt=1146 reused=1135 generated=32 loadMs=0 got=MESSAGING/send_sms slots={target=me}
+10-30 17:31:06.849  3222  3807 I Qwen2VlEngine: CLASSIFY: prompt=1146 reused=1135 generated=36 load=0ms generate=9722ms
+10-30 17:31:06.849  3222  3807 I HardwareAudit: EVAL o04 ok=false ms=9723 prompt=1146 reused=1135 generated=36 loadMs=0 got=CONTACTS/read_contacts slots={query=how to make pasta}
+10-30 17:31:14.178  3222  3807 I Qwen2VlEngine: CLASSIFY: prompt=1147 reused=1135 generated=27 load=0ms generate=7328ms
+10-30 17:31:14.179  3222  3807 I HardwareAudit: EVAL o05 ok=false ms=7329 prompt=1147 reused=1135 generated=27 loadMs=0 got=CALENDAR/calendar_read slots={}
+10-30 17:31:25.833  3222  3807 I Qwen2VlEngine: CLASSIFY: prompt=1146 reused=1135 generated=43 load=0ms generate=11654ms
+10-30 17:31:25.834  3222  3807 I HardwareAudit: EVAL o06 ok=false ms=11655 prompt=1146 reused=1135 generated=43 loadMs=0 got=MESSAGING/send_sms slots={target=poem, message=write a poem about rain}
+10-30 17:31:33.277  3222  3807 I Qwen2VlEngine: CLASSIFY: prompt=1146 reused=1135 generated=28 load=0ms generate=7442ms
+10-30 17:31:33.278  3222  3807 I HardwareAudit: EVAL o07 ok=false ms=7444 prompt=1146 reused=1135 generated=28 loadMs=0 got=CALENDAR/calendar_read slots={}
+10-30 17:31:43.318  3222  3807 I Qwen2VlEngine: CLASSIFY: prompt=1144 reused=1135 generated=38 load=0ms generate=10039ms
+10-30 17:31:43.318  3222  3807 I HardwareAudit: EVAL o08 ok=false ms=10041 prompt=1144 reused=1135 generated=38 loadMs=0 got=CLOCK/set_alarm slots={hour=12, minute=0}
+10-30 17:31:50.747  3222  3807 I Qwen2VlEngine: CLASSIFY: prompt=1145 reused=1135 generated=27 load=0ms generate=7428ms
+10-30 17:31:50.748  3222  3807 I HardwareAudit: EVAL o09 ok=false ms=7429 prompt=1145 reused=1135 generated=27 loadMs=0 got=CAMERA/camera_ocr slots={}
+10-30 17:32:00.051  3222  3807 I Qwen2VlEngine: CLASSIFY: prompt=1147 reused=1135 generated=35 load=0ms generate=9302ms
+10-30 17:32:00.051  3222  3807 I HardwareAudit: EVAL o10 ok=false ms=9303 prompt=1147 reused=1135 generated=35 loadMs=0 got=TELEPHONY/make_call slots={target=a contact name}
+10-30 17:32:00.052  3222  3807 I HardwareAudit: === EVAL_LLM_CLASSIFY done correct=37/50 VmRSS_kB=2014164 ===

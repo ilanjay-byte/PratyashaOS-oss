@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Referenced by AgentVoiceInteractionService via the android.voice_interaction meta-data
+  entry in AndroidManifest.xml — see AgentOS_ClaudeCode_Plan_AssistantRoleExperiment.md
+  Phase 1. Disposable Phase 0 skeleton: sessionService/recognitionService point at the
+  empty stubs in com.agentos.app.assistant, just enough to make AgentOS a syntactically
+  valid VoiceInteractionService candidate so Phase 0's real question — does it actually
+  show up as a selectable "Digital assistant app" on this One UI build — can be answered
+  on real hardware. recognitionService is included defensively; whether it's still
+  required at this API level is itself one of Phase 0/1's open questions, not assumed here.
+-->
+<voice-interaction-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:sessionService="com.agentos.app.assistant.AgentVoiceInteractionSessionService"
+    android:recognitionService="com.agentos.app.assistant.AgentRecognitionService"
+    android:supportsAssist="true" />

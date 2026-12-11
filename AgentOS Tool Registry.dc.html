@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#060911;font-family:Calibri,'Segoe UI',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  ::selection{background:rgba(0,194,203,0.3);color:#fff}
+  .tool{transition:transform .13s ease,box-shadow .13s ease,background .13s ease}
+  .tool:hover{transform:translateY(-2px);background:#132a4f!important}
+  .rcol::-webkit-scrollbar{width:7px}
+  .rcol::-webkit-scrollbar-thumb{background:#1A2E4A;border-radius:4px}
+  .rcol::-webkit-scrollbar-track{background:transparent}
+</style>
+</helmet>
+
+<div style="position:relative;width:1280px;height:900px;background:#0A0E1A;color:#CCD6F6;padding:24px 32px 18px;display:flex;flex-direction:column;overflow:hidden">
+
+  <!-- HEADER -->
+  <div style="flex-shrink:0;margin-bottom:13px">
+    <div style="font-family:Consolas,monospace;font-size:9px;letter-spacing:4px;color:#00C2CB;text-transform:uppercase">Native Capabilities Layer&nbsp;&nbsp;·&nbsp;&nbsp;Tool Registry</div>
+    <div style="font-family:Georgia,serif;font-weight:700;font-size:24px;color:#E6F1FF;margin-top:7px;letter-spacing:-0.01em"><span style="color:#00C2CB">ToolSpec</span> (metadata) is always separate from <span style="color:#9B6BF0">ToolExecutor</span> (execution)</div>
+  </div>
+
+  <!-- MAIN -->
+  <div style="flex:1;display:flex;gap:16px;min-height:0">
+
+    <!-- ============ LEFT: 12 tools ============ -->
+    <div style="width:576px;flex-shrink:0;display:flex;flex-direction:column;min-height:0">
+      <div style="flex-shrink:0"><div style="font-family:Georgia,serif;font-weight:700;font-size:16px;color:#E6F1FF">Tool manifest · 12 of 70 shown</div><div style="font-size:11px;color:#8892B0;margin-top:2px">MCP-compatible JSON schema · loaded at boot · O(1) lookup · <span style="color:#00C2CB">click a tool</span></div></div>
+
+      <div style="flex:1;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:11px;align-content:start">
+        <sc-for list="{{ tools }}" as="t" hint-placeholder-count="12">
+          <div class="tool" onClick="{{ t.onSel }}" style="height:86px;background:#112240;border:1px solid #1A2E4A;border-left:4px solid {{ t.color }};border-radius:14px;padding:9px 11px;box-shadow:0 3px 12px rgba(0,0,0,0.25);cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;position:relative">
+            <div>
+              <div style="display:flex;align-items:center;gap:6px"><span style="font-family:Consolas,monospace;font-size:12px;color:#E6F1FF;font-weight:700">{{ t.name }}</span></div>
+              <div style="font-family:Consolas,monospace;font-size:8.5px;color:#8892B0;margin-top:2px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ t.api }}</div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:3px">
+              <span style="font-family:Consolas,monospace;font-size:7.5px;letter-spacing:.3px;color:{{ t.revColor }};background:{{ t.revBg }};border-radius:5px;padding:2px 5px">{{ t.rev }}</span>
+              <span style="font-family:Consolas,monospace;font-size:7.5px;letter-spacing:.3px;color:{{ t.blastColor }};background:{{ t.blastBg }};border-radius:5px;padding:2px 5px">{{ t.blast }}</span>
+              <span style="font-family:Consolas,monospace;font-size:7.5px;letter-spacing:.3px;color:{{ t.authColor }};background:{{ t.authBg }};border-radius:5px;padding:2px 5px">{{ t.auth }}</span>
+            </div>
+            <sc-if value="{{ t.selected }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;inset:-1px;border-radius:15px;border:1.5px solid {{ t.color }};box-shadow:0 0 18px -5px {{ t.color }};pointer-events:none"></span></sc-if>
+          </div>
+        </sc-for>
+      </div>
+
+      <div style="flex-shrink:0;margin-top:10px;font-family:Consolas,monospace;font-size:10px;color:#FFB347;background:rgba(255,179,71,0.08);border:1px solid rgba(255,179,71,0.28);border-radius:10px;padding:8px 11px;line-height:1.4">camera_ocr merged from take_photo + ocr_image — eliminates NodeOutputRef dependency and partial-failure state</div>
+      <div style="flex-shrink:0;margin-top:7px;font-family:Consolas,monospace;font-size:10px;color:#64FFDA;background:rgba(100,255,218,0.08);border:1px solid rgba(100,255,218,0.28);border-radius:10px;padding:8px 11px;line-height:1.4">58 more tools not shown: full telephony (default-Dialer role), default-SMS-app, connectivity, and proactive/medicine-schedule domains. AuthLevel also now has a 6th tier, SUGGEST — a proactive proposal card that only executes on an explicit tap, same TaskGraph path as every tool here.</div>
+    </div>
+
+    <!-- ============ RIGHT: detail / separation ============ -->
+    <div class="rcol" style="flex:1;min-width:0;overflow-y:auto;padding-right:6px">{{ rightPanel }}</div>
+
+  </div>
+
+  <!-- ===== BOTTOM STRIP: safety rules ===== -->
+  <div style="flex-shrink:0;margin-top:12px">
+    <div style="display:flex;gap:10px">
+      <div style="flex:1;background:#0D1B2A;border:1px solid rgba(255,107,107,0.4);border-left:3px solid #FF6B6B;border-radius:11px;padding:9px 12px"><div style="font-family:Consolas,monospace;font-size:8px;letter-spacing:2px;color:#FF6B6B;margin-bottom:4px">RULE 01</div><div style="font-size:10.5px;color:#CCD6F6;line-height:1.4"><span style="font-family:Consolas,monospace;color:#FFB347">IN_VEHICLE</span> → make_call escalates <span style="font-family:Consolas,monospace">CONFIRM_ONCE→CONFIRM</span>, regardless of trust history</div></div>
+      <div style="flex:1;background:#0D1B2A;border:1px solid rgba(255,107,107,0.4);border-left:3px solid #FF6B6B;border-radius:11px;padding:9px 12px"><div style="font-family:Consolas,monospace;font-size:8px;letter-spacing:2px;color:#FF6B6B;margin-bottom:4px">RULE 02</div><div style="font-size:10.5px;color:#CCD6F6;line-height:1.4"><span style="font-family:Consolas,monospace;color:#FFB347">deviceInPocket</span> → camera_ocr returns <span style="font-family:Consolas,monospace">BLOCK</span>: take phone out of pocket first</div></div>
+      <div style="flex:1;background:#0D1B2A;border:1px solid rgba(255,107,107,0.4);border-left:3px solid #FF6B6B;border-radius:11px;padding:9px 12px"><div style="font-family:Consolas,monospace;font-size:8px;letter-spacing:2px;color:#FF6B6B;margin-bottom:4px">RULE 03</div><div style="font-size:10.5px;color:#CCD6F6;line-height:1.4"><span style="font-family:Consolas,monospace;color:#FFB347">battery &lt; 15%</span> → all SILENT device tools escalate to <span style="font-family:Consolas,monospace">NOTIFY</span></div></div>
+    </div>
+    <div style="font-size:10px;color:#8892B0;font-style:italic;margin-top:7px;text-align:center">These rules live in <span style="color:#CCD6F6">SafetyEvaluator</span>, not in the executors — executors have no sensor access.</div>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:900}}">
+const C = {
+  comms:'#00C2CB', cal:'#64FFDA', alarm:'#FFB347', device:'#7C3AED'
+};
+function badge(kind, val){
+  // kind: rev | blast | auth
+  if(kind==='rev') return val==='Reversible'
+    ? {c:'#64FFDA', bg:'rgba(100,255,218,0.1)'} : {c:'#FF6B6B', bg:'rgba(255,107,107,0.1)'};
+  if(kind==='blast') return val==='Self'
+    ? {c:'#8892B0', bg:'rgba(136,146,176,0.12)'}
+    : (val==='Financial' ? {c:'#FF6B6B', bg:'rgba(255,107,107,0.1)'} : {c:'#FFB347', bg:'rgba(255,179,71,0.1)'});
+  // auth
+  return val==='Silent'
+    ? {c:'#8892B0', bg:'rgba(136,146,176,0.12)'}
+    : {c:'#FFB347', bg:'rgba(255,179,71,0.1)'};
+}
+
+const TOOLS = [
+  { name:'make_call', color:C.comms, api:'TelecomManager.placeCall()', rev:'Irreversible', blast:'Third Party', auth:'Confirm',
+    cls:'MakeCallExecutor', cap:'Communication.Call',
+    sig:'class MakeCallExecutor : ToolExecutor {\n  override suspend fun execute(\n    parameters: Map<String, ParamValue>,\n    context: AgentContext\n  ): ToolResult\n}',
+    spec:'{\n  "toolName": "make_call",\n  "capability": "Communication.Call",\n  "reversibility": "IRREVERSIBLE",\n  "blastRadius": "THIRD_PARTY",\n  "authLevel": "CONFIRM_ONCE",\n  "requiresNetwork": false\n}',
+    result:'toolName   = "make_call"\nsuccess    = true\noutput     = { callState: "DIALING", number }\nerrorReason= null\nlatencyMs  = 180' },
+  { name:'send_sms', color:C.comms, api:'SmsManager.sendTextMessage()', rev:'Irreversible', blast:'Third Party', auth:'Confirm',
+    cls:'SendSmsExecutor', cap:'Communication.Sms',
+    sig:'class SendSmsExecutor : ToolExecutor {\n  override suspend fun execute(\n    parameters: Map<String, ParamValue>,\n    context: AgentContext\n  ): ToolResult\n}',
+    spec:'{\n  "toolName": "send_sms",\n  "capability": "Communication.Sms",\n  "reversibility": "IRREVERSIBLE",\n  "blastRadius": "THIRD_PARTY",\n  "authLevel": "CONFIRM_ONCE",\n  "requiresNetwork": false\n}',
+    result:'toolName   = "send_sms"\nsuccess    = true\noutput     = { messageId, recipient }\nerrorReason= null\nlatencyMs  = 95' },
+  { name:'read_contacts', color:C.comms, api:'ContactsContract query', rev:'Reversible', blast:'Self', auth:'Silent',
+    cls:'ReadContactsExecutor', cap:'Communication.ContactsRead',
+    sig:'class ReadContactsExecutor : ToolExecutor {\n  override suspend fun execute(\n    parameters: Map<String, ParamValue>,\n    context: AgentContext\n  ): ToolResult\n}',
+    spec:'{\n  "toolName": "read_contacts",\n  "capability": "Communication.ContactsRead",\n  "reversibility": "REVERSIBLE",\n  "blastRadius": "SELF_ONLY",\n  "authLevel": "SILENT",\n  "requiresNetwork": false\n}',
+    result:'toolName   = "read_contacts"\nsuccess    = true\noutput     = { matches: [Contact], count }\nerrorReason= null\nlatencyMs  = 42' },
+  { name:'calendar_read', color:C.cal, api:'CalendarContract.Events query', rev:'Reversible', blast:'Self', auth:'Silent',
+    cls:'CalendarReadExecutor', cap:'Calendar.Read',
+    sig:'class CalendarReadExecutor : ToolExecutor {\n  override suspend fun execute(\n    parameters: Map<String, ParamValue>,\n    context: AgentContext\n  ): ToolResult\n}',
+    spec:'{\n  "toolName": "calendar_read",\n  "capability": "Calendar.Read",\n  "reversibility": "REVERSIBLE",\n  "blastRadius": "SELF_ONLY",\n  "authLevel": "SILENT",\n  "requiresNetwork": false\n}',
+    result:'toolName   = "calendar_read"\nsuccess    = true\noutput     = { events: [Event], count }\nerrorReason= null\nlatencyMs  = 58' },
+  { name:'calendar_write', color:C.cal, api:'CalendarContract.Events insert', rev:'Irreversible', blast:'Self', auth:'Confirm',
+    cls:'CalendarWriteExecutor', cap:'Calendar.Write',
+    sig:'class CalendarWriteExecutor : ToolExecutor {\n  override suspend fun execute(\n    parameters: Map<String, ParamValue>,\n    context: AgentContext\n  ): ToolResult\n}',
+    spec:'{\n  "toolName": "calendar_write",\n  "capability": "Calendar.Write",\n  "reversibility": "IRREVERSIBLE",\n  "blastRadius": "SELF_ONLY",\n  "authLevel": "CONFIRM_ONCE",\n  "requiresNetwork": false\n}',
+    result:'toolName   = "calendar_write"\nsuccess    = true\noutput     = { eventId, startAt }\nerrorReason= null\nlatencyMs  = 76' },
+  { name:'set_alarm', color:C.alarm, api:'AlarmClock.ACTION_SET_ALARM', rev:'Reversible', blast:'Self', auth:'Silent',
+    cls:'SetAlarmExecutor', cap:'Alarm.Set',
+    sig:'class SetAlarmExecutor : ToolExecutor {\n  override suspend fun execute(\n    parameters: Map<String, ParamValue>,\n    context: AgentContext\n  ): ToolResult\n}',
+    spec:'{\n  "toolName": "set_alarm",\n  "capability": "Alarm.Set",\n  "reversibility": "REVERSIBLE",\n  "blastRadius": "SELF_ONLY",\n  "authLevel": "SILENT",\n  "requiresNetwork": false\n}',
+    result:'toolName   = "set_alarm"\nsuccess    = true\noutput     = { alarmId, triggerAt }\nerrorReason= null\nlatencyMs  = 34' },
+  { name:'cancel_alarm', color:C.alarm, api:'AlarmClock.ACTION_DISMISS_ALARM', rev:'Reversible', blast:'Self', auth:'Silent',
+    cls:'CancelAlarmExecutor', cap:'Alarm.Cancel',
+    sig:'class CancelAlarmExecutor : ToolExecutor {\n  override suspend fun execute(\n    parameters: Map<String, ParamValue>,\n    context: AgentContext\n  ): ToolResult\n}',
+    spec:'{\n  "toolName": "cancel_alarm",\n  "capability": "Alarm.Cancel",\n  "reversibility": "REVERSIBLE",\n  "blastRadius": "SELF_ONLY",\n  "authLevel": "SILENT",\n  "requiresNetwork": false\n}',
+    result:'toolName   = "cancel_alarm"\nsuccess    = true\noutput     = { cancelledId }\nerrorReason= null\nlatencyMs  = 31' },
+  { name:'read_notifications', color:C.device, api:'NotificationListenerService snapshot', rev:'Reversible', blast:'Self', auth:'Silent',
+    cls:'ReadNotificationsExecutor', cap:'Device.NotificationsRead',
+    sig:'class ReadNotificationsExecutor : ToolExecutor {\n  override suspend fun execute(\n    parameters: Map<String, ParamValue>,\n    context: AgentContext\n  ): ToolResult\n}',
+    spec:'{\n  "toolName": "read_notifications",\n  "capability": "Device.NotificationsRead",\n  "reversibility": "REVERSIBLE",\n  "blastRadius": "SELF_ONLY",\n  "authLevel": "SILENT",\n  "requiresNetwork": false\n}',
+    result:'toolName   = "read_notifications"\nsuccess    = true\noutput     = { notifications: [Notif] }\nerrorReason= null\nlatencyMs  = 40' },
+  { name:'get_location', color:C.device, api:'AgentContext.location (pre-populated)', rev:'Reversible', blast:'Self', auth:'Silent',
+    cls:'GetLocationExecutor', cap:'Device.Location',
+    sig:'class GetLocationExecutor : ToolExecutor {\n  override suspend fun execute(\n    parameters: Map<String, ParamValue>,\n    context: AgentContext\n  ): ToolResult\n}',
+    spec:'{\n  "toolName": "get_location",\n  "capability": "Device.Location",\n  "reversibility": "REVERSIBLE",\n  "blastRadius": "SELF_ONLY",\n  "authLevel": "SILENT",\n  "requiresNetwork": false\n}',
+    result:'toolName   = "get_location"\nsuccess    = true\noutput     = { lat, lng, accuracy }\nerrorReason= null\nlatencyMs  = 3  // from AgentContext' },
+  { name:'camera_ocr', color:C.device, api:'Camera2 + Tesseract 5.x [MERGED]', rev:'Reversible', blast:'Self', auth:'Confirm-once',
+    cls:'CameraOcrExecutor', cap:'Device.CameraOcr',
+    sig:'class CameraOcrExecutor : ToolExecutor {\n  // merged: take_photo + ocr_image\n  override suspend fun execute(\n    parameters: Map<String, ParamValue>,\n    context: AgentContext\n  ): ToolResult\n}',
+    spec:'{\n  "toolName": "camera_ocr",\n  "capability": "Device.CameraOcr",\n  "reversibility": "REVERSIBLE",\n  "blastRadius": "SELF_ONLY",\n  "authLevel": "CONFIRM_ONCE",\n  "requiresNetwork": false\n}',
+    result:'toolName   = "camera_ocr"\nsuccess    = true\noutput     = { text, blocks, confidence }\nerrorReason= null\nlatencyMs  = 620' },
+  { name:'read_prescription', color:C.device, api:'CameraX + PP-OCRv5 + Qwen2-VL re-read', rev:'Reversible', blast:'Self', auth:'Confirm-once',
+    cls:'ReadPrescriptionExecutor', cap:'Device.ReadPrescription',
+    sig:'class ReadPrescriptionExecutor : ToolExecutor {\n  // capture -> PaddleOCR (PP-OCRv5) -> OCR-confidence gate\n  // -> Qwen2-VL re-read + extraction -> SUGGEST card per drug\n  override suspend fun execute(\n    parameters: Map<String, ParamValue>,\n    context: AgentContext\n  ): ToolResult\n}',
+    spec:'{\n  "toolName": "read_prescription",\n  "capability": "Device.ReadPrescription",\n  "reversibility": "REVERSIBLE",\n  "blastRadius": "SELF_ONLY",\n  "authLevel": "CONFIRM_ONCE",\n  "requiresNetwork": false\n}',
+    result:'toolName   = "read_prescription"\nsuccess    = true\noutput     = { text, confidence }\n// each real medication proposed separately\n// as its own SUGGEST-tier card, gated on both\n// OCR confidence and a real deterministic\n// anti-fabrication check against the OCR text\nerrorReason= null\nlatencyMs  = 5758' },
+  { name:'memory_search', color:C.device, api:'FAISS + SQLite Tier 2/3', rev:'Reversible', blast:'Self', auth:'Silent',
+    cls:'MemorySearchExecutor', cap:'Device.MemorySearch',
+    sig:'class MemorySearchExecutor : ToolExecutor {\n  override suspend fun execute(\n    parameters: Map<String, ParamValue>,\n    context: AgentContext\n  ): ToolResult\n}',
+    spec:'{\n  "toolName": "memory_search",\n  "capability": "Device.MemorySearch",\n  "reversibility": "REVERSIBLE",\n  "blastRadius": "SELF_ONLY",\n  "authLevel": "SILENT",\n  "requiresNetwork": false\n}',
+    result:'toolName   = "memory_search"\nsuccess    = true\noutput     = { rows: [TypedFact], topK }\nerrorReason= null\nlatencyMs  = 71' }
+];
+
+class Component extends DCLogic {
+  state = { sel: -1 };
+  pick(i){ this.setState(s => ({ sel: s.sel===i ? -1 : i })); }
+
+  h(){ return React.createElement; }
+
+  separationView(){
+    const h = React.createElement;
+    const codeBox = (txt, color) => h('pre', { style:{ margin:0, fontFamily:'Consolas,monospace', fontSize:11, lineHeight:1.55, color:'#CCD6F6', whiteSpace:'pre-wrap' } }, txt);
+    return h('div', { style:{ display:'flex', flexDirection:'column', gap:12 } },
+      h('div', { style:{ fontFamily:'Georgia,serif', fontWeight:700, fontSize:16, color:'#E6F1FF' } }, 'Why ToolSpec and ToolExecutor are always separate'),
+
+      // TOP ToolSpec
+      h('div', { style:{ background:'#112240', border:'1px solid rgba(0,194,203,0.45)', borderRadius:14, padding:'13px 15px', boxShadow:'0 3px 12px rgba(0,0,0,0.25)' } },
+        h('div', { style:{ fontFamily:'Consolas,monospace', fontSize:8.5, letterSpacing:'3px', color:'#00C2CB', textTransform:'uppercase', marginBottom:9 } }, 'ToolSpec · pure data · no Android imports'),
+        h('pre', { style:{ margin:0, fontFamily:'Consolas,monospace', fontSize:11, lineHeight:1.65, color:'#CCD6F6', whiteSpace:'pre-wrap' } },
+`toolName: String
+capability: CapabilityTag         ← sealed class, O(1) lookup
+reversibility: Reversibility      ← REVERSIBLE | IRREVERSIBLE
+blastRadius: BlastRadius          ← SELF_ONLY | THIRD_PARTY | FINANCIAL
+authLevel: AuthLevel              ← SILENT | CONFIRM_ONCE | CONFIRM_BIOMETRIC
+expectedConfidence: Float         ← AgentRouter multi-candidate sort
+requiresNetwork: Boolean          ← Phase 1: always false
+healthAdvisory: Boolean           ← forces confidence tag in UI output`),
+        h('div', { style:{ marginTop:10, fontSize:10.5, color:'#64FFDA', background:'rgba(100,255,218,0.08)', border:'1px solid rgba(100,255,218,0.3)', borderRadius:9, padding:'7px 10px', lineHeight:1.4 } }, 'SafetyEvaluator reads ToolSpec only — zero Android API imports, fully unit-testable on JVM')
+      ),
+
+      // MIDDLE boundary
+      h('div', { style:{ display:'flex', alignItems:'center', gap:10 } },
+        h('span', { style:{ fontFamily:'Consolas,monospace', fontSize:9, color:'#64FFDA', whiteSpace:'nowrap' } }, 'No Android imports'),
+        h('div', { style:{ flex:1, borderTop:'1.5px dashed #FFB347', position:'relative', textAlign:'center' } },
+          h('span', { style:{ position:'absolute', top:-8, left:'50%', transform:'translateX(-50%)', background:'#0A0E1A', padding:'0 8px', fontFamily:'Consolas,monospace', fontSize:9, color:'#FFB347', whiteSpace:'nowrap' } }, 'this boundary = testability boundary')),
+        h('span', { style:{ fontFamily:'Consolas,monospace', fontSize:9, color:'#9B6BF0', whiteSpace:'nowrap' } }, 'Android APIs here')
+      ),
+
+      // BOTTOM ToolExecutor
+      h('div', { style:{ background:'#112240', border:'1px solid rgba(124,58,237,0.5)', borderRadius:14, padding:'13px 15px', boxShadow:'0 3px 12px rgba(0,0,0,0.25)' } },
+        h('div', { style:{ fontFamily:'Consolas,monospace', fontSize:8.5, letterSpacing:'3px', color:'#9B6BF0', textTransform:'uppercase', marginBottom:9 } }, 'ToolExecutor · execution · Android-specific'),
+        h('pre', { style:{ margin:0, fontFamily:'Consolas,monospace', fontSize:11, lineHeight:1.6, color:'#CCD6F6', whiteSpace:'pre-wrap' } },
+`fun interface ToolExecutor {
+  suspend fun execute(
+    parameters: Map<String, ParamValue>,
+    context: AgentContext
+  ): ToolResult
+}`),
+        h('div', { style:{ height:1, background:'#1A2E4A', margin:'11px 0' } }),
+        h('div', { style:{ fontFamily:'Consolas,monospace', fontSize:8.5, letterSpacing:'2px', color:'#8892B0', marginBottom:7 } }, 'ToolResult'),
+        h('pre', { style:{ margin:0, fontFamily:'Consolas,monospace', fontSize:11, lineHeight:1.6, color:'#CCD6F6', whiteSpace:'pre-wrap' } },
+`toolName: String
+success: Boolean
+output: Map<String, ParamValue>   ← feeds NodeOutputRef next node
+errorReason: String?              ← typed failure, not an exception
+latencyMs: Long                   ← logged to RetrievalOutcome`),
+        h('div', { style:{ marginTop:10, fontSize:10.5, color:'#FFB347', background:'rgba(255,179,71,0.08)', border:'1px solid rgba(255,179,71,0.28)', borderRadius:9, padding:'7px 10px', lineHeight:1.4 } }, 'Every executor has a typed failure contract. ToolResult(success=false) is an expected, handled outcome — the orchestrator’s degradation path depends on it.')
+      )
+    );
+  }
+
+  toolDetailView(t){
+    const h = React.createElement;
+    const block = (label, body, color) => h('div', { style:{ background:'#112240', border:'1px solid '+color+'55', borderRadius:14, padding:'12px 15px', boxShadow:'0 3px 12px rgba(0,0,0,0.25)' } },
+      h('div', { style:{ fontFamily:'Consolas,monospace', fontSize:8.5, letterSpacing:'3px', color:color, textTransform:'uppercase', marginBottom:8 } }, label),
+      h('pre', { style:{ margin:0, fontFamily:'Consolas,monospace', fontSize:11, lineHeight:1.55, color:'#CCD6F6', whiteSpace:'pre-wrap' } }, body)
+    );
+    return h('div', { style:{ display:'flex', flexDirection:'column', gap:12 } },
+      h('div', { style:{ display:'flex', alignItems:'center', gap:11 } },
+        h('span', { style:{ width:12, height:12, borderRadius:3, background:t.color, flexShrink:0 } }),
+        h('div', {},
+          h('div', { style:{ fontFamily:'Georgia,serif', fontWeight:700, fontSize:20, color:'#E6F1FF' } }, t.name),
+          h('div', { style:{ fontFamily:'Consolas,monospace', fontSize:10, color:'#8892B0', marginTop:2 } }, t.api)
+        ),
+        h('button', { onClick:()=>this.pick(this.state.sel), style:{ marginLeft:'auto', background:'transparent', border:'1px solid #1A2E4A', color:'#8892B0', borderRadius:8, padding:'5px 11px', fontFamily:'Consolas,monospace', fontSize:10, cursor:'pointer' } }, '← manifest')
+      ),
+      block('Kotlin executor', t.sig, t.color),
+      block('ToolSpec · JSON schema entry', t.spec, '#00C2CB'),
+      block('Expected ToolResult', t.result, '#9B6BF0')
+    );
+  }
+
+  renderVals(){
+    const sel = this.state.sel;
+    const tools = TOOLS.map((t,i) => {
+      const r = badge('rev', t.rev), b = badge('blast', t.blast), a = badge('auth', t.auth==='Confirm-once'?'Confirm':t.auth);
+      return {
+        ...t, selected: sel===i, onSel: () => this.pick(i),
+        revColor:r.c, revBg:r.bg, blastColor:b.c, blastBg:b.bg, authColor:a.c, authBg:a.bg
+      };
+    });
+    return {
+      tools,
+      rightPanel: sel<0 ? this.separationView() : this.toolDetailView(TOOLS[sel])
+    };
+  }
+}
+</script>
+</body>
+</html>

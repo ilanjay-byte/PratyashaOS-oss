@@ -1,0 +1,92 @@
+[
+ {
+  "i": 1,
+  "n": 15,
+  "conf": 0.9017,
+  "text": "GREEN PARK CLINiC, Bangalore"
+ },
+ {
+  "i": 2,
+  "n": 15,
+  "conf": 0.982,
+  "text": "Dr. Suresh Kumar"
+ },
+ {
+  "i": 3,
+  "n": 15,
+  "conf": 0.9087,
+  "text": "Patien: RAJESH GUPTA"
+ },
+ {
+  "i": 4,
+  "n": 15,
+  "conf": 0.9147,
+  "text": "Age/sex: 39m"
+ },
+ {
+  "i": 5,
+  "n": 15,
+  "conf": 0.9724,
+  "text": "Date: 9845998877"
+ },
+ {
+  "i": 6,
+  "n": 15,
+  "conf": 0.9021,
+  "text": "Diagnosis: ACID REFLUX, SKIN INFECTION"
+ },
+ {
+  "i": 7,
+  "n": 15,
+  "conf": 0.9834,
+  "text": "Vitals:"
+ },
+ {
+  "i": 8,
+  "n": 15,
+  "conf": 0.7946,
+  "text": "TEMρ 9906F"
+ },
+ {
+  "i": 9,
+  "n": 15,
+  "conf": 0.793,
+  "text": "2. CAP AMOXICIIN SOOm"
+ },
+ {
+  "i": 10,
+  "n": 15,
+  "conf": 0.8437,
+  "text": "1。 CAP PANTOPRAZOLE 4OMg"
+ },
+ {
+  "i": 11,
+  "n": 15,
+  "conf": 0.9691,
+  "text": "Rx"
+ },
+ {
+  "i": 12,
+  "n": 15,
+  "conf": 0.909,
+  "text": "-1-0-0x14days"
+ },
+ {
+  "i": 13,
+  "n": 15,
+  "conf": 0.6603,
+  "text": "1-1-1 x7dafs"
+ },
+ {
+  "i": 14,
+  "n": 15,
+  "conf": 0.5477,
+  "text": "ADNCE EERE"
+ },
+ {
+  "i": 15,
+  "n": 15,
+  "conf": 0.7811,
+  "text": "A.Ra0"
+ }
+]

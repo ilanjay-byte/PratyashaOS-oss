@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#05070E;display:flex;align-items:center;justify-content:center;min-height:100vh;font-family:Calibri,'Segoe UI',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  ::selection{background:rgba(0,194,203,0.3);color:#fff}
+  button{font-family:inherit}
+  @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes collapse{to{opacity:0;transform:translateX(-20px)}}
+  .agrow{transition:transform .12s ease,background .15s ease,opacity .3s ease}
+  .agrow:active{transform:scale(0.985)}
+  .undobtn{transition:background .15s ease,border-color .15s ease}
+  .undobtn:active{transform:scale(0.94)}
+</style>
+</helmet>
+
+<div style="position:relative;width:390px;height:844px;background:#0A0E1A;border-radius:44px;overflow:hidden;box-shadow:0 40px 120px -30px rgba(0,0,0,0.9),0 0 0 1px rgba(255,255,255,0.05);display:flex;flex-direction:column">
+
+  <!-- ambient glow -->
+  <div style="position:absolute;top:-120px;left:50%;transform:translateX(-50%);width:420px;height:260px;background:radial-gradient(50% 50% at 50% 50%,rgba(0,194,203,0.09),transparent 70%);pointer-events:none"></div>
+
+  <!-- ===== HEADER ===== -->
+  <div style="position:relative;flex-shrink:0;padding:32px 20px 14px;display:flex;align-items:center;gap:14px">
+    <a href="AgentOS%20Screen.dc.html" style="width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;text-decoration:none;flex-shrink:0">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M14.5 5l-7 7 7 7" stroke="#E6F1FF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <div style="flex:1;min-width:0">
+      <div style="font-family:Georgia,serif;font-size:27px;color:#E6F1FF;letter-spacing:-0.01em;line-height:1">Activity</div>
+      <div style="font-family:Consolas,monospace;font-size:10.5px;letter-spacing:0.14em;color:#8892B0;margin-top:5px;text-transform:uppercase">{{ countLabel }}</div>
+    </div>
+    <button onClick="{{ onClear }}" style="background:transparent;border:1px solid rgba(255,255,255,0.1);color:#8892B0;font-family:Calibri,system-ui,sans-serif;font-size:13.5px;padding:8px 15px;border-radius:10px;cursor:pointer;flex-shrink:0">Clear</button>
+  </div>
+
+  <!-- ===== LIST ===== -->
+  <div style="flex:1;overflow-y:auto;padding:6px 14px 30px">
+
+    <sc-if value="{{ hasEntries }}" hint-placeholder-val="{{ true }}">
+    <div style="display:flex;flex-direction:column">
+      <sc-for list="{{ entries }}" as="e" hint-placeholder-count="6">
+        <div class="agrow" style="display:flex;align-items:flex-start;gap:13px;padding:15px 8px;border-bottom:1px solid rgba(255,255,255,0.055);animation:rise .4s ease both">
+          <span style="font-family:Consolas,monospace;font-size:12px;color:#8892B0;padding-top:8px;width:42px;flex-shrink:0;text-align:right">{{ e.time }}</span>
+          <span style="flex-shrink:0">{{ e.icon }}</span>
+          <div style="flex:1;min-width:0;padding-top:5px">
+            <div style="font-family:Consolas,monospace;font-size:9.5px;letter-spacing:0.13em;color:#8892B0;text-transform:uppercase;margin-bottom:3px">{{ e.domainLabel }}</div>
+            <sc-if value="{{ e.active }}" hint-placeholder-val="{{ true }}">
+              <div style="font-family:Calibri,system-ui,sans-serif;font-size:15px;line-height:1.35;color:#E6F1FF">{{ e.desc }}</div>
+            </sc-if>
+            <sc-if value="{{ e.undone }}" hint-placeholder-val="{{ false }}">
+              <div style="font-family:Calibri,system-ui,sans-serif;font-size:15px;line-height:1.35;color:#8892B0;text-decoration:line-through;text-decoration-color:rgba(136,146,176,0.6)">{{ e.desc }}</div>
+            </sc-if>
+          </div>
+          <sc-if value="{{ e.showUndo }}" hint-placeholder-val="{{ false }}">
+            <button class="undobtn" onClick="{{ e.onUndo }}" style="display:flex;align-items:center;gap:5px;background:rgba(0,194,203,0.1);border:1px solid rgba(0,194,203,0.28);color:#00C2CB;font-family:Calibri,system-ui,sans-serif;font-size:12.5px;padding:6px 11px;border-radius:9px;cursor:pointer;flex-shrink:0;margin-top:4px">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M9 5L4 10l5 5" stroke="#00C2CB" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 10h9a6 6 0 016 6v1" stroke="#00C2CB" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Undo
+            </button>
+          </sc-if>
+          <sc-if value="{{ e.undone }}" hint-placeholder-val="{{ false }}">
+            <span style="font-family:Consolas,monospace;font-size:10.5px;letter-spacing:0.1em;color:#8892B0;padding:7px 10px;flex-shrink:0;margin-top:4px">UNDONE</span>
+          </sc-if>
+        </div>
+      </sc-for>
+    </div>
+    </sc-if>
+
+    <!-- empty state -->
+    <sc-if value="{{ isEmpty }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:120px 30px 0;animation:rise .4s ease both">
+        <span style="width:56px;height:56px;border-radius:16px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);display:flex;align-items:center;justify-content:center;margin-bottom:18px">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="#8892B0" stroke-width="1.6"/><path d="M12 8v4l2.5 1.6" stroke="#8892B0" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </span>
+        <div style="font-family:Georgia,serif;font-size:19px;color:#E6F1FF">No activity yet</div>
+        <div style="font-family:Calibri,system-ui,sans-serif;font-size:14px;color:#8892B0;margin-top:6px;max-width:24ch">Actions the OS takes on your behalf will appear here.</div>
+      </div>
+    </sc-if>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:390,&quot;height&quot;:844},&quot;startCleared&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Demo&quot;}}">
+const DOMAINS = {
+  cal:      { color:'#00C2CB', label:'Calendar' },
+  comm:     { color:'#64FFDA', label:'Communication' },
+  alarm:    { color:'#FFB347', label:'Alarm' },
+  suggest:  { color:'#64FFDA', label:'Suggestion' },
+  location: { color:'#00C2CB', label:'Location' }
+};
+const BASE = [
+  { id:'a0', time:'21:15', domain:'suggest',  type:'suggest', desc:'Approved: Daily reminder for AVAS 10mg, 9:00 PM', reversible:false },
+  { id:'a1', time:'20:14', domain:'comm',     type:'call',    desc:'Called Priya Sharma',                            reversible:false },
+  { id:'a2', time:'19:47', domain:'cal',      type:'event',   desc:'Created event: Team standup, 9 AM tomorrow',     reversible:true  },
+  { id:'a3', time:'18:30', domain:'alarm',    type:'alarm',   desc:'Set alarm: 7:00 AM',                             reversible:true  },
+  { id:'a4', time:'17:52', domain:'cal',      type:'read',    desc:'Read 3 calendar events',                         reversible:false },
+  { id:'a5', time:'16:20', domain:'comm',     type:'sms',     desc:'SMS sent to Rahul',                              reversible:false },
+  { id:'a6', time:'15:40', domain:'location', type:'parking', desc:'Saved parking spot near MG Road',                reversible:true  },
+  { id:'a7', time:'14:05', domain:'suggest',  type:'suggest', desc:'Approved: Name this place "Office"?',            reversible:false },
+  { id:'a8', time:'08:05', domain:'alarm',    type:'cancel',  desc:'Alarm cancelled: 6:30 AM',                       reversible:true  }
+];
+
+class Component extends DCLogic {
+  state = { undone:{}, cleared:false };
+
+  componentDidMount(){ if (this.props.startCleared) this.setState({cleared:true}); }
+
+  icon(type, color){
+    const h = React.createElement;
+    const P = { fill:'none', stroke:color, strokeWidth:1.7, strokeLinecap:'round', strokeLinejoin:'round' };
+    let g;
+    if (type==='call') g = h('path', { d:'M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2a1 1 0 011-.24 11.4 11.4 0 003.6.58 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.4 11.4 0 00.58 3.6 1 1 0 01-.24 1l-2.24 2.2z', fill:color });
+    else if (type==='sms') g = h('path', { ...P, d:'M4 5h16v11H9l-4 3.5V16H4z' });
+    else if (type==='event') g = h('g', null,
+      h('rect', { ...P, x:4, y:5, width:16, height:15, rx:2.5 }),
+      h('path', { ...P, d:'M4 9.5h16M8 3.5v3M16 3.5v3' }));
+    else if (type==='read') g = h('g', null,
+      h('path', { ...P, d:'M2.5 12S6 6.5 12 6.5 21.5 12 21.5 12 18 17.5 12 17.5 2.5 12 2.5 12z' }),
+      h('circle', { ...P, cx:12, cy:12, r:2.6 }));
+    else if (type==='cancel') g = h('g', null,
+      h('circle', { ...P, cx:12, cy:13, r:7 }),
+      h('path', { ...P, d:'M9.5 10.5l5 5M14.5 10.5l-5 5M5 5.5L7.5 8M19 5.5L16.5 8' }));
+    else if (type==='suggest') g = h('g', null,
+      h('path', { ...P, d:'M12 3a6 6 0 00-3.5 10.9c.5.35.8.9.8 1.5V17h5.4v-1.6c0-.6.3-1.15.8-1.5A6 6 0 0012 3z' }),
+      h('path', { ...P, d:'M10 20h4M10.6 22h2.8' }));
+    else if (type==='parking') g = h('g', null,
+      h('path', { ...P, d:'M12 21s7-6.2 7-11.5A7 7 0 105 9.5C5 14.8 12 21 12 21z' }),
+      h('path', { ...P, d:'M10.5 6.5h2.2a2 2 0 010 4h-2.2v-4zM10.5 10.5V13' }));
+    else g = h('g', null, // alarm
+      h('circle', { ...P, cx:12, cy:13, r:7 }),
+      h('path', { ...P, d:'M12 10v3l2 1.4M5 5.5L7.5 8M19 5.5L16.5 8' }));
+    return h('span', { style:{ width:34, height:34, borderRadius:10, background:color+'1F',
+      display:'flex', alignItems:'center', justifyContent:'center' } },
+      h('svg', { width:18, height:18, viewBox:'0 0 24 24', fill:'none' }, g));
+  }
+
+  undo(id){ this.setState(s => ({ undone: { ...s.undone, [id]: true } })); }
+  clear(){ this.setState({ cleared:true }); }
+
+  renderVals(){
+    const cleared = this.state.cleared;
+    const entries = BASE.map(e => {
+      const d = DOMAINS[e.domain];
+      const undone = !!this.state.undone[e.id];
+      return {
+        ...e,
+        icon: this.icon(e.type, d.color),
+        domainLabel: d.label,
+        undone,
+        active: !undone,
+        showUndo: e.reversible && !undone,
+        onUndo: () => this.undo(e.id)
+      };
+    });
+    const active = entries.filter(e => e.active).length;
+    return {
+      entries,
+      hasEntries: !cleared,
+      isEmpty: cleared,
+      countLabel: cleared ? 'Cleared' : entries.length + ' actions · today',
+      onClear: () => this.clear()
+    };
+  }
+}
+</script>
+</body>
+</html>

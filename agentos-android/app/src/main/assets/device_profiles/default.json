@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "deviceModel": "unknown",
+  "aiDelegateId": "cpu",
+  "sensorChannels": [
+    "TYPE_ACCELEROMETER",
+    "TYPE_GYROSCOPE"
+  ],
+  "cameraProfileId": "generic-main",
+  "ramCeilingMb": 453
+}

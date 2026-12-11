@@ -1,0 +1,56 @@
+[
+ {
+  "i": 1,
+  "n": 9,
+  "conf": 0.8559,
+  "text": "GREEN PARK CLIniC, Bangalore"
+ },
+ {
+  "i": 2,
+  "n": 9,
+  "conf": 0.9653,
+  "text": "Dr. Suresh Kumar"
+ },
+ {
+  "i": 3,
+  "n": 9,
+  "conf": 0.8735,
+  "text": "Patient: Fationa Sheikh"
+ },
+ {
+  "i": 4,
+  "n": 9,
+  "conf": 0.7264,
+  "text": "Agersex: 28/F"
+ },
+ {
+  "i": 5,
+  "n": 9,
+  "conf": 0.8599,
+  "text": "Date: 26104/2026"
+ },
+ {
+  "i": 6,
+  "n": 9,
+  "conf": 0.9455,
+  "text": "Diagnosis: UTT"
+ },
+ {
+  "i": 7,
+  "n": 9,
+  "conf": 0.8801,
+  "text": "vitals: Temp 99。2"
+ },
+ {
+  "i": 8,
+  "n": 9,
+  "conf": 0.9809,
+  "text": "Rx"
+ },
+ {
+  "i": 9,
+  "n": 9,
+  "conf": 0.8219,
+  "text": "S. kemar"
+ }
+]

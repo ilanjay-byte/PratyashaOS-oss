@@ -1,0 +1,80 @@
+[
+ {
+  "i": 1,
+  "n": 13,
+  "conf": 0.8762,
+  "text": "SUNRISE FAMiLY CLINiC, Bangalore"
+ },
+ {
+  "i": 2,
+  "n": 13,
+  "conf": 0.9608,
+  "text": "Dr. Arvind Rao, MBBS, MD (Gen. Medicine)"
+ },
+ {
+  "i": 3,
+  "n": 13,
+  "conf": 0.9859,
+  "text": "Reg. No. KMC-88213"
+ },
+ {
+  "i": 4,
+  "n": 13,
+  "conf": 0.9542,
+  "text": "Patient: Arjun Nair"
+ },
+ {
+  "i": 5,
+  "n": 13,
+  "conf": 0.9722,
+  "text": "Age/Sex: 29/M"
+ },
+ {
+  "i": 6,
+  "n": 13,
+  "conf": 0.9866,
+  "text": "Date: 15/09/2026"
+ },
+ {
+  "i": 7,
+  "n": 13,
+  "conf": 0.9746,
+  "text": "Diagnosis: Upper Respiratory Tract Infection"
+ },
+ {
+  "i": 8,
+  "n": 13,
+  "conf": 0.9905,
+  "text": "Vitals: Temp 99.1 F Pulse 88"
+ },
+ {
+  "i": 9,
+  "n": 13,
+  "conf": 0.9895,
+  "text": "Rx"
+ },
+ {
+  "i": 10,
+  "n": 13,
+  "conf": 0.8609,
+  "text": "1.Tab.Azithromycin 500mg-1-0-0(OD)×3days"
+ },
+ {
+  "i": 11,
+  "n": 13,
+  "conf": 0.7749,
+  "text": "2.Tab.Cctirizine 1mg-0-0-1 (OD)×5dys"
+ },
+ {
+  "i": 12,
+  "n": 13,
+  "conf": 0.9034,
+  "text": "Advice: team inhalation, plenty of fuids."
+ },
+ {
+  "i": 13,
+  "n": 13,
+  "conf": 0.8998,
+  "text": "Dr. A. Rao"
+ }
+]
